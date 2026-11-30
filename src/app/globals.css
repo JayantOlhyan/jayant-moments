@@ -1,0 +1,254 @@
+/* Hallmark v2.0.0 — Collected Moments | direction: Collected Moments (DESIGN.md proposed direction, preserved) | genre: editorial | hero: Stage fold | nav: solid-bar | footer: studio-mast */
+/* Critique: Warm paper, plum ink, and folded editorial keepsakes establish a multi-occasion digital celebration studio without generic wedding tropes. */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  /* Canonical brand tokens (DESIGN.md & handoff/tokens.json) */
+  --jm-paper: #f7f1e8;
+  --jm-paper-raised: #fbf7f1;
+  --jm-plum: #402333;
+  --jm-plum-hover: #321a27;
+  --jm-ink: #29262a;
+  --jm-rose: #dfc2b8;
+  --jm-rose-soft: #ead6cf;
+  --jm-brass: #96713f;
+  --jm-sage: #d5ddce;
+  --jm-sage-soft: #e3e9de;
+  --jm-muted: #6d6165;
+  --jm-line: #cdbdb5;
+  --jm-success: #315c48;
+  --jm-error: #a12c40;
+  --jm-white: #ffffff;
+  --jm-black: #000000;
+
+  /* Typography & geometry tokens */
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-body: var(--font-instrument-sans), Arial, sans-serif;
+  --container: 1280px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --shadow-paper: 0 12px 40px rgb(64 35 51 / 10%);
+
+  /* Motion durations */
+  --motion-fast: 160ms;
+  --motion-standard: 280ms;
+  --motion-reveal: 560ms;
+
+  /* Semantic shadcn/Tailwind mappings */
+  --background: var(--jm-paper);
+  --foreground: var(--jm-ink);
+  --card: var(--jm-paper-raised);
+  --card-foreground: var(--jm-ink);
+  --popover: var(--jm-paper-raised);
+  --popover-foreground: var(--jm-ink);
+  --primary: var(--jm-plum);
+  --primary-foreground: var(--jm-paper);
+  --secondary: var(--jm-rose);
+  --secondary-foreground: var(--jm-plum);
+  --muted: var(--jm-rose-soft);
+  --muted-foreground: var(--jm-muted);
+  --accent: var(--jm-sage);
+  --accent-foreground: var(--jm-plum);
+  --destructive: var(--jm-error);
+  --border: var(--jm-line);
+  --input: var(--jm-plum);
+  --ring: var(--jm-plum);
+  --radius: 4px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand semantic extensions */
+  --color-paper: var(--jm-paper);
+  --color-paper-raised: var(--jm-paper-raised);
+  --color-plum: var(--jm-plum);
+  --color-plum-hover: var(--jm-plum-hover);
+  --color-ink: var(--jm-ink);
+  --color-rose: var(--jm-rose);
+  --color-rose-soft: var(--jm-rose-soft);
+  --color-brass: var(--jm-brass);
+  --color-sage: var(--jm-sage);
+  --color-sage-soft: var(--jm-sage-soft);
+  --color-line: var(--jm-line);
+  --color-success: var(--jm-success);
+  --color-error: var(--jm-error);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 6rem;
+    font-family: var(--font-body);
+    background-color: var(--jm-paper);
+    color: var(--jm-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--jm-paper);
+    color: var(--jm-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  /* Instant, visible keyboard focus across paper and plum surfaces */
+  input,
+  textarea,
+  select,
+  button,
+  a,
+  summary,
+  [role="checkbox"],
+  [tabindex] {
+    scroll-margin-top: 7.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--jm-plum);
+    outline-offset: 3px;
+    transition: none;
+  }
+
+  [data-surface="plum"] :focus-visible {
+    outline-color: var(--jm-paper);
+  }
+
+  /* Accessible prose links */
+  .prose-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+}
+
+/* Signature folded-page hero motion (finite <= 900ms, GPU transform/opacity only) */
+@keyframes jm-fold-panel-settle {
+  0% {
+    transform: translateY(-16px) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes jm-fold-info-reveal {
+  0% {
+    opacity: 0.15;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jm-fold-panel {
+  transform-origin: top center;
+}
+
+.jm-fold-info {
+  opacity: 1;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .jm-fold-panel {
+    animation: jm-fold-panel-settle 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .jm-fold-info {
+    animation: jm-fold-info-reveal 240ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+  }
+}
+
+/* Subtle section reveal: visible by default when JS is absent or reduced motion is active */
+.jm-reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jm-reveal[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-fold-panel,
+  .jm-fold-info,
+  .jm-reveal {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-surface="plum"],
+  [data-surface="rose"],
+  [data-surface="sage"],
+  .jm-card-surface {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}
