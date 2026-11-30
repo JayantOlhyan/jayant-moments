@@ -224,10 +224,97 @@
   transform: translateY(14px);
 }
 
+/* JM monogram startup intro: right-to-J and bottom-to-M line conversion */
+@keyframes jm-intro-lead-travel {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  42% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes jm-intro-stroke-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes jm-intro-wordmark-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jm-intro-overlay {
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jm-intro-overlay[data-intro-phase="exiting"] {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.jm-intro-lead-j,
+.jm-intro-lead-m,
+.jm-intro-draw-j-top,
+.jm-intro-draw-j-stem,
+.jm-intro-draw-m {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jm-intro-lead-j {
+    animation: jm-intro-lead-travel 680ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+
+  .jm-intro-draw-j-top {
+    animation: jm-intro-stroke-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) 290ms both;
+  }
+
+  .jm-intro-draw-j-stem {
+    animation: jm-intro-stroke-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+  }
+
+  .jm-intro-lead-m {
+    animation: jm-intro-lead-travel 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .jm-intro-draw-m {
+    animation: jm-intro-stroke-draw 580ms cubic-bezier(0.22, 1, 0.36, 1) 370ms both;
+  }
+
+  .jm-intro-wordmark {
+    animation: jm-intro-wordmark-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jm-fold-panel,
   .jm-fold-info,
-  .jm-reveal {
+  .jm-reveal,
+  .jm-intro-overlay,
+  .jm-intro-lead-j,
+  .jm-intro-lead-m,
+  .jm-intro-draw-j-top,
+  .jm-intro-draw-j-stem,
+  .jm-intro-draw-m,
+  .jm-intro-wordmark {
     animation: none !important;
     transition: none !important;
     transform: none !important;
