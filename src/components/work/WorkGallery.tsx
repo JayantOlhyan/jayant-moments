@@ -14,41 +14,34 @@ interface WorkGalleryProps {
   initialCategory?: WorkFilterCategory;
 }
 
-export function WorkGallery({
-  items,
-  initialCategory = "all",
-}: WorkGalleryProps) {
-  const [selected, setSelected] =
-    React.useState<WorkFilterCategory>(initialCategory);
-
-  const filtered = React.useMemo(() => {
-    if (selected === "all") return items;
-    return items.filter((item) => item.filterCategory === selected);
-  }, [items, selected]);
-
-  const selectedLabel =
-    WORK_FILTERS.find((filter) => filter.id === selected)?.label ?? "All";
+export function WorkGallery({ items, initialCategory = "all" }: WorkGalleryProps) {
+  const [selected, setSelected] = React.useState<WorkFilterCategory>(initialCategory);
+  const filtered = selected === "all"
+    ? items
+    : items.filter((item) => item.filterCategory === selected);
+  const selectedLabel = WORK_FILTERS.find((filter) => filter.id === selected)?.label ?? "All";
 
   return (
     <div>
+      <h2 className="sr-only">Studio examples</h2>
       <div
         role="group"
         aria-label="Filter concepts by occasion category"
-        className="flex flex-wrap items-center gap-3"
+        className="flex flex-wrap gap-x-7 gap-y-1 border-b border-border"
       >
         {WORK_FILTERS.map((filter) => {
-          const isActive = selected === filter.id;
+          const active = selected === filter.id;
           return (
             <button
               key={filter.id}
               type="button"
-              aria-pressed={isActive}
+              aria-pressed={active}
               onClick={() => setSelected(filter.id)}
               className={cn(
-                "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-pill)] border px-5 py-2 text-base transition-colors duration-160",
-                isActive
-                  ? "border-primary bg-primary font-bold text-primary-foreground"
-                  : "border-border bg-paper-raised font-normal text-foreground hover:border-primary hover:text-primary",
+                "-mb-px inline-flex min-h-12 items-center border-b-2 px-1 py-3 text-base transition-colors duration-200",
+                active
+                  ? "border-primary font-bold text-primary"
+                  : "border-transparent text-muted-foreground hover:border-line hover:text-primary",
               )}
             >
               {filter.label}
@@ -56,43 +49,27 @@ export function WorkGallery({
           );
         })}
       </div>
-
-      <p
-        aria-live="polite"
-        aria-atomic="true"
-        className="mt-5 text-sm text-muted-foreground"
-      >
-        Showing {filtered.length}{" "}
-        {filtered.length === 1 ? "studio concept" : "studio concepts"} in{" "}
-        {selectedLabel}.
+      <p aria-live="polite" aria-atomic="true" className="mt-5 text-sm text-muted-foreground">
+        {filtered.length} {filtered.length === 1 ? "example" : "examples"}
+        {selected === "all" ? " across our studio collection." : ` for ${selectedLabel.toLowerCase()}.`}
       </p>
-
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-[var(--radius-card)] border border-border bg-paper-raised p-8">
-          <h2 className="font-display text-2xl text-primary">
-            No concepts match this filter yet.
-          </h2>
-          <p className="mt-2 max-w-[54ch] text-base text-foreground">
-            Reset the filter to view all current studio concepts across weddings,
-            personal milestones, and corporate gatherings.
+        <div className="py-14">
+          <h3 className="font-display text-2xl text-primary">No examples in this collection yet.</h3>
+          <p className="mt-3 max-w-[52ch] text-base text-muted-foreground">
+            Browse the full collection or tell us about the occasion you have in mind.
           </p>
           <button
             type="button"
             onClick={() => setSelected("all")}
-            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-2.5 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+            className="mt-4 inline-flex min-h-11 items-center text-base text-primary underline underline-offset-4"
           >
-            Show all concepts
+            Show all examples
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item, idx) => (
-            <WorkCard
-              key={item.slug}
-              work={item}
-              indexLabel={`0${idx + 1}`}
-            />
-          ))}
+        <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((item) => <WorkCard key={item.slug} work={item} />)}
         </div>
       )}
     </div>

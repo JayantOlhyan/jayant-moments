@@ -85,3 +85,11 @@ npm run start                # Serve production build locally
 3. **Business contact channels:** Supply owner-approved `NEXT_PUBLIC_CONTACT_EMAIL` and optional `NEXT_PUBLIC_CONTACT_PHONE` / `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 4. **Legal notices & entity identity:** Replace provisional `/privacy` and `/terms` wording with owner-reviewed legal identity, retention policy, and governing terms.
 5. **Commercial terms & portfolio permissions:** Confirm pricing, revision/hosting terms, and written client permissions (`ownerSignedOff` + `clientPermissionGranted`) before publishing any client case study.
+
+
+## Minimal catalogue refinement
+The home page now introduces the three real service families immediately, using original local vector artwork. The new /services route is the full catalogue with scope, host inputs, real studio-example links and inquiry actions. Work/occasion browsing uses quiet image-led cards and accessible underline filters. The main layout no longer mounts a full-screen startup overlay; existing deep concept demonstrations remain available.
+
+Catalogue data is in src/data/catalogue.ts and derives its business scope from src/data/studio.ts. Update those sources together, retaining the explicit boundary between fictional studio concepts and permissioned client work. Original service plates are in public/media/catalogue/; their static identity board is design/catalogue-board.html. No new dependencies or delivery services were introduced.
+
+Use npm run dev -- --port 3055 for an isolated local preview when another project uses port 3000. The app is not publicly launched. Operational contact, domain, actual inquiry delivery, commercial terms and approved legal notices remain required before launch. Review artifacts are saved in the owner's documents folder.

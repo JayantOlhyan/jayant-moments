@@ -6,9 +6,8 @@ import { WorkGallery } from "@/components/work/WorkGallery";
 import { WORK_ITEMS, parseWorkFilterCategory } from "@/data/work";
 
 export const metadata: Metadata = {
-  title: "Work & Studio Concepts",
-  description:
-    "Explore original Jayant Moments studio concepts demonstrating weddings, personal milestones, and corporate event experiences.",
+  title: "Studio Examples",
+  description: "Browse original Jayant Moments invitation, event website and digital keepsake concepts for personal and corporate occasions.",
 };
 
 async function WorkGalleryWithParams({
@@ -17,8 +16,7 @@ async function WorkGalleryWithParams({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const resolved = await searchParams;
-  const initialCategory = parseWorkFilterCategory(resolved.category);
-  return <WorkGallery items={WORK_ITEMS} initialCategory={initialCategory} />;
+  return <WorkGallery items={WORK_ITEMS} initialCategory={parseWorkFilterCategory(resolved.category)} />;
 }
 
 export default function WorkPage({
@@ -28,48 +26,35 @@ export default function WorkPage({
 }) {
   return (
     <>
-      <section className="border-b border-border py-12 md:py-16">
+      <section className="pb-16 pt-12 md:pb-24 md:pt-20">
         <Container>
-          <div className="max-w-[64ch]">
-            <p className="text-sm font-bold text-primary">Work &amp; concepts</p>
-            <h1 className="mt-2 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.1] tracking-[-0.02em] text-primary">
-              Explore the possibilities
+          <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-8">
+            <h1 className="font-display text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.08] tracking-[-0.025em] text-primary md:col-span-6">
+              The studio collection.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-foreground md:text-lg">
-              Original digital invitations, stories, and event websites built
-              around fictional occasions so you can inspect typography, phone
-              legibility, and pacing before commissioning your own.
+            <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground md:col-span-6 md:text-lg">
+              Invitations, event websites and stories, each with its own character. Explore the examples to see what your occasion could become.
             </p>
           </div>
-
-          <div className="mt-10">
+          <p className="mt-7 max-w-[76ch] text-sm text-muted-foreground">
+            These are original studio concepts for fictional events, rather than commissioned client projects.
+          </p>
+          <div className="mt-10 md:mt-14">
             <Suspense fallback={<WorkGallery items={WORK_ITEMS} />}>
               <WorkGalleryWithParams searchParams={searchParams} />
             </Suspense>
           </div>
         </Container>
       </section>
-
-      <section className="bg-paper-raised py-12 md:py-16">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-[56ch]">
-              <h2 className="font-display text-3xl text-primary">
-                Have a specific occasion in mind?
-              </h2>
-              <p className="mt-2 text-base text-foreground">
-                Tell us what you are planning and we will prepare a scoped
-                proposal tailored to your guests and content.
-              </p>
-            </div>
-
-            <Link
-              href="/inquire"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
-            >
-              Tell us about your occasion
-            </Link>
+      <section className="border-t border-border py-12 md:py-16">
+        <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-[54ch]">
+            <h2 className="font-display text-3xl text-primary">Something of your own?</h2>
+            <p className="mt-3 text-base text-muted-foreground">Tell us about your occasion. We will shape a proposal around your story, guests and content.</p>
           </div>
+          <Link href="/inquire" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground hover:bg-plum-hover">
+            Tell us about your occasion
+          </Link>
         </Container>
       </section>
     </>

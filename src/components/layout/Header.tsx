@@ -5,14 +5,15 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
 const NAV_LINKS = [
-  { href: "/work", label: "Work" },
+  { href: "/services", label: "Catalogue" },
+  { href: "/work", label: "Examples" },
   { href: "/occasions", label: "Occasions" },
   { href: "/studio", label: "Studio" },
 ] as const;
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 supports-[backdrop-filter]:backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-[var(--radius-control)] focus:bg-primary focus:px-4 focus:py-2 focus:text-base focus:font-bold focus:text-primary-foreground"
@@ -26,16 +27,7 @@ export function Header() {
           aria-label="Jayant Moments — home"
           className="inline-flex min-h-11 shrink-0 items-center py-1"
         >
-          <BrandLogo
-            variant="wordmark"
-            tone="plum"
-            className="w-[180px] lg:hidden"
-          />
-          <BrandLogo
-            variant="horizontal"
-            tone="plum"
-            className="hidden w-[300px] lg:block"
-          />
+          <BrandLogo variant="wordmark" tone="plum" className="w-[144px] min-[375px]:w-[180px] lg:w-[220px]" />
         </Link>
 
         <HeaderNav links={NAV_LINKS} />
@@ -60,7 +52,7 @@ export function Header() {
                     href="/inquire"
                     className="prose-link font-bold text-primary"
                   >
-                    Tell us about your occasion
+                    Discuss a project
                   </Link>
                 </li>
               </ul>

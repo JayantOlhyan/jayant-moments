@@ -4,7 +4,6 @@ import { lora, loraAccents, instrumentSans } from "@/app/fonts";
 import { getSiteConfig } from "@/data/site-config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { StartupIntro } from "@/components/layout/StartupIntro";
 
 export const viewport: Viewport = {
   themeColor: "#402333",
@@ -69,7 +68,6 @@ export default function RootLayout({
       className={`${lora.variable} ${loraAccents.variable} ${instrumentSans.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground">
-        <StartupIntro />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

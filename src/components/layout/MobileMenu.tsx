@@ -103,7 +103,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
               onClick={() => setOpen(false)}
               className="inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
             >
-              Tell us about your occasion
+              Discuss a project
             </Link>
             <p className="mt-4 text-sm text-muted-foreground">
               Powered by Jayant Systems

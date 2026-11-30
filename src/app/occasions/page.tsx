@@ -1,73 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { OccasionCard } from "@/components/shared/OccasionCard";
 import { OCCASIONS } from "@/data/occasions";
 
 export const metadata: Metadata = {
   title: "Occasions",
-  description:
-    "Explore bespoke digital invitations, event websites, and keepsakes for weddings, birthdays, anniversaries, retirement, corporate gatherings, and other milestones.",
+  description: "Explore bespoke digital invitations, event websites and keepsakes for weddings, birthdays, anniversaries, retirement, corporate gatherings and other milestones.",
 };
 
 export default function OccasionsDirectoryPage() {
   return (
     <>
-      <section className="border-b border-border py-12 md:py-16 lg:py-20">
+      <section className="pb-16 pt-12 md:pb-24 md:pt-20">
         <Container>
-          <div className="max-w-[64ch]">
-            <p className="text-sm font-bold text-primary">Occasions</p>
-            <h1 className="mt-2 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.1] tracking-[-0.02em] text-primary">
-              Six kinds of gatherings, each shaped with its own tone.
+          <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-8">
+            <h1 className="font-display text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.08] tracking-[-0.025em] text-primary md:col-span-6">
+              What are you celebrating?
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-foreground md:text-lg">
-              A wedding weekend, a parent&apos;s retirement tribute, and a
-              corporate assembly ask for very different information hierarchies.
-              Choose an occasion below to see what guests receive and what helps
-              us get started.
+            <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground md:col-span-6 md:text-lg">
+              The first invitation, a gathering of your favourite people, a milestone worth remembering. Find a place to begin.
             </p>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {OCCASIONS.map((occasion, idx) => (
-              <OccasionCard
-                key={occasion.slug}
-                occasion={occasion}
-                indexLabel={`0${idx + 1}`}
-              />
-            ))}
+          <h2 className="sr-only">Browse occasions</h2>
+          <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3 md:mt-16">
+            {OCCASIONS.map((occasion) => <OccasionCard key={occasion.slug} occasion={occasion} />)}
           </div>
-
-          <p className="mt-6 text-sm text-muted-foreground">
-            Contextual gathering photographs sourced from Pexels; pictured
-            individuals are not Jayant Moments clients. Retirement study uses
-            original typographic artwork.
+          <p className="mt-10 text-sm text-muted-foreground">
+            Contextual stock photography via Pexels. The retirement cover is an original studio study.
           </p>
         </Container>
       </section>
-
-      <section className="bg-paper-raised py-12 md:py-16">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-[56ch]">
-              <h2 className="font-display text-3xl text-primary">
-                Not sure which category fits best?
-              </h2>
-              <p className="mt-2 text-base text-foreground">
-                Start an inquiry with &ldquo;Not sure yet&rdquo; and describe
-                your gathering in your own words.
-              </p>
-            </div>
-
-            <Link
-              href="/inquire?occasion=not-sure"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
-            >
-              <span>Tell us about your occasion</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+      <section className="border-t border-border py-12 md:py-16">
+        <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-[54ch]">
+            <h2 className="font-display text-3xl text-primary">Every occasion has its own story.</h2>
+            <p className="mt-3 text-base text-muted-foreground">If yours does not fit a category, tell us about it in your own words.</p>
           </div>
+          <Link href="/inquire?occasion=not-sure" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground hover:bg-plum-hover">
+            Tell us about your occasion
+          </Link>
         </Container>
       </section>
     </>

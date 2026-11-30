@@ -49,7 +49,7 @@ export function HeaderNav({ links }: HeaderNavProps) {
         aria-current={pathname === "/inquire" ? "page" : undefined}
         className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-2.5 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
       >
-        Tell us about your occasion
+        Discuss a project
       </Link>
     </nav>
   );

@@ -5,6 +5,7 @@ import { OCCASIONS, OCCASION_SLUGS } from "@/data/occasions";
 import { WORK_ITEMS } from "@/data/work";
 import { HOME_FAQS, PROCESS_STEPS, SERVICES } from "@/data/studio";
 import { MEDIA_LIST, getMediaAsset } from "@/data/media";
+import { SERVICE_CATALOGUE } from "@/data/catalogue";
 import { buildSitemapEntries } from "@/lib/sitemap-entries";
 import { buildStructuredData } from "@/lib/structured-data";
 import { buildWhatsAppHref, parseCanonicalOrigin } from "@/data/site-config";
@@ -67,6 +68,22 @@ describe("content, media, and SEO invariants", () => {
     expect(
       WORK_ITEMS.some((item) => item.filterCategory === "personal-milestones"),
     ).toBe(true);
+  });
+
+  it("keeps catalogue services connected to real scope, local artwork and inspectable examples", () => {
+    expect(new Set(SERVICE_CATALOGUE.map((entry) => entry.id)).size).toBe(SERVICES.length);
+    for (const entry of SERVICE_CATALOGUE) {
+      const source = SERVICES.find((service) => service.id === entry.id);
+      const example = WORK_ITEMS.find((work) => work.slug === entry.exampleSlug);
+      expect(source).toBeDefined();
+      expect(entry.hostProvides).toBe(source?.hostProvides);
+      expect(entry.scopedSeparately).toBe(source?.scopedSeparately);
+      expect(example?.permissions.previewAvailable).toBe(true);
+      expect(entry.exampleHref).toBe("/work/" + example?.slug);
+      expect(fs.existsSync(path.join(process.cwd(), "public", entry.image))).toBe(true);
+    }
+    expect(buildSitemapEntries("https://jayantmoments.example").map(entry => entry.url))
+      .toContain("https://jayantmoments.example/services");
   });
 
   it("provides 3 services, 4 process steps, and 8 home FAQs", () => {
