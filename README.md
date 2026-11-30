@@ -20,6 +20,7 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
 - [x] **Phase 3 (REA-Informed UI/UX Elevation):**
   - Passive REA inspection (`list_browser_targets`, `inspect_web_page`, `capture_web_screenshot`) of reference sites (`lusion.co`, `dogstudio.co`, `zzstudio.design/projects/aesthetic-origins`, `paperlesspost.com`, `withjoy.com`; `greenvelope.com` noted as Cloudflare-gated).
   - Layered `HeroFoldComposition` with `01 Invitation` / `02 Guest guide` live view switcher (`role="tablist"`), numbered `01`–`06` occasion rail, asymmetric 12-column occasion mosaic (7-col horizontal `Weddings` spread + 5-col `Corporate Events` + 4-col milestone row), dossier-framed `WorkCard` headers (`01`–`03`), interactive `GuestJourneyShowcase` inside the dark plum Services chapter, connected `ProcessSteps` timeline, active `aria-current="page"` navigation (`HeaderNav`), and a Collected Moments type & surface specimen on `/studio`.
+  - Added `StartupIntro` (`src/components/layout/StartupIntro.tsx`): once-per-session JM monogram startup animation where a horizontal line enters from the right and converts into the `J` mark while a vertical line enters from the bottom and converts into the `M` mark, followed by the `Lora` wordmark reveal, with `prefers-reduced-motion` bypass and click/Escape skip.
 - [ ] **Production Launch:** Blocked on owner business, legal, domain, and inquiry destination approvals listed in [Launch Blockers](#launch-blockers).
 
 ---
@@ -35,7 +36,7 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
   - `/privacy`, `/terms` — Provisional notices (`noindex`), `sitemap.ts`, `robots.ts`, `not-found.tsx`, `error.tsx`
 - **Data (`src/data/`):** `media.ts`, `occasions.ts`, `work.ts`, `studio.ts`, `site-config.ts`
 - **Components (`src/components/`):**
-  - Shared/Layout: `Header.tsx`, `MobileMenu.tsx`, `Footer.tsx`, `Container.tsx`, `BrandLogo.tsx`, `EditorialPhoto.tsx`, `ConceptLabel.tsx`, `OccasionCard.tsx`, `WorkCard.tsx`, `ProcessSteps.tsx`, `FaqList.tsx`
+  - Shared/Layout: `StartupIntro.tsx`, `Header.tsx`, `HeaderNav.tsx`, `MobileMenu.tsx`, `Footer.tsx`, `Container.tsx`, `BrandLogo.tsx`, `EditorialPhoto.tsx`, `ConceptLabel.tsx`, `OccasionCard.tsx`, `WorkCard.tsx`, `ProcessSteps.tsx`, `FaqList.tsx`
   - Home/Work/Inquire: `HeroFoldComposition.tsx`, `RevealSection.tsx`, `WorkGallery.tsx`, `ConceptThumbnail.tsx`, `ConceptPreview.tsx`, `InquiryForm.tsx`
 
 ---
