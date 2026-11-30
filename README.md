@@ -1,0 +1,86 @@
+# Jayant Moments — Studio Website (Phase 1 + Phase 2)
+
+**Digital celebration studio** — *Powered by Jayant Systems*  
+Proposed tagline: *Every occasion. Every memory.*
+
+Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1` and refined in Phase 2 using `Jayant-Moments-Next-Prompt-and-Visuals-v1` ([DESIGN.md](./DESIGN.md)).
+
+---
+
+## Project Status
+
+- [x] **Phase 1 (Foundation & Inquiry):** Next.js `16.4.6` + React `19.3.0` + strict TypeScript + Tailwind CSS v4 + shadcn/ui (Base UI), local WOFF2 brand fonts (`Lora`, `Instrument Sans`), outlined SVG brand marks/favicons/OG asset, 6 occasion pages, 3 studio concepts, studio page, provisional legal pages, `POST /api/inquire` with shared Zod schema, rate limiter, and fail-closed Preview Mode.
+- [x] **Phase 2 (Photography, Concept Art & Visual Refinement):**
+  - Typed local Pexels contextual stock inventory (`src/data/media.ts`, `public/media/occasions/*.webp`, `public/media/CREDIT-MANIFEST.json`) and `<EditorialPhoto>` wrapper with focal `object-position`, responsive `sizes`, hero-only LCP priority, lazy loading below fold, and graceful missing-image fallback.
+  - Upgraded `HeroFoldComposition` to pair `01-wedding.webp` beside live HTML invitation typography (`"Together begins here."`) and unfolded guest details.
+  - Upgraded `OccasionCard` and `/occasions/[slug]` with consistent `4:3` contextual photography (`weddings`, `birthdays`, `anniversaries`, `corporate`, `other-celebrations`) and original plum/paper typographic chapter art for `retirement-farewell` (no stock portrait attributed to a fictional career).
+  - Created `ConceptThumbnail` and three distinct responsive `ConceptPreview` designs (`the-beginning`, `a-life-well-celebrated`, `a-shared-milestone`) while keeping provisional concepts `noindex`, out of `sitemap.xml`, and with local `"Demo — no response is sent"` controls.
+  - Reconciled `WorkItem.permissions` into `previewAvailable`, `ownerSignedOff`, and `clientPermissionGranted`.
+  - Replaced internal/defensive phrasing with customer-facing copy while preserving factual scope and honest disclosures.
+- [x] **Phase 3 (REA-Informed UI/UX Elevation):**
+  - Passive REA inspection (`list_browser_targets`, `inspect_web_page`, `capture_web_screenshot`) of reference sites (`lusion.co`, `dogstudio.co`, `zzstudio.design/projects/aesthetic-origins`, `paperlesspost.com`, `withjoy.com`; `greenvelope.com` noted as Cloudflare-gated).
+  - Layered `HeroFoldComposition` with `01 Invitation` / `02 Guest guide` live view switcher (`role="tablist"`), numbered `01`–`06` occasion rail, asymmetric 12-column occasion mosaic (7-col horizontal `Weddings` spread + 5-col `Corporate Events` + 4-col milestone row), dossier-framed `WorkCard` headers (`01`–`03`), interactive `GuestJourneyShowcase` inside the dark plum Services chapter, connected `ProcessSteps` timeline, active `aria-current="page"` navigation (`HeaderNav`), and a Collected Moments type & surface specimen on `/studio`.
+- [ ] **Production Launch:** Blocked on owner business, legal, domain, and inquiry destination approvals listed in [Launch Blockers](#launch-blockers).
+
+---
+
+## Architecture & Key Files
+
+- **Pages (`src/app/`):**
+  - `/` (`page.tsx`) — Hero invitation composition, early occasion quick strip, scope note, 6 occasion cards, 3 concept thumbnails, dark plum Services chapter with contextual gathering image, 4-step process, studio approach, 8 FAQs, final CTA, `Organization` + `WebSite` JSON-LD
+  - `/occasions` and `/occasions/[slug]` — Static routes for `weddings`, `birthdays`, `anniversaries`, `retirement-farewell`, `corporate`, and `other-celebrations` (`dynamicParams = false`; unknown slugs return HTTP `404`)
+  - `/work` and `/work/[slug]` — Filterable concept gallery (`WorkGallery`) and distinct concept detail previews (`the-beginning`, `a-life-well-celebrated`, `a-shared-milestone`, `noindex` while `status === "concept"`)
+  - `/studio` — Purpose, services, studio boundaries, workflow, and Jayant Systems relationship
+  - `/inquire` & `POST /api/inquire` — Guided inquiry form supporting `?occasion=` allowlist preselection, Zod validation, origin/size/honeypot/rate-limit protections, and Resend/webhook delivery adapters (defaults to Preview Mode `503`)
+  - `/privacy`, `/terms` — Provisional notices (`noindex`), `sitemap.ts`, `robots.ts`, `not-found.tsx`, `error.tsx`
+- **Data (`src/data/`):** `media.ts`, `occasions.ts`, `work.ts`, `studio.ts`, `site-config.ts`
+- **Components (`src/components/`):**
+  - Shared/Layout: `Header.tsx`, `MobileMenu.tsx`, `Footer.tsx`, `Container.tsx`, `BrandLogo.tsx`, `EditorialPhoto.tsx`, `ConceptLabel.tsx`, `OccasionCard.tsx`, `WorkCard.tsx`, `ProcessSteps.tsx`, `FaqList.tsx`
+  - Home/Work/Inquire: `HeroFoldComposition.tsx`, `RevealSection.tsx`, `WorkGallery.tsx`, `ConceptThumbnail.tsx`, `ConceptPreview.tsx`, `InquiryForm.tsx`
+
+---
+
+## Asset Provenance
+
+- **Brand assets & fonts:** Local `Lora` and `Instrument Sans` `.woff2` + SIL OFL texts (`src/app/fonts/`), outlined SVG marks (`public/brand/logos/`), fold pattern (`public/brand/patterns/`), 1200×630 OG image (`public/brand/social/`), and favicons (`public/icons/`).
+- **Contextual stock photography:** Eight WebP files downloaded from Pexels (`public/media/occasions/01-wedding.webp` through `08-outdoor-gathering.webp`) with photographer credits, source URLs, Pexels license links, dimensions, and focal points recorded in `public/media/CREDIT-MANIFEST.json` and `src/data/media.ts`. None of the pictured individuals or venues endorse or commissioned Jayant Moments.
+
+---
+
+## Setup, Development & Verification
+
+```bash
+npm install
+cp .env.example .env.local   # Leave blank for safe local Preview Mode
+npm run dev                  # Local dev server on http://localhost:3000
+
+npm run typecheck            # tsc --noEmit
+npm run lint                 # eslint
+npm test                     # vitest run
+npm run build                # Production Next.js build
+npm run start                # Serve production build locally
+```
+
+### Verification Summary (Phase 3 Production Build)
+
+- `npm run typecheck`: `0` errors
+- `npm run lint`: `0` errors, `0` warnings
+- `npm test`: `2` test files, `18/18` tests passing (`inquiry.test.ts` + `content-and-seo.test.ts` covering media provenance, permissions, and SEO)
+- `npm run build`: `22` static/SSG/dynamic routes compiled cleanly
+- **Browser & accessibility checks (headless Google Chrome on `http://127.0.0.1:3125`):**
+  - `24` valid routes/assets returned HTTP `200`, unknown slugs returned real HTTP `404`, provisional concepts returned `noindex`, no-JS HTML rendered full content
+  - Real element-bounds clipping checks (`320, 390, 768, 1024, 1280, 1440, 1920`px + `844×390` landscape + `200%` text scaling + `400%` reflow): `0` clipped elements and `0` horizontal overflow
+  - Cold-cache Home transfer (`1440×900`, cache disabled): `497.2 KB` total (`189.6 KB` JS, `103.0 KB` fonts, `102.7 KB` images/SVGs across `51` requests, `0` external requests) — vs `378.1 KB` (Phase 1) and `492.2 KB` (Phase 2)
+  - All Phase 3 interactive controls verified (`01 Invitation` / `02 Guest guide`, `GuestJourneyShowcase` tabs, active `HeaderNav` `aria-current="page"`, mobile menu Escape/focus return, FAQ keyboard toggle, Work filters, Concept demo RSVP, Inquiry Preview Mode, missing-image fallback)
+  - `axe-core` WCAG 2.0/2.1/2.2 AA scan across all `14` primary routes: `0` violations
+  - Full review packs and screenshots saved to `../documents/Phase-2-Review-Pack/` and `../documents/Phase-3-REA-UX-Pack/`
+
+---
+
+## Launch Blockers
+
+1. **Inquiry delivery destination:** Configure `INQUIRY_PROVIDER` (`resend` or `webhook`) and verified server credentials/recipient to exit Preview Mode.
+2. **Verified canonical domain:** Configure `NEXT_PUBLIC_SITE_URL` once domain ownership is confirmed (`metadataBase` and `sitemap.xml`).
+3. **Business contact channels:** Supply owner-approved `NEXT_PUBLIC_CONTACT_EMAIL` and optional `NEXT_PUBLIC_CONTACT_PHONE` / `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+4. **Legal notices & entity identity:** Replace provisional `/privacy` and `/terms` wording with owner-reviewed legal identity, retention policy, and governing terms.
+5. **Commercial terms & portfolio permissions:** Confirm pricing, revision/hosting terms, and written client permissions (`ownerSignedOff` + `clientPermissionGranted`) before publishing any client case study.
