@@ -1,7 +1,18 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  CalendarDays,
+  Compass,
+  Clock,
+  HeartHandshake,
+  Images,
+  Users,
+} from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { ServiceCatalogue } from "@/components/catalogue/ServiceCatalogue";
+import { HeroFoldComposition } from "@/components/home/HeroFoldComposition";
+import { GuestJourneyShowcase } from "@/components/home/GuestJourneyShowcase";
 import { WorkCard } from "@/components/shared/WorkCard";
 import { FaqList } from "@/components/shared/FaqList";
 import { OCCASIONS } from "@/data/occasions";
@@ -9,6 +20,39 @@ import { WORK_ITEMS } from "@/data/work";
 import { HOME_FAQS, PROCESS_STEPS } from "@/data/studio";
 import { getSiteConfig } from "@/data/site-config";
 import { buildStructuredData } from "@/lib/structured-data";
+
+const GUEST_CAPABILITIES = [
+  {
+    icon: Users,
+    title: "Know who is coming",
+    copy: "Clear attendance and meal or accessibility notes collected without chasing scattered messages.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Every gathering in one place",
+    copy: "Multi-day schedules, ceremony timings and dress notes arranged in one calm flow.",
+  },
+  {
+    icon: Compass,
+    title: "Never let a guest get lost",
+    copy: "Venue links, arrival guidance and out-of-town travel notes kept one tap away.",
+  },
+  {
+    icon: Images,
+    title: "Tell your story visually",
+    copy: "Editorial chapter layouts for milestones, tributes and owner-approved photography.",
+  },
+  {
+    icon: Clock,
+    title: "Build anticipation",
+    copy: "Key dates and pre-event reminders that keep guests informed as the day approaches.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "A keepsake after the day",
+    copy: "When agreed in scope, the same link becomes a quiet archive worth revisiting later.",
+  },
+] as const;
 
 const PRINCIPLES = [
   { title: "Made around your occasion", copy: "The words, the tone and the details begin with your brief. Your celebration sets the direction." },
@@ -23,25 +67,41 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <section className="pb-16 pt-12 md:pb-24 md:pt-20" aria-labelledby="home-heading">
+      <section className="pb-16 pt-12 md:pb-24 md:pt-16" aria-labelledby="home-heading">
         <Container>
-          <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <div className="lg:col-span-8">
-              <p className="mb-5 text-sm text-muted-foreground">A digital celebration studio</p>
-              <h1 id="home-heading" className="max-w-[17ch] font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.07] tracking-[-0.04em] text-primary">
-                Your celebration,<br className="hidden sm:block" /> beautifully digital.
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-6">
+              <p className="mb-4 text-sm text-muted-foreground">A digital celebration studio</p>
+              <h1 id="home-heading" className="max-w-[14ch] font-display text-[clamp(2.625rem,5.5vw,4.75rem)] leading-[1.07] tracking-[-0.035em] text-primary">
+                Not just an invite. An experience.
               </h1>
+              <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-foreground md:text-lg">
+                An invitation to open. A guide to gather around. A story to come back to. Thoughtfully designed for weddings, milestones and corporate occasions.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/inquire"
+                  className="inline-flex min-h-11 items-center gap-3 rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                >
+                  Tell us about your occasion <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex min-h-11 items-center gap-2 border-b border-primary px-1 py-2 text-base text-primary transition-colors hover:text-plum-hover"
+                >
+                  Explore the possibilities <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-            <div className="max-w-[38ch] lg:col-span-4 lg:pb-1">
-              <p className="text-base leading-relaxed text-foreground md:text-lg">An invitation to open. A guide to gather around. A story to come back to. Thoughtfully designed for your occasion.</p>
-              <Link href="/inquire" className="mt-5 inline-flex min-h-11 items-center gap-4 text-base text-primary underline underline-offset-4">
-                Discuss a project <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
+
+            <div className="lg:col-span-6">
+              <HeroFoldComposition />
             </div>
           </div>
-          <div id="service-catalogue" className="mt-12 scroll-mt-28 md:mt-16">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5">
-              <h2 className="text-base font-normal text-primary">Our catalogue</h2>
+
+          <div id="service-catalogue" className="mt-16 scroll-mt-28 md:mt-24">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-6">
+              <h2 className="font-display text-2xl leading-tight tracking-[-0.02em] text-primary md:text-3xl">Everything your celebration needs.</h2>
               <p className="text-sm text-muted-foreground">Three ways to make the moment yours.</p>
             </div>
             <ServiceCatalogue />
@@ -50,7 +110,42 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-paper-raised py-12 md:py-16" aria-labelledby="approach-heading">
+      <section className="bg-plum py-16 text-paper md:py-24" data-surface="plum" aria-labelledby="guest-experience-heading">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-rose">Guest experience</p>
+              <h2 id="guest-experience-heading" className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight tracking-[-0.025em] text-paper">
+                Everything your guests need, in one calm link.
+              </h2>
+            </div>
+            <p className="max-w-[44ch] text-base leading-relaxed text-paper/85 lg:col-span-5">
+              From the first tap on a phone to the final gathering, every detail stays clear, legible and easy to revisit.
+            </p>
+          </div>
+
+          <GuestJourneyShowcase />
+
+          <div className="mt-12 grid gap-x-8 gap-y-8 border-t border-paper/15 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+            {GUEST_CAPABILITIES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-paper/20 bg-plum-hover text-rose">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-paper">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-paper/80">{item.copy}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-border bg-paper-raised py-12 md:py-16" aria-labelledby="approach-heading">
         <Container>
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
             <h2 id="approach-heading" className="font-display text-3xl leading-tight tracking-[-0.02em] text-primary md:text-4xl">Personal in the details. Clear from the start.</h2>
