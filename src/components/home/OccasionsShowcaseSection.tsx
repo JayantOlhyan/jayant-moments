@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { OCCASION_TILES, type OccasionTileItem } from "@/data/home-showcase";
 
@@ -45,146 +46,152 @@ export function OccasionsShowcaseSection() {
       className="bg-background py-16 md:py-24"
     >
       <Container>
-        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="jm-eyebrow text-muted-foreground">
-              Every celebration
-            </p>
-            <h2
-              id="occasions-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
-            >
-              Leading with life&apos;s biggest days.{" "}
-              <span className="block">Built for every milestone.</span>
-            </h2>
-          </div>
+        <EditorialReveal>
+          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-medium tracking-[0.06em] text-brass">
+                Every celebration
+              </p>
+              <h2
+                id="occasions-heading"
+                className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+              >
+                Leading with life&apos;s biggest days.{" "}
+                <span className="block">Built for every milestone.</span>
+              </h2>
+            </div>
 
-          <div className="lg:col-span-5">
-            <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground md:text-lg">
-              Weddings, family milestones, and corporate gatherings all receive
-              the same editorial care — crafted across digital invitations,
-              event websites, and keepsakes.
-            </p>
-            <Link
-              href="/occasions"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline underline-offset-4 hover:text-plum-hover"
-            >
-              Explore all occasion guides →
-            </Link>
+            <div className="lg:col-span-5">
+              <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground md:text-lg">
+                Weddings, family milestones, and corporate gatherings all receive
+                the same editorial care — crafted across digital invitations,
+                event websites, and keepsakes.
+              </p>
+              <Link
+                href="/occasions"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-4 py-2 text-sm font-bold text-primary transition-colors hover:border-primary/40 hover:bg-primary hover:text-primary-foreground"
+              >
+                Explore all occasion guides →
+              </Link>
+            </div>
           </div>
-        </div>
+        </EditorialReveal>
 
         {/* 2 Leading Category Hero Cards */}
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link
-            href="/occasions/weddings"
-            className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[var(--radius-card)] bg-plum p-7 text-paper md:min-h-[460px] md:p-9"
-          >
-            <EditorialPhoto
-              mediaId="wedding-ceremony"
-              sizes="(min-width: 768px) 50vw, 100vw"
-              fallbackLabel="Weddings and engagements"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
-            />
-            <span className="absolute top-5 left-5 z-10 rounded-[var(--radius-pill)] bg-paper px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-plum">
-              Leading category
-            </span>
-
-            <div className="relative z-10">
-              <h3 className="font-display text-4xl text-paper md:text-5xl">
-                Weddings
-              </h3>
-              <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-paper/85 md:text-base">
-                Multi-function schedules, ceremony timings, arrival notes &amp;
-                family stories brought together in one calm link.
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {[
-                  "Wedding websites",
-                  "Digital invitations",
-                  "Ceremony suites",
-                  "Travel guides",
-                ].map((chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-[var(--radius-pill)] border border-paper/30 bg-plum/60 px-3 py-1 text-xs font-bold text-paper backdrop-blur-sm"
-                  >
-                    {chip}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Link>
-
-          <Link
-            href="/occasions/corporate"
-            className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[var(--radius-card)] bg-plum p-7 text-paper md:min-h-[460px] md:p-9"
-          >
-            <EditorialPhoto
-              mediaId="corporate-auditorium"
-              sizes="(min-width: 768px) 50vw, 100vw"
-              fallbackLabel="Corporate and milestone gatherings"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
-            />
-            <span className="absolute top-5 left-5 z-10 rounded-[var(--radius-pill)] bg-sage px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-plum">
-              Leading category
-            </span>
-
-            <div className="relative z-10">
-              <h3 className="font-display text-4xl text-paper md:text-5xl">
-                Corporate &amp; Milestones
-              </h3>
-              <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-paper/85 md:text-base">
-                Company anniversaries, leadership summits, founders&apos; dinners
-                and milestone tributes — composed on-brand.
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {[
-                  "Summit schedules",
-                  "On-brand invites",
-                  "Venue access",
-                  "Milestone keepsakes",
-                ].map((chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-[var(--radius-pill)] border border-paper/30 bg-plum/60 px-3 py-1 text-xs font-bold text-paper backdrop-blur-sm"
-                  >
-                    {chip}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Link>
-        </div>
-
-        {/* 9-tile 3x3 occasion grid */}
-        <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-          {OCCASION_TILES.map((tile) => (
+        <EditorialReveal delay={0.05}>
+          <div className="grid gap-6 md:grid-cols-2">
             <Link
-              key={tile.id}
-              href={tile.href}
-              className="group grid grid-cols-[46px_1fr] items-start gap-4 bg-background p-6 transition-colors hover:bg-paper-raised sm:p-7"
+              href="/occasions/weddings"
+              className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 md:min-h-[460px] md:p-9"
             >
-              <span className="inline-flex size-[46px] items-center justify-center rounded-full border border-border bg-paper-raised text-primary transition-colors group-hover:bg-plum group-hover:text-paper">
-                {renderOccasionIcon(tile.iconKey)}
+              <EditorialPhoto
+                mediaId="wedding-ceremony"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                fallbackLabel="Weddings and engagements"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
+              />
+              <span className="absolute top-5 left-5 z-10 rounded-full bg-paper px-3.5 py-1.5 text-[11px] font-bold tracking-[0.04em] text-plum">
+                Leading category
               </span>
-              <div>
-                <h3 className="font-display text-2xl text-primary group-hover:underline group-hover:underline-offset-4">
-                  {tile.title}
+
+              <div className="relative z-10">
+                <h3 className="font-display text-4xl text-paper md:text-5xl">
+                  Weddings
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {tile.description}
+                <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-paper/85 md:text-base">
+                  Multi-function schedules, ceremony timings, arrival notes &amp;
+                  family stories brought together in one calm link.
                 </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {[
+                    "Wedding websites",
+                    "Digital invitations",
+                    "Ceremony suites",
+                    "Travel guides",
+                  ].map((chip) => (
+                    <li
+                      key={chip}
+                      className="rounded-full border border-paper/30 bg-plum/60 px-3 py-1 text-xs font-bold text-paper backdrop-blur-sm"
+                    >
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Link>
-          ))}
-        </div>
+
+            <Link
+              href="/occasions/corporate"
+              className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 md:min-h-[460px] md:p-9"
+            >
+              <EditorialPhoto
+                mediaId="corporate-auditorium"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                fallbackLabel="Corporate and milestone gatherings"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
+              />
+              <span className="absolute top-5 left-5 z-10 rounded-full bg-sage px-3.5 py-1.5 text-[11px] font-bold tracking-[0.04em] text-plum">
+                Leading category
+              </span>
+
+              <div className="relative z-10">
+                <h3 className="font-display text-4xl text-paper md:text-5xl">
+                  Corporate &amp; Milestones
+                </h3>
+                <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-paper/85 md:text-base">
+                  Company anniversaries, leadership summits, founders&apos; dinners
+                  and milestone tributes — composed on-brand.
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {[
+                    "Summit schedules",
+                    "On-brand invites",
+                    "Venue access",
+                    "Milestone keepsakes",
+                  ].map((chip) => (
+                    <li
+                      key={chip}
+                      className="rounded-full border border-paper/30 bg-plum/60 px-3 py-1 text-xs font-bold text-paper backdrop-blur-sm"
+                    >
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Link>
+          </div>
+        </EditorialReveal>
+
+        {/* 9-tile 3x3 occasion grid */}
+        <EditorialReveal delay={0.08}>
+          <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-border bg-border shadow-[var(--shadow-soft)] md:grid-cols-2 lg:grid-cols-3">
+            {OCCASION_TILES.map((tile) => (
+              <Link
+                key={tile.id}
+                href={tile.href}
+                className="group grid grid-cols-[46px_1fr] items-start gap-4 bg-background p-6 transition-colors hover:bg-paper-raised sm:p-7"
+              >
+                <span className="inline-flex size-[46px] items-center justify-center rounded-full border border-border bg-paper-raised text-primary transition-colors group-hover:bg-plum group-hover:text-paper">
+                  {renderOccasionIcon(tile.iconKey)}
+                </span>
+                <div>
+                  <h3 className="font-display text-2xl text-primary group-hover:underline group-hover:underline-offset-4">
+                    {tile.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {tile.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </EditorialReveal>
       </Container>
     </section>
   );

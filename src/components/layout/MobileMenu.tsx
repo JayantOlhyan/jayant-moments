@@ -40,7 +40,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
             aria-expanded={open}
             aria-controls="mobile-navigation-sheet"
             aria-label="Open navigation menu"
-            className="min-h-11 min-w-11 border-primary px-3 text-base font-bold text-primary lg:hidden"
+            className="min-h-11 min-w-11 rounded-full border-primary/40 px-4 text-sm font-bold text-primary lg:hidden"
           />
         }
       >
@@ -89,7 +89,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-[var(--radius-control)] border border-transparent px-3 text-lg font-normal text-foreground transition-colors hover:border-border hover:bg-paper-raised hover:text-primary"
+                  className="flex min-h-12 items-center rounded-[16px] border border-transparent px-3.5 text-lg font-normal text-foreground transition-colors hover:border-border hover:bg-paper-raised hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -101,7 +101,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
             <Link
               href="/inquire"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
             >
               Discuss a project
             </Link>

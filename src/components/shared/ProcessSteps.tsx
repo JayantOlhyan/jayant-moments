@@ -24,7 +24,7 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
             </span>
           </div>
 
-          <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-paper-raised p-6 lg:mt-0 lg:flex-1">
+          <div className="mt-4 rounded-[24px] border border-border bg-paper-raised p-6 shadow-[var(--shadow-soft)] lg:mt-0 lg:flex-1">
             <h3 className="font-display text-2xl font-normal text-primary">
               {step.title}
             </h3>

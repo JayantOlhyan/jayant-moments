@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 import { useHomeExperience } from "@/components/home/HomeExperienceProvider";
 import { WORK_RAIL_ITEMS } from "@/data/home-showcase";
 
@@ -28,12 +29,12 @@ export function WorkRailSection() {
       className="bg-background py-16 md:py-24"
     >
       <Container>
-        <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="jm-eyebrow text-muted-foreground">Our work</p>
+            <p className="text-sm font-medium text-muted-foreground">Our work</p>
             <h2
               id="work-rail-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
             >
               Stories we&apos;ve helped tell.
             </h2>
@@ -69,7 +70,7 @@ export function WorkRailSection() {
               </Link>
             </div>
           </div>
-        </div>
+        </EditorialReveal>
 
         <div
           ref={railRef}

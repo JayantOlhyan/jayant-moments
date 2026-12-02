@@ -226,13 +226,13 @@ export function ExperienceBuilderModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="max-h-[92svh] w-full max-w-[740px] overflow-y-auto rounded-[var(--radius-card)] border border-border bg-background p-0 text-foreground shadow-[var(--shadow-paper)] sm:max-w-[740px]"
+        className="max-h-[92svh] w-full max-w-[740px] overflow-y-auto rounded-[28px] border border-border bg-background p-0 text-foreground shadow-[var(--shadow-paper)] sm:max-w-[740px]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background/95 px-5 py-4 backdrop-blur-sm sm:px-8">
           <div className="flex items-center gap-3">
             <BrandLogo variant="monogram" tone="plum" className="w-8" />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="text-[11px] font-medium tracking-[0.06em] text-brass">
                 Step {step + 1} of {totalSteps}
               </p>
               <DialogTitle className="font-display text-lg font-normal text-primary">
@@ -247,7 +247,7 @@ export function ExperienceBuilderModal({
                 variant="outline"
                 size="icon"
                 aria-label="Close experience builder"
-                className="min-h-11 min-w-11 border-border text-primary"
+                className="min-h-11 min-w-11 rounded-full border-border text-primary"
               />
             }
           >
@@ -263,14 +263,14 @@ export function ExperienceBuilderModal({
 
         <div className="h-1 w-full bg-border">
           <div
-            className="h-full bg-primary transition-all duration-300 motion-reduce:transition-none"
+            className="h-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
         <div className="p-5 sm:p-8">
           {(preset?.designTitle || tierNote) && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-card)] border border-brass/40 bg-paper-raised px-4 py-3 text-sm">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-[18px] border border-brass/40 bg-paper-raised px-4 py-3 text-sm">
               <div className="flex items-center gap-2 text-primary">
                 <Sparkles className="size-4 text-brass" aria-hidden="true" />
                 <span>
@@ -323,7 +323,7 @@ export function ExperienceBuilderModal({
                         setStep(1);
                       }}
                       className={cn(
-                        "flex min-h-14 items-center justify-between rounded-[var(--radius-card)] border px-4 py-3 text-left text-sm font-bold transition-colors",
+                        "flex min-h-14 items-center justify-between rounded-[18px] border px-4 py-3 text-left text-sm font-bold transition-colors",
                         selected
                           ? "border-primary bg-plum text-paper"
                           : "border-border bg-paper-raised text-primary hover:border-primary",
@@ -362,7 +362,7 @@ export function ExperienceBuilderModal({
                         setStep(2);
                       }}
                       className={cn(
-                        "flex min-h-20 flex-col justify-between rounded-[var(--radius-card)] border p-4 text-left transition-colors",
+                        "flex min-h-20 flex-col justify-between rounded-[18px] border p-4 text-left transition-colors",
                         selected
                           ? "border-primary bg-plum text-paper"
                           : "border-border bg-paper-raised text-primary hover:border-primary",
@@ -476,7 +476,7 @@ export function ExperienceBuilderModal({
                         setStep(4);
                       }}
                       className={cn(
-                        "flex min-h-14 items-center justify-between rounded-[var(--radius-card)] border px-4 py-3 text-left text-sm font-bold transition-colors",
+                        "flex min-h-14 items-center justify-between rounded-[18px] border px-4 py-3 text-left text-sm font-bold transition-colors",
                         selected
                           ? "border-primary bg-plum text-paper"
                           : "border-border bg-paper-raised text-primary hover:border-primary",
@@ -516,7 +516,7 @@ export function ExperienceBuilderModal({
                           type="button"
                           onClick={() => setScale(opt)}
                           className={cn(
-                            "min-h-11 rounded-[var(--radius-control)] border px-3 py-2 text-xs font-bold transition-colors",
+                            "min-h-11 rounded-full border px-3 py-2 text-xs font-bold transition-colors",
                             selected
                               ? "border-primary bg-plum text-paper"
                               : "border-border bg-paper-raised text-primary hover:border-primary",
@@ -543,7 +543,7 @@ export function ExperienceBuilderModal({
                           aria-pressed={active}
                           onClick={() => toggleNeed(need)}
                           className={cn(
-                            "min-h-11 rounded-[var(--radius-control)] border px-3 py-2 text-left text-xs font-bold transition-colors",
+                            "min-h-11 rounded-full border px-3 py-2 text-left text-xs font-bold transition-colors",
                             active
                               ? "border-primary bg-rose text-plum"
                               : "border-border bg-paper-raised text-foreground hover:border-primary",
@@ -572,15 +572,15 @@ export function ExperienceBuilderModal({
                 </p>
               </div>
 
-              <div className="rounded-[var(--radius-card)] border border-border bg-paper-raised p-4 text-sm">
+              <div className="rounded-[20px] border border-border bg-paper-raised p-4 text-sm">
                 <div className="mb-2 flex items-center justify-between gap-2 border-b border-border pb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-xs font-semibold tracking-[0.04em] text-muted-foreground">
                     Assembled project summary
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-background px-3 py-1 text-xs font-bold text-primary hover:border-primary"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-bold text-primary hover:border-primary"
                   >
                     {copied ? (
                       <>
@@ -712,7 +712,7 @@ export function ExperienceBuilderModal({
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
                     >
                       <Copy className="size-3.5" aria-hidden="true" />
                       {copied ? "Brief copied ✓" : "Copy assembled brief"}
@@ -720,7 +720,7 @@ export function ExperienceBuilderModal({
                     <Link
                       href={`/inquire?occasion=${occConfig.occasionSlug}`}
                       onClick={() => onOpenChange(false)}
-                      className="inline-flex min-h-10 items-center rounded-[var(--radius-control)] border border-primary px-4 py-2 text-xs font-bold text-primary"
+                      className="inline-flex min-h-10 items-center rounded-full border border-primary px-4 py-2 text-xs font-bold text-primary"
                     >
                       Open full /inquire page
                     </Link>
@@ -731,7 +731,7 @@ export function ExperienceBuilderModal({
               {submitState.kind === "error" ? (
                 <p
                   role="alert"
-                  className="rounded-[var(--radius-control)] border border-error/40 bg-error/10 px-4 py-3 text-sm text-error"
+                  className="rounded-[18px] border border-error/40 bg-error/10 px-4 py-3 text-sm text-error"
                 >
                   {submitState.message}
                 </p>
@@ -742,7 +742,7 @@ export function ExperienceBuilderModal({
                   type="button"
                   variant="outline"
                   onClick={handleBack}
-                  className="min-h-11 border-border px-4"
+                  className="min-h-11 rounded-full border-border px-4"
                 >
                   <ArrowLeft className="mr-2 size-4" aria-hidden="true" />
                   Back
@@ -751,7 +751,7 @@ export function ExperienceBuilderModal({
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-11 bg-primary px-6 font-bold text-primary-foreground hover:bg-plum-hover"
+                  className="min-h-11 rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-plum-hover"
                 >
                   {submitting ? "Sending brief..." : "Send Project Brief"}
                   <ArrowRight className="ml-2 size-4" aria-hidden="true" />
@@ -767,7 +767,7 @@ export function ExperienceBuilderModal({
                 variant="outline"
                 onClick={handleBack}
                 disabled={step === 0}
-                className="min-h-11 border-border px-4"
+                className="min-h-11 rounded-full border-border px-4"
               >
                 <ArrowLeft className="mr-2 size-4" aria-hidden="true" />
                 Back
@@ -776,7 +776,7 @@ export function ExperienceBuilderModal({
               <Button
                 type="button"
                 onClick={handleNext}
-                className="min-h-11 bg-primary px-6 font-bold text-primary-foreground hover:bg-plum-hover"
+                className="min-h-11 rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-plum-hover"
               >
                 Continue
                 <ArrowRight className="ml-2 size-4" aria-hidden="true" />

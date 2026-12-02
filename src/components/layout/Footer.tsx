@@ -28,7 +28,7 @@ export function Footer({ config }: { config: SiteConfig }) {
   return (
     <footer
       data-surface="plum"
-      className="relative overflow-hidden border-t border-paper/15 bg-plum text-paper"
+      className="jm-grain relative overflow-hidden border-t border-paper/15 bg-plum text-paper"
     >
       <Container className="pb-10 pt-14 md:pt-20">
         <div className="grid gap-10 border-b border-paper/15 pb-12 md:grid-cols-12 md:gap-8">

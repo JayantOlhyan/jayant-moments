@@ -31,12 +31,12 @@ export function OccasionCard({
     >
       <div
         className={cn(
-          "relative aspect-[4/3] w-full overflow-hidden bg-paper-raised",
+          "relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-border/75 bg-paper-raised shadow-[var(--shadow-soft)]",
           isHorizontal && "lg:aspect-auto lg:min-h-[300px]",
         )}
       >
         {occasion.mediaId ? (
-          <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:group-hover:scale-100">
+          <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:group-hover:scale-100">
             <EditorialPhoto
               mediaId={occasion.mediaId}
               decorative
@@ -48,9 +48,9 @@ export function OccasionCard({
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-full w-full items-center justify-center bg-plum p-7"
+            className="jm-grain relative flex h-full w-full items-center justify-center overflow-hidden bg-plum p-7"
           >
-            <div className="flex min-h-[72%] w-[75%] max-w-[230px] flex-col justify-between bg-paper px-6 py-7 text-primary">
+            <div className="relative z-10 flex min-h-[72%] w-[75%] max-w-[230px] flex-col justify-between rounded-[18px] bg-paper px-6 py-7 text-primary shadow-[var(--shadow-paper)]">
               <span className="text-xs text-muted-foreground">A digital keepsake</span>
               <span className="my-6 font-display text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.15]">A life well celebrated.</span>
               <span className="h-px w-10 bg-primary/40" />

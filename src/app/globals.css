@@ -28,10 +28,12 @@
   --font-display: var(--font-lora), Georgia, serif;
   --font-body: var(--font-instrument-sans), Arial, sans-serif;
   --container: 1280px;
-  --radius-control: 4px;
-  --radius-card: 8px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-panel: 28px;
   --radius-pill: 999px;
-  --shadow-paper: 0 12px 40px rgb(64 35 51 / 10%);
+  --shadow-paper: 0 24px 60px -28px rgb(64 35 51 / 16%), 0 6px 18px -8px rgb(64 35 51 / 8%);
+  --shadow-soft: 0 10px 30px -16px rgb(64 35 51 / 12%), 0 2px 8px -4px rgb(64 35 51 / 6%);
 
   /* Motion durations */
   --motion-fast: 160ms;
@@ -57,7 +59,7 @@
   --border: var(--jm-line);
   --input: var(--jm-plum);
   --ring: var(--jm-plum);
-  --radius: 4px;
+  --radius: 14px;
 }
 
 @theme inline {
@@ -139,6 +141,21 @@
     font-weight: 400;
     overflow-wrap: break-word;
     min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--jm-plum);
+    color: var(--jm-paper);
   }
 
   /* Instant, visible keyboard focus across paper and plum surfaces */
@@ -352,29 +369,34 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
 
 /* Experiential home components — tokenized, reduced-motion-safe */
 .jm-arch {
-  border-radius: 999px 999px var(--radius-card) var(--radius-card) / 46% 46% var(--radius-card) var(--radius-card);
+  border-radius: 999px 999px var(--radius-panel) var(--radius-panel) / 48% 48% var(--radius-panel) var(--radius-panel);
   overflow: hidden;
   position: relative;
   isolation: isolate;
 }
 
+.jm-grain {
+  position: relative;
+}
+
+.jm-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .jm-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.jm-eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  background: var(--jm-brass);
-  transform: rotate(45deg);
-  flex: none;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .jm-ftr-mast {
@@ -447,25 +469,6 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
   }
 }
 
-@keyframes jm-scroll-cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
 .jm-marquee-track {
   display: inline-flex;
   white-space: nowrap;
@@ -519,10 +522,6 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
   .jm-float-mark {
     animation: jm-float-mark 6s ease-in-out infinite;
   }
-
-  .jm-scroll-cue-line {
-    animation: jm-scroll-cue 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -530,8 +529,7 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
   .jm-kenburns,
   .jm-mock-scroll,
   .jm-eq.jm-eq-on i,
-  .jm-float-mark,
-  .jm-scroll-cue-line {
+  .jm-float-mark {
     animation: none !important;
     transform: none !important;
   }

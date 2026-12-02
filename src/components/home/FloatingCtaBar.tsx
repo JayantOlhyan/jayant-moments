@@ -50,14 +50,14 @@ export function FloatingCtaBar({ onCreateClick }: FloatingCtaBarProps) {
       >
         <Link
           href="/work"
-          className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-primary bg-paper-raised px-3 text-sm font-bold text-primary"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-primary bg-paper-raised px-3 text-sm font-bold text-primary"
         >
           Explore Work
         </Link>
         <button
           type="button"
           onClick={onCreateClick}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-primary px-3 text-sm font-bold text-primary-foreground"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-3 text-sm font-bold text-primary-foreground"
         >
           Create Yours
           <ArrowUpRight className="size-4" aria-hidden="true" />

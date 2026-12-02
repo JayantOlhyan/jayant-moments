@@ -5,6 +5,7 @@ import { ArrowLeftRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 
 const PERSONA_DIMENSIONS = [
   { label: "Hosts", value: "Your names & voices" },
@@ -64,11 +65,13 @@ export function ComparisonSliderSection() {
     >
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
-            <p className="jm-eyebrow text-muted-foreground">Personalisation</p>
+          <EditorialReveal className="lg:col-span-6">
+            <p className="text-sm font-medium text-muted-foreground">
+              Personalisation
+            </p>
             <h2
               id="personal-heading"
-              className="mt-4 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-primary"
+              className="mt-3 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-primary"
             >
               Built around <span className="italic text-brass">you.</span>
             </h2>
@@ -93,13 +96,13 @@ export function ComparisonSliderSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </EditorialReveal>
 
           {/* Interactive Before/After Slider */}
           <div className="lg:col-span-6">
             <div
               ref={containerRef}
-              className="relative mx-auto aspect-[4/5] max-h-[600px] w-full max-w-[490px] overflow-hidden rounded-[var(--radius-card)] border border-border bg-background shadow-[var(--shadow-paper)] select-none"
+              className="relative mx-auto aspect-[4/5] max-h-[600px] w-full max-w-[490px] overflow-hidden rounded-[28px] border border-border bg-background shadow-[var(--shadow-paper)] select-none"
             >
               {/* Right side: Bespoke Jayant Moments experience */}
               <div className="absolute inset-0 bg-plum text-paper">

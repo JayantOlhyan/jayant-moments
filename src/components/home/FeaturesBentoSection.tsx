@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
+import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const MINI_EVENTS = [
@@ -75,14 +76,14 @@ export function FeaturesBentoSection() {
       className="bg-background py-16 md:py-24"
     >
       <Container>
-        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="jm-eyebrow text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               Inside every website
             </p>
             <h2
               id="features-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
             >
               Everything your guests need.
             </h2>
@@ -91,10 +92,10 @@ export function FeaturesBentoSection() {
             Tap around — the countdown ticks live, the RSVP responds, the
             schedule switches, and the atmosphere controls respond instantly.
           </p>
-        </div>
+        </EditorialReveal>
 
         {/* 3x3 hairline bento grid */}
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-border bg-border shadow-[var(--shadow-soft)] md:grid-cols-2 lg:grid-cols-3">
           {/* 1. RSVP */}
           <div className="flex min-h-[250px] flex-col bg-background p-6 transition-colors hover:bg-paper-raised sm:p-8">
             <div className="flex items-center justify-between">
@@ -242,7 +243,7 @@ export function FeaturesBentoSection() {
               ).map((id) => (
                 <div
                   key={id}
-                  className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-control)] border border-border bg-paper-raised"
+                  className="relative aspect-[4/3] overflow-hidden rounded-[12px] border border-border bg-paper-raised"
                 >
                   <EditorialPhoto
                     mediaId={id}
@@ -271,7 +272,7 @@ export function FeaturesBentoSection() {
               A live countdown anchored to your ceremony or milestone opening
               hour.
             </p>
-            <div className="mt-auto grid grid-cols-4 gap-2 pt-5">
+            <div className="mt-auto grid grid-cols-4 gap-2 pt-5 tabular-nums">
               {[
                 { v: countdown.d, label: "DAYS" },
                 { v: countdown.h, label: "HRS" },
@@ -280,7 +281,7 @@ export function FeaturesBentoSection() {
               ].map((cell) => (
                 <div
                   key={cell.label}
-                  className="rounded-[var(--radius-control)] border border-border bg-paper-raised py-2 text-center"
+                  className="rounded-[12px] border border-border bg-paper-raised py-2 text-center"
                 >
                   <strong className="block font-display text-xl leading-none text-primary">
                     {cell.v}

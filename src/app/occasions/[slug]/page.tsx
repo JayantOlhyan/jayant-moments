@@ -63,7 +63,7 @@ export default async function OccasionDetailPage({
         <Container>
           <Link
             href="/occasions"
-            className="prose-link inline-flex min-h-11 items-center gap-2 text-base text-primary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background/85 px-4 py-1.5 text-sm font-bold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             <span>All occasions</span>
@@ -71,7 +71,7 @@ export default async function OccasionDetailPage({
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
-              <p className="text-sm font-bold text-primary">
+              <p className="text-xs font-medium tracking-[0.06em] text-brass">
                 {occasion.title}
               </p>
               <h1 className="mt-2 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.1] tracking-[-0.02em] text-primary">
@@ -81,7 +81,7 @@ export default async function OccasionDetailPage({
                 {occasion.intro}
               </p>
 
-              <div className="mt-6 rounded-[var(--radius-card)] border border-border bg-background p-6">
+              <div className="mt-6 rounded-[24px] border border-border bg-background p-6 shadow-[var(--shadow-soft)]">
                 <h2 className="font-sans text-sm font-bold text-primary">
                   Who this serves
                 </h2>
@@ -90,7 +90,7 @@ export default async function OccasionDetailPage({
                 </p>
                 <Link
                   href={`/inquire?occasion=${occasion.slug}`}
-                  className="mt-5 inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                  className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-plum-hover"
                 >
                   Inquire about{" "}
                   {occasion.slug === "corporate"
@@ -103,7 +103,7 @@ export default async function OccasionDetailPage({
             <div className="lg:col-span-5">
               {mediaAsset ? (
                 <figure>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] border border-border bg-paper">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-border/80 bg-paper shadow-[var(--shadow-paper)]">
                     <EditorialPhoto
                       mediaId={mediaAsset.id}
                       priority
@@ -111,7 +111,7 @@ export default async function OccasionDetailPage({
                       fallbackLabel={`${occasion.title} contextual visual`}
                     />
                   </div>
-                  <figcaption className="mt-2.5 text-xs text-muted-foreground">
+                  <figcaption className="mt-3 text-xs text-muted-foreground">
                     {mediaAsset.creditLine}. {mediaAsset.provenanceNote}
                   </figcaption>
                 </figure>
@@ -119,23 +119,23 @@ export default async function OccasionDetailPage({
                 <figure>
                   <div
                     data-surface="plum"
-                    className="rounded-[var(--radius-card)] bg-plum p-8 text-paper"
+                    className="jm-grain overflow-hidden rounded-[28px] bg-plum p-8 text-paper shadow-[var(--shadow-paper)]"
                   >
-                    <p className="text-xs font-bold text-rose">
+                    <p className="relative z-10 text-xs font-bold text-rose">
                       Original typographic chapter study
                     </p>
-                    <p className="mt-4 font-display text-5xl leading-none text-brass">
+                    <p className="relative z-10 mt-4 font-display text-5xl leading-none text-brass">
                       01
                     </p>
-                    <p className="mt-3 font-display text-2xl leading-snug text-paper">
+                    <p className="relative z-10 mt-3 font-display text-2xl leading-snug text-paper">
                       The chapters we carry. The people we thank.
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-paper/85">
+                    <p className="relative z-10 mt-3 text-sm leading-relaxed text-paper/85">
                       Designed for multi-generational readability without
                       attaching fictional career stories to stock portraits.
                     </p>
                   </div>
-                  <figcaption className="mt-2.5 text-xs text-muted-foreground">
+                  <figcaption className="mt-3 text-xs text-muted-foreground">
                     Original Jayant Moments editorial artwork for retirement and
                     farewell commissions.
                   </figcaption>
@@ -157,12 +157,15 @@ export default async function OccasionDetailPage({
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {occasion.possibilities.map((item) => (
+            {occasion.possibilities.map((item, idx) => (
               <article
                 key={item.title}
-                className="rounded-[var(--radius-card)] border border-border bg-paper-raised p-6"
+                className="rounded-[24px] border border-border bg-paper-raised p-6 shadow-[var(--shadow-soft)] transition-transform duration-300 hover:-translate-y-0.5 md:p-7"
               >
-                <h3 className="font-display text-2xl font-normal text-primary">
+                <span className="font-mono text-xs font-semibold tabular-nums text-brass">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-normal text-primary">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-foreground">
@@ -173,7 +176,7 @@ export default async function OccasionDetailPage({
           </div>
 
           {occasion.crossLink ? (
-            <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-sage-soft/55 p-6 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-border bg-sage-soft/55 p-6 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center">
               <div>
                 <h3 className="font-display text-xl text-primary">
                   {occasion.crossLink.label}
@@ -184,7 +187,7 @@ export default async function OccasionDetailPage({
               </div>
               <Link
                 href={occasion.crossLink.href}
-                className="prose-link inline-flex min-h-11 shrink-0 items-center gap-2 text-base font-bold text-primary"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-primary/25 bg-background px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 <span>View corporate occasions</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -220,7 +223,7 @@ export default async function OccasionDetailPage({
               </ul>
             </div>
 
-            <div className="rounded-[var(--radius-card)] border border-border bg-background p-6 lg:col-span-5">
+            <div className="rounded-[28px] border border-border bg-background p-6 shadow-[var(--shadow-soft)] md:p-7 lg:col-span-5">
               <h2 className="font-display text-2xl text-primary">
                 Scope &amp; boundaries
               </h2>
@@ -273,7 +276,7 @@ export default async function OccasionDetailPage({
               </p>
               <Link
                 href={`/inquire?occasion=${occasion.slug}`}
-                className="mt-5 inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-plum-hover"
               >
                 Tell us about your occasion
               </Link>

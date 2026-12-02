@@ -49,7 +49,7 @@ interface BrandLockupProps {
 }
 
 /**
- * Horizontal brand lockup pairing the sleek JM monogram with the Lora wordmark.
+ * Horizontal brand lockup pairing the sleek JM monogram with a hairline and Lora wordmark.
  */
 export function BrandLockup({
   tone = "plum",
@@ -57,7 +57,13 @@ export function BrandLockup({
   className,
 }: BrandLockupProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-3",
+        tone === "white" ? "text-paper" : "text-primary",
+        className,
+      )}
+    >
       <BrandLogo
         variant="monogram"
         tone={tone}
@@ -66,13 +72,18 @@ export function BrandLockup({
           compact ? "w-8 sm:w-9" : "w-9 sm:w-10",
         )}
       />
-      <BrandLogo
-        variant="wordmark"
-        tone={tone}
-        className={cn(
-          compact ? "w-[126px] sm:w-[152px]" : "w-[138px] sm:w-[172px]",
-        )}
+      <span
+        aria-hidden="true"
+        className="h-5 w-px shrink-0 bg-current opacity-25"
       />
+      <span
+        className={cn(
+          "font-display leading-none tracking-[-0.02em] whitespace-nowrap",
+          compact ? "text-[1.125rem] sm:text-[1.25rem]" : "text-[1.2rem] sm:text-[1.35rem]",
+        )}
+      >
+        Jayant Moments
+      </span>
     </span>
   );
 }

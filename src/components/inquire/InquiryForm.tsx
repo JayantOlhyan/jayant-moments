@@ -846,7 +846,7 @@ export function InquiryForm({
           type="submit"
           size="lg"
           disabled={submissionState.status === "submitting"}
-          className="min-h-12 px-7 text-base font-bold"
+          className="min-h-12 rounded-full px-8 text-base font-bold shadow-[var(--shadow-soft)]"
         >
           {submissionState.status === "submitting"
             ? "Sending your inquiry…"

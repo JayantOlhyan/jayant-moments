@@ -292,7 +292,7 @@ export function ConceptPreview({ work }: ConceptPreviewProps) {
                       aria-pressed={active}
                       onClick={() => setSelectedOption(option)}
                       className={cn(
-                        "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border px-4 py-2 text-sm transition-colors",
+                        "inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2 text-sm transition-colors",
                         active
                           ? "border-primary bg-primary font-bold text-primary-foreground"
                           : "border-input bg-background text-primary hover:bg-rose-soft",

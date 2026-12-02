@@ -49,7 +49,7 @@ export function LiveDemoModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="max-h-[92svh] w-full max-w-[820px] overflow-y-auto rounded-[var(--radius-card)] border border-paper/20 bg-plum p-0 text-paper shadow-[var(--shadow-paper)] sm:max-w-[820px]"
+        className="max-h-[92svh] w-full max-w-[820px] overflow-y-auto rounded-[28px] border border-paper/20 bg-plum p-0 text-paper shadow-[var(--shadow-paper)] sm:max-w-[820px]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-paper/15 bg-plum/95 px-5 py-4 backdrop-blur-sm sm:px-7">
           <div className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export function LiveDemoModal({
                 variant="outline"
                 size="icon"
                 aria-label="Close live concept preview"
-                className="min-h-11 min-w-11 border-paper/30 bg-transparent text-paper hover:bg-paper hover:text-plum"
+                className="min-h-11 min-w-11 rounded-full border-paper/30 bg-transparent text-paper hover:bg-paper hover:text-plum"
               />
             }
           >
@@ -220,7 +220,7 @@ export function LiveDemoModal({
                     designCard.occasionPreset,
                   )
                 }
-                className="min-h-11 bg-paper px-5 font-bold text-plum hover:bg-rose"
+                className="min-h-11 rounded-full bg-paper px-5 font-bold text-plum hover:bg-rose"
               >
                 I want mine like this
                 <ArrowUpRight className="ml-2 size-4" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function LiveDemoModal({
               <Link
                 href={`/work/${workItem.slug}`}
                 onClick={() => onOpenChange(false)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-paper/35 px-5 py-2 text-sm font-bold text-paper transition-colors hover:border-paper hover:bg-paper/10"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/35 px-5 py-2 text-sm font-bold text-paper transition-colors hover:border-paper hover:bg-paper/10"
               >
                 Full concept study
               </Link>

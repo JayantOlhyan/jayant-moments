@@ -4,15 +4,25 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Play } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import {
+  EditorialReveal,
+  ParallaxPlane,
+} from "@/components/motion/MotionPrimitives";
 import { useHomeExperience } from "@/components/home/HomeExperienceProvider";
 import { SUITE_FAN_CARDS } from "@/data/home-showcase";
 import { cn } from "@/lib/utils";
 
 function useLiveCountdown(targetIso: string) {
-  const [parts, setParts] = React.useState({ d: "14", h: "08", m: "24", s: "10" });
+  const [parts, setParts] = React.useState({
+    d: "14",
+    h: "08",
+    m: "24",
+    s: "10",
+  });
 
   React.useEffect(() => {
     const targetMs = new Date(targetIso).getTime();
@@ -40,6 +50,7 @@ function useLiveCountdown(targetIso: string) {
 export function ExperiencesShowcase() {
   const { openDemo, openSuiteLightbox } = useHomeExperience();
   const countdown = useLiveCountdown("2026-12-14T19:00:00+05:30");
+  const shouldReduce = useReducedMotion();
 
   return (
     <section
@@ -48,12 +59,14 @@ export function ExperiencesShowcase() {
       className="bg-paper-raised py-16 md:py-24"
     >
       <Container>
-        <div className="grid gap-6 pb-12 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="grid gap-6 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="jm-eyebrow text-muted-foreground">Three formats</p>
+            <p className="text-sm font-medium text-muted-foreground">
+              Three formats
+            </p>
             <h2
               id="experiences-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
             >
               Everything your celebration needs.
             </h2>
@@ -62,10 +75,10 @@ export function ExperiencesShowcase() {
             Three formats sharing one considered visual language — so your
             invitation, event website, and keepsake feel part of the same story.
           </p>
-        </div>
+        </EditorialReveal>
 
         {/* 01 Event Websites */}
-        <div className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
+        <EditorialReveal className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-6">
             <span className="font-display text-2xl italic text-brass">01</span>
             <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-tight text-primary">
@@ -77,21 +90,26 @@ export function ExperiencesShowcase() {
               notes readable across generations.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {["Programme", "Maps", "Countdown", "Gallery", "Dress notes", "RSVP"].map(
-                (chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-[var(--radius-pill)] border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-primary"
-                  >
-                    {chip}
-                  </li>
-                ),
-              )}
+              {[
+                "Programme",
+                "Maps",
+                "Countdown",
+                "Gallery",
+                "Dress notes",
+                "RSVP",
+              ].map((chip) => (
+                <li
+                  key={chip}
+                  className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary"
+                >
+                  {chip}
+                </li>
+              ))}
             </ul>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Link
                 href="/services#event-websites"
-                className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-plum-hover"
               >
                 Explore Event Websites
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -106,22 +124,27 @@ export function ExperiencesShowcase() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[460px] items-center justify-center lg:col-span-6">
-            <div
-              aria-hidden="true"
-              className="jm-arch absolute inset-y-2 inset-x-6 border border-border bg-rose/40 sm:inset-x-10"
+          <div className="relative flex min-h-[480px] items-center justify-center lg:col-span-6">
+            <ParallaxPlane
+              offset={16}
+              className="pointer-events-none absolute flex w-full items-center justify-center"
             >
-              <EditorialPhoto
-                mediaId="outdoor-gathering"
-                sizes="480px"
-                fallbackLabel="Celebration table backdrop"
-              />
-              <span className="pointer-events-none absolute inset-2.5 rounded-[inherit] border border-paper/55" />
-            </div>
+              <div
+                aria-hidden="true"
+                className="jm-arch relative aspect-[4/5] w-[82%] max-w-[390px] border border-border bg-rose/40 shadow-[var(--shadow-soft)]"
+              >
+                <EditorialPhoto
+                  mediaId="outdoor-gathering"
+                  sizes="420px"
+                  fallbackLabel="Celebration table backdrop"
+                />
+                <span className="pointer-events-none absolute inset-3 rounded-[inherit] border border-paper/55" />
+              </div>
+            </ParallaxPlane>
 
             {/* Phone with auto-scrolling mini event site */}
-            <div className="relative z-10 w-[256px] rounded-[38px] bg-ink p-2 shadow-2xl ring-1 ring-paper/15 sm:w-[272px]">
-              <div className="relative aspect-[9/19] overflow-hidden rounded-[30px] bg-paper text-ink">
+            <div className="relative z-10 w-[256px] rounded-[42px] bg-ink p-2.5 shadow-[var(--shadow-paper)] ring-1 ring-paper/15 sm:w-[272px]">
+              <div className="relative aspect-[9/19] overflow-hidden rounded-[34px] bg-paper text-ink">
                 <div className="jm-mock-scroll">
                   <div className="relative flex h-[270px] flex-col items-center justify-center overflow-hidden bg-plum p-4 text-center text-paper">
                     <EditorialPhoto
@@ -135,7 +158,7 @@ export function ExperiencesShowcase() {
                     />
                     <div className="relative z-10 flex flex-col items-center">
                       <BrandLogo variant="monogram" tone="white" className="w-7" />
-                      <p className="mt-2 text-[9px] uppercase tracking-[0.26em] text-rose">
+                      <p className="mt-2 text-[10px] font-medium text-rose">
                         Studio study
                       </p>
                       <p className="mt-1 font-display text-2xl leading-tight">
@@ -148,10 +171,10 @@ export function ExperiencesShowcase() {
                   </div>
 
                   <div className="border-b border-border bg-paper-raised p-4 text-center">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-brass">
+                    <p className="text-[10px] font-bold text-brass">
                       Counting down
                     </p>
-                    <div className="mt-2 grid grid-cols-4 gap-1.5">
+                    <div className="mt-2 grid grid-cols-4 gap-1.5 tabular-nums">
                       {[
                         { v: countdown.d, k: "DAYS" },
                         { v: countdown.h, k: "HRS" },
@@ -160,7 +183,7 @@ export function ExperiencesShowcase() {
                       ].map((item) => (
                         <div
                           key={item.k}
-                          className="rounded-[var(--radius-control)] border border-border bg-background py-1.5"
+                          className="rounded-[12px] border border-border bg-background py-1.5"
                         >
                           <strong className="block font-display text-base text-primary">
                             {item.v}
@@ -174,7 +197,7 @@ export function ExperiencesShowcase() {
                   </div>
 
                   <div className="space-y-2 border-b border-border p-4">
-                    <p className="text-center text-[9px] font-bold uppercase tracking-[0.22em] text-brass">
+                    <p className="text-center text-[10px] font-bold text-brass">
                       The celebrations
                     </p>
                     {[
@@ -184,7 +207,7 @@ export function ExperiencesShowcase() {
                     ].map((ev) => (
                       <div
                         key={ev.name}
-                        className="flex items-center justify-between rounded-[var(--radius-control)] border border-border bg-paper-raised px-2.5 py-2 text-[10px]"
+                        className="flex items-center justify-between rounded-[12px] border border-border bg-paper-raised px-2.5 py-2 text-[10px]"
                       >
                         <strong className="font-display text-xs text-primary">
                           {ev.name}
@@ -195,7 +218,7 @@ export function ExperiencesShowcase() {
                   </div>
 
                   <div className="p-4 text-center">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-brass">
+                    <p className="text-[10px] font-bold text-brass">
                       Will you join us?
                     </p>
                     <div className="mt-2 space-y-1.5 text-[10px] font-bold">
@@ -211,10 +234,10 @@ export function ExperiencesShowcase() {
               </div>
             </div>
           </div>
-        </div>
+        </EditorialReveal>
 
-        {/* 02 Digital Invitations & Motion Openings (reversed on desktop) */}
-        <div className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
+        {/* 02 Digital Invitations & Motion Openings */}
+        <EditorialReveal className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:order-2 lg:col-span-6">
             <span className="font-display text-2xl italic text-brass">02</span>
             <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-tight text-primary">
@@ -234,7 +257,7 @@ export function ExperiencesShowcase() {
               ].map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-[var(--radius-pill)] border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-primary"
+                  className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary"
                 >
                   {chip}
                 </li>
@@ -243,7 +266,7 @@ export function ExperiencesShowcase() {
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Link
                 href="/services#digital-invitations"
-                className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-plum-hover"
               >
                 Explore Digital Invitations
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -258,24 +281,29 @@ export function ExperiencesShowcase() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[460px] items-center justify-center lg:order-1 lg:col-span-6">
-            <div
-              aria-hidden="true"
-              className="jm-arch absolute inset-y-2 inset-x-6 border border-border bg-sage/40 sm:inset-x-10"
+          <div className="relative flex min-h-[480px] items-center justify-center lg:order-1 lg:col-span-6">
+            <ParallaxPlane
+              offset={16}
+              className="pointer-events-none absolute flex w-full items-center justify-center"
             >
-              <EditorialPhoto
-                mediaId="family-gathering"
-                sizes="480px"
-                fallbackLabel="Candlelit celebration setting"
-              />
-              <span className="pointer-events-none absolute inset-2.5 rounded-[inherit] border border-paper/55" />
-            </div>
+              <div
+                aria-hidden="true"
+                className="jm-arch relative aspect-[4/5] w-[82%] max-w-[390px] border border-border bg-sage/40 shadow-[var(--shadow-soft)]"
+              >
+                <EditorialPhoto
+                  mediaId="family-gathering"
+                  sizes="420px"
+                  fallbackLabel="Candlelit celebration setting"
+                />
+                <span className="pointer-events-none absolute inset-3 rounded-[inherit] border border-paper/55" />
+              </div>
+            </ParallaxPlane>
 
             <button
               type="button"
               onClick={() => openDemo("courtyard-invite")}
               aria-label="Open interactive invitation study preview"
-              className="group relative z-10 aspect-[9/16] w-[260px] overflow-hidden rounded-[22px] border border-paper/25 bg-plum shadow-2xl sm:w-[290px]"
+              className="group relative z-10 aspect-[9/16] w-[260px] overflow-hidden rounded-[28px] border border-paper/25 bg-plum shadow-[var(--shadow-paper)] transition-transform duration-300 hover:-translate-y-1 sm:w-[288px]"
             >
               <EditorialPhoto
                 mediaId="wedding-portrait"
@@ -284,22 +312,22 @@ export function ExperiencesShowcase() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-plum/90 via-plum/25 to-plum/30"
+                className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/20 to-plum/25"
               />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="inline-flex size-16 items-center justify-center rounded-full bg-plum/90 text-paper shadow-lg ring-8 ring-paper/20 transition-transform group-hover:scale-105">
+                <span className="inline-flex size-16 items-center justify-center rounded-full bg-paper/92 text-plum shadow-xl ring-8 ring-paper/20 transition-transform duration-300 group-hover:scale-105">
                   <Play className="ml-0.5 size-6 fill-current" aria-hidden="true" />
                 </span>
               </span>
-              <span className="absolute bottom-4 left-4 rounded-full bg-plum/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-paper backdrop-blur-sm">
-                Studio concept · Tap to open
+              <span className="absolute bottom-4 left-4 rounded-full bg-plum/85 px-4 py-1.5 text-xs font-semibold whitespace-nowrap text-paper backdrop-blur-sm">
+                Interactive preview
               </span>
             </button>
           </div>
-        </div>
+        </EditorialReveal>
 
         {/* 03 Invitation Suites & Keepsakes (interactive 5-card fan) */}
-        <div className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
+        <EditorialReveal className="grid items-center gap-10 border-t border-border py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-6">
             <span className="font-display text-2xl italic text-brass">03</span>
             <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-tight text-primary">
@@ -320,7 +348,7 @@ export function ExperiencesShowcase() {
               ].map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-[var(--radius-pill)] border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-primary"
+                  className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary"
                 >
                   {chip}
                 </li>
@@ -329,7 +357,7 @@ export function ExperiencesShowcase() {
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Link
                 href="/services#digital-stories-keepsakes"
-                className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-pill)] bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-plum-hover"
               >
                 Explore Suites &amp; Keepsakes
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -345,29 +373,42 @@ export function ExperiencesShowcase() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="group relative flex min-h-[420px] items-center justify-center sm:min-h-[460px]">
+            <div className="relative flex min-h-[430px] items-center justify-center sm:min-h-[470px]">
               {SUITE_FAN_CARDS.map((card, idx) => {
                 const surfaceClass =
                   card.surface === "plum"
-                    ? "bg-plum text-paper border-brass/50"
+                    ? "bg-plum text-paper border-brass/45"
                     : card.surface === "rose"
-                      ? "bg-rose text-plum border-primary/20"
+                      ? "bg-rose text-plum border-primary/15"
                       : card.surface === "sage"
-                        ? "bg-sage text-plum border-primary/20"
+                        ? "bg-sage text-plum border-primary/15"
                         : "bg-background text-plum border-border";
 
                 return (
-                  <button
+                  <motion.button
                     key={card.id}
                     type="button"
                     onClick={() => openSuiteLightbox(idx)}
                     aria-label={`Inspect ${card.title} card from the suite`}
+                    initial={false}
+                    whileHover={
+                      shouldReduce
+                        ? undefined
+                        : {
+                            y: -14,
+                            scale: 1.06,
+                            zIndex: 25,
+                          }
+                    }
+                    transition={{ type: "spring", stiffness: 280, damping: 24 }}
                     style={{
-                      transform: `translate(-50%, -54%) rotate(${card.tiltDeg}deg) translateX(${card.offsetPct}%)`,
+                      x: `calc(-50% + ${card.offsetPct}%)`,
+                      y: "-54%",
+                      rotate: card.tiltDeg,
                       zIndex: card.zIndex,
                     }}
                     className={cn(
-                      "absolute top-1/2 left-1/2 flex aspect-[9/14] w-[150px] flex-col justify-between rounded-[14px] border p-3 text-left shadow-[var(--shadow-paper)] transition-transform duration-500 hover:z-20 hover:-translate-y-[58%] hover:scale-105 sm:w-[184px] sm:p-4",
+                      "absolute top-1/2 left-1/2 flex aspect-[9/14] w-[150px] flex-col justify-between rounded-[20px] border p-3.5 text-left shadow-[var(--shadow-paper)] sm:w-[186px] sm:p-4",
                       surfaceClass,
                     )}
                   >
@@ -377,12 +418,12 @@ export function ExperiencesShowcase() {
                         tone={card.surface === "plum" ? "white" : "plum"}
                         className="w-5 sm:w-6"
                       />
-                      <span className="text-[8px] font-bold uppercase tracking-[0.16em] opacity-80">
+                      <span className="text-[9px] font-bold opacity-80">
                         {card.label}
                       </span>
                     </div>
 
-                    <div className="relative my-2 aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-current/15 bg-paper">
+                    <div className="relative my-2 aspect-[4/3] w-full overflow-hidden rounded-[12px] border border-current/15 bg-paper">
                       {card.mediaId ? (
                         <EditorialPhoto
                           mediaId={card.mediaId}
@@ -400,24 +441,24 @@ export function ExperiencesShowcase() {
                     </div>
 
                     <div>
-                      <p className="text-[8px] font-bold uppercase tracking-[0.16em] opacity-75">
+                      <p className="text-[9px] font-semibold opacity-75">
                         {card.eyebrow}
                       </p>
                       <p className="mt-0.5 font-display text-sm leading-tight sm:text-base">
                         {card.title}
                       </p>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
 
-              <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-1.5">
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-2">
                 {SUITE_FAN_CARDS.map((card, idx) => (
                   <button
                     key={card.id}
                     type="button"
                     onClick={() => openSuiteLightbox(idx)}
-                    className="rounded-[var(--radius-pill)] border border-border bg-background px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary transition-colors hover:border-primary hover:bg-plum hover:text-paper"
+                    className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors duration-200 hover:border-primary hover:bg-plum hover:text-paper"
                   >
                     {card.label}
                   </button>
@@ -425,7 +466,7 @@ export function ExperiencesShowcase() {
               </div>
             </div>
           </div>
-        </div>
+        </EditorialReveal>
       </Container>
     </section>
   );

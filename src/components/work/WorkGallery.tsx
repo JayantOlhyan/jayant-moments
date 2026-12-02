@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "motion/react";
 import {
   WORK_FILTERS,
   type WorkFilterCategory,
@@ -27,7 +28,7 @@ export function WorkGallery({ items, initialCategory = "all" }: WorkGalleryProps
       <div
         role="group"
         aria-label="Filter concepts by occasion category"
-        className="flex flex-wrap gap-x-7 gap-y-1 border-b border-border"
+        className="inline-flex flex-wrap gap-1.5 rounded-[22px] border border-border bg-paper-raised p-1.5 shadow-xs"
       >
         {WORK_FILTERS.map((filter) => {
           const active = selected === filter.id;
@@ -38,13 +39,20 @@ export function WorkGallery({ items, initialCategory = "all" }: WorkGalleryProps
               aria-pressed={active}
               onClick={() => setSelected(filter.id)}
               className={cn(
-                "-mb-px inline-flex min-h-12 items-center border-b-2 px-1 py-3 text-base transition-colors duration-200",
+                "relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200",
                 active
-                  ? "border-primary font-bold text-primary"
-                  : "border-transparent text-muted-foreground hover:border-line hover:text-primary",
+                  ? "text-paper"
+                  : "text-muted-foreground hover:text-primary",
               )}
             >
-              {filter.label}
+              {active ? (
+                <motion.span
+                  layoutId="work-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-plum shadow-xs"
+                />
+              ) : null}
+              <span className="relative z-10">{filter.label}</span>
             </button>
           );
         })}

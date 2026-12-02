@@ -137,7 +137,7 @@ export default function InquirePage({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[var(--radius-card)] border border-border bg-background p-6 sm:p-8">
+            <div className="rounded-[28px] border border-border bg-background p-6 shadow-[var(--shadow-soft)] sm:p-8">
               <Suspense
                 fallback={
                   <InquiryForm

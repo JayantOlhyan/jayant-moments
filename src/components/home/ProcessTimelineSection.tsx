@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Container } from "@/components/layout/Container";
+import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 import { HOME_TIMELINE_STEPS } from "@/data/home-showcase";
 
 export function ProcessTimelineSection() {
@@ -38,15 +39,15 @@ export function ProcessTimelineSection() {
       id="process"
       data-surface="plum"
       aria-labelledby="process-heading"
-      className="bg-plum py-16 text-paper md:py-24"
+      className="jm-grain bg-plum py-16 text-paper md:py-24"
     >
-      <Container>
-        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+      <Container className="relative z-10">
+        <EditorialReveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="jm-eyebrow text-rose">How it works</p>
+            <p className="text-sm font-medium text-rose">How it works</p>
             <h2
               id="process-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-paper"
+              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-paper"
             >
               From idea to celebration.
             </h2>
@@ -55,7 +56,7 @@ export function ProcessTimelineSection() {
             A calm, written-scope process — you always know what happens next
             before any design goes live.
           </p>
-        </div>
+        </EditorialReveal>
 
         <div ref={trackRef} className="relative">
           {/* Desktop horizontal connecting track */}

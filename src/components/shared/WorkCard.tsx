@@ -15,8 +15,8 @@ export function WorkCard({ work, priority = false }: WorkCardProps) {
       href={`/work/${work.slug}`}
       className="group flex h-full min-w-0 flex-col text-foreground outline-offset-4"
     >
-      <div className="relative aspect-[16/11] w-full overflow-hidden bg-paper-raised">
-        <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:group-hover:scale-100">
+      <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[24px] border border-border/75 bg-paper-raised shadow-[var(--shadow-soft)]">
+        <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:group-hover:scale-100">
           <ConceptThumbnail work={work} priority={priority} />
         </div>
       </div>

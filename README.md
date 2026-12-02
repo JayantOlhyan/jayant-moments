@@ -30,6 +30,10 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
   - Elevated the sleek **JM** monogram across the entire site: added `<BrandLockup>` (`src/components/shared/BrandLogo.tsx`) in `Header` and `MobileMenu`, restored `<StartupIntro />` in `src/app/layout.tsx`, upgraded `Footer` with the JM monogram, occasion quick-links, and monumental `Jayant Moments` masthead, and integrated the monogram into the Hero floating arch card, Work Rail `"Yours"` card, Emotional Moment, Final CTA, Experience Builder, Live Demo, and Floating Launcher.
   - Built all 16 homepage sections and 3 interactive modals (`HeroShowcase`, `MarqueeStrip`, `StatementSection`, `ExperiencesShowcase` with auto-scrolling phone + vertical preview + 5-card fanned suite, `LiveDemoSection` with interactive scrollable phone + 5-card `Fresh from the studio` strip, `WorkRailSection`, `StyleSelectorSection`, `FeaturesBentoSection` 3×3 grid, `ComparisonSliderSection` draggable Before/After slider, `ProcessTimelineSection` 5-step scroll progress bar, `OccasionsShowcaseSection`, `EmotionalMomentSection`, `StudioPromiseSection`, `PackagesSection`, `HomeFaqSection`, `FinalCtaSection`, `ExperienceBuilderModal`, `LiveDemoModal`, `SuiteLightboxModal`, and `FloatingCtaBar`), strictly using canonical `DESIGN.md` tokens and honest studio-study framing.
   - Resolved all Next.js 16 & React 19 dev/build warnings across every route: unique modal keys in `HomeExperienceProvider`, Next.js 16 `loading`/`fetchPriority` image optimization on `EditorialPhoto`, `ServiceCatalogue`, `OccasionCard`, and `WorkGallery`/`ConceptThumbnail`, and `metadataBase` local origin fallback in `src/app/layout.tsx`.
+- [x] **Phase 6 (Editorial Motion Craft & Softened Tactile Geometry):**
+  - Integrated `motion/react` with `<MotionProvider>` (`<MotionConfig reducedMotion="user">`), `ScrollProgressSpine`, `EditorialReveal`, `ParallaxPlane`, and `MagneticButton` in [src/components/motion/MotionPrimitives.tsx](./src/components/motion/MotionPrimitives.tsx), plus spring-animated `layoutId` pill indicators in `HeaderNav`, `LiveDemoSection`, `StyleSelectorSection`, and `WorkGallery`.
+  - Softened border radii across all surfaces (`--radius-control: 14px`, `--radius-card: 24px`, `--radius-panel: 28px`, pill CTAs/badges) with warm paper shadows (`--shadow-soft`, `--shadow-paper`), subtle `.jm-grain` texture on plum bands, tightened `JM | Jayant Moments` lockup in `BrandLogo`, clean Hero study-bar & `.jm-arch` framing, and zero `transition-all` declarations.
+  - Extended tactile refinement consistently across all inner pages and modals (`/occasions`, `/occasions/[slug]`, `/services`, `/work`, `/work/[slug]`, `/studio`, `/inquire`, `ExperienceBuilderModal`, `LiveDemoModal`, `SuiteLightboxModal`, and `FloatingCtaBar`) while preserving canonical Paper/Plum/Rose/Brass/Sage tokens and `DESIGN.md` scope discipline.
 - [ ] **Production Launch:** Blocked on owner business, legal, domain, and inquiry destination approvals listed in [Launch Blockers](#launch-blockers).
 
 ---
@@ -70,6 +74,15 @@ npm test                     # vitest run
 npm run build                # Production Next.js build
 npm run start                # Serve production build locally
 ```
+
+### Verification Summary (Phase 6 Craft & Motion Release)
+
+- `npm run typecheck`: `0` errors
+- `npm run lint`: `0` errors, `0` warnings
+- `npm test`: `2` test files, `19/19` tests passing (`content-and-seo.test.ts` + `inquiry.test.ts`)
+- `npm run build`: `23/23` static/SSG/dynamic pages generated cleanly
+- **Hallmark `sloplint` (`--url http://localhost:3002/ --genre editorial`):** `0 FAIL, 0 REFLEX, 0 WARN`
+- **Playwright full-route audit (`17` routes × desktop `1440×900` + mobile `390×844` = `34/34` checks):** HTTP `200`, `0` console/page errors, `0px` horizontal overflow
 
 ### Verification Summary (Phase 3 Production Build)
 

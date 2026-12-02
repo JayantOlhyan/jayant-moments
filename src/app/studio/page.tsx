@@ -209,13 +209,13 @@ export default function StudioPage() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/inquire"
-              className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] bg-primary px-6 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-7 py-3 text-base font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-plum-hover"
             >
               Tell us about your occasion
             </Link>
             <Link
               href="/work"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-primary bg-background px-5 py-3 text-base font-bold text-primary transition-colors hover:bg-rose-soft"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary bg-background px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-rose-soft"
             >
               <span>Inspect studio concepts</span>
               <ArrowRight className="size-4" aria-hidden="true" />

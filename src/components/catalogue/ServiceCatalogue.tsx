@@ -17,7 +17,7 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
               href={`/services#${service.id}`}
               className="group block text-primary"
             >
-              <div className="catalogue-service-visual overflow-hidden bg-paper-raised">
+              <div className="catalogue-service-visual overflow-hidden rounded-[24px] border border-border/75 bg-paper-raised shadow-[var(--shadow-soft)]">
                 <Image
                   src={service.image}
                   width={1000}
@@ -25,7 +25,7 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
                   unoptimized
                   loading="eager"
                   alt=""
-                  className="aspect-[25/19] w-full object-contain"
+                  className="aspect-[25/19] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:group-hover:scale-100"
                   sizes="(max-width: 767px) 100vw, 33vw"
                 />
               </div>
@@ -61,7 +61,7 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
             <div>
-              <div className="catalogue-service-visual overflow-hidden bg-paper-raised">
+              <div className="catalogue-service-visual overflow-hidden rounded-[28px] border border-border/75 bg-paper-raised shadow-[var(--shadow-soft)]">
                 <Image
                   src={service.image}
                   width={1000}
@@ -117,17 +117,17 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={service.exampleHref}
-                  className="inline-flex min-h-11 items-center text-base font-bold text-primary underline underline-offset-4"
+                  className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-plum-hover"
                 >
                   Explore {service.exampleTitle}
                 </Link>
                 <Link
                   href="/inquire"
                   aria-label={`Discuss ${service.title.toLowerCase()}`}
-                  className="inline-flex min-h-11 items-center text-base text-primary underline underline-offset-4"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-paper-raised px-5 py-2 text-sm font-bold text-primary transition-colors hover:border-primary"
                 >
                   Discuss this service
                 </Link>

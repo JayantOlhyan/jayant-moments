@@ -64,7 +64,7 @@ export function SuiteLightboxModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="w-full max-w-[640px] rounded-[var(--radius-card)] border border-border bg-background p-5 text-foreground shadow-[var(--shadow-paper)] sm:max-w-[640px] sm:p-7"
+        className="w-full max-w-[640px] rounded-[28px] border border-border bg-background p-5 text-foreground shadow-[var(--shadow-paper)] sm:max-w-[640px] sm:p-7"
       >
         <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
           <div>
@@ -82,7 +82,7 @@ export function SuiteLightboxModal({
                 variant="outline"
                 size="icon"
                 aria-label="Close suite card preview"
-                className="min-h-11 min-w-11 border-border text-primary"
+                className="min-h-11 min-w-11 rounded-full border-border text-primary"
               />
             }
           >
@@ -115,7 +115,7 @@ export function SuiteLightboxModal({
                 </span>
               </div>
 
-              <div className="relative my-3 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-control)] border border-current/15 bg-paper">
+              <div className="relative my-3 aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-current/15 bg-paper">
                 {card.mediaId ? (
                   <EditorialPhoto
                     mediaId={card.mediaId}
@@ -157,7 +157,7 @@ export function SuiteLightboxModal({
                 variant="outline"
                 onClick={goPrev}
                 aria-label="Previous suite card"
-                className="min-h-11 min-w-11 border-border px-3"
+                className="min-h-11 min-w-11 rounded-full border-border px-3"
               >
                 <ChevronLeft className="size-4" aria-hidden="true" />
               </Button>
@@ -166,11 +166,11 @@ export function SuiteLightboxModal({
                 variant="outline"
                 onClick={goNext}
                 aria-label="Next suite card"
-                className="min-h-11 min-w-11 border-border px-3"
+                className="min-h-11 min-w-11 rounded-full border-border px-3"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </Button>
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="text-xs font-medium tracking-[0.04em] text-muted-foreground">
                 Card {index + 1} of {count}
               </span>
             </div>

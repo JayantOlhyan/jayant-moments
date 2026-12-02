@@ -51,7 +51,7 @@ export default async function WorkDetailPage({
         <Container>
           <Link
             href="/work"
-            className="prose-link inline-flex min-h-11 items-center gap-2 text-base text-primary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-4 py-1.5 text-sm font-bold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             <span>All studio concepts</span>
@@ -80,7 +80,7 @@ export default async function WorkDetailPage({
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-card)] border border-border bg-paper-raised p-6 lg:col-span-4">
+            <div className="rounded-[28px] border border-border bg-paper-raised p-6 shadow-[var(--shadow-soft)] lg:col-span-4">
               <dl className="space-y-4 text-base">
                 <div>
                   <dt className="text-sm font-bold text-primary">Status</dt>
@@ -100,7 +100,7 @@ export default async function WorkDetailPage({
 
               <Link
                 href={`/inquire?occasion=${work.occasion}`}
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-plum-hover"
               >
                 Discuss a similar project
               </Link>
@@ -142,7 +142,7 @@ export default async function WorkDetailPage({
                   {work.deliverables.map((deliv) => (
                     <li
                       key={deliv.title}
-                      className="rounded-[var(--radius-card)] border border-border bg-paper-raised p-4"
+                      className="rounded-[20px] border border-border bg-paper-raised p-5 shadow-[var(--shadow-soft)]"
                     >
                       <p className="font-bold text-primary">{deliv.title}</p>
                       <p className="mt-1 text-base text-foreground">

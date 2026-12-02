@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface NavLinkItem {
@@ -19,25 +20,33 @@ export function HeaderNav({ links }: HeaderNavProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="hidden items-center gap-7 lg:flex"
+      className="hidden items-center gap-6 lg:flex"
     >
-      <ul className="flex items-center gap-6">
+      <ul className="flex items-center gap-1.5">
         {links.map((item) => {
           const isActive =
-            pathname === item.href || pathname.startsWith(`${item.href}/`);
+            pathname === item.href ||
+            (!item.href.includes("#") && pathname.startsWith(`${item.href}/`));
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 items-center border-b-2 px-1 text-base transition-colors",
+                  "relative inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
                   isActive
-                    ? "border-primary font-bold text-primary"
-                    : "border-transparent font-normal text-foreground hover:border-line hover:text-primary",
+                    ? "font-bold text-primary"
+                    : "text-foreground/85 hover:bg-rose-soft/45 hover:text-primary",
                 )}
               >
-                {item.label}
+                {isActive ? (
+                  <motion.span
+                    layoutId="header-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-rose-soft/75"
+                  />
+                ) : null}
+                <span>{item.label}</span>
               </Link>
             </li>
           );
@@ -47,7 +56,7 @@ export function HeaderNav({ links }: HeaderNavProps) {
       <Link
         href="/inquire"
         aria-current={pathname === "/inquire" ? "page" : undefined}
-        className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-primary px-5 py-2.5 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-plum-hover"
       >
         Discuss a project
       </Link>
