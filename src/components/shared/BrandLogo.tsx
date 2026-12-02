@@ -41,3 +41,38 @@ export function BrandLogo({
     />
   );
 }
+
+interface BrandLockupProps {
+  tone?: "plum" | "white";
+  compact?: boolean;
+  className?: string;
+}
+
+/**
+ * Horizontal brand lockup pairing the sleek JM monogram with the Lora wordmark.
+ */
+export function BrandLockup({
+  tone = "plum",
+  compact = false,
+  className,
+}: BrandLockupProps) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <BrandLogo
+        variant="monogram"
+        tone={tone}
+        className={cn(
+          "shrink-0",
+          compact ? "w-8 sm:w-9" : "w-9 sm:w-10",
+        )}
+      />
+      <BrandLogo
+        variant="wordmark"
+        tone={tone}
+        className={cn(
+          compact ? "w-[126px] sm:w-[152px]" : "w-[138px] sm:w-[172px]",
+        )}
+      />
+    </span>
+  );
+}

@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { BrandLogo } from "@/components/shared/BrandLogo";
+import { BrandLockup } from "@/components/shared/BrandLogo";
 
 interface NavLinkItem {
   href: string;
@@ -58,7 +58,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
         <SheetHeader className="flex flex-row items-center justify-between border-b border-border px-5 py-4">
           <div className="flex flex-col gap-0.5 text-left">
             <SheetTitle className="font-display text-lg font-normal text-primary">
-              <BrandLogo variant="wordmark" tone="plum" className="w-[180px]" />
+              <BrandLockup tone="plum" compact />
               <span className="sr-only">Jayant Moments navigation</span>
             </SheetTitle>
             <SheetDescription className="text-xs text-muted-foreground">

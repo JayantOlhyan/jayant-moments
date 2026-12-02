@@ -349,3 +349,194 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
 @media (prefers-reduced-motion: reduce) {
   .catalogue-service-visual img { transition: none; transform: none; }
 }
+
+/* Experiential home components — tokenized, reduced-motion-safe */
+.jm-arch {
+  border-radius: 999px 999px var(--radius-card) var(--radius-card) / 46% 46% var(--radius-card) var(--radius-card);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.jm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.jm-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--jm-brass);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.jm-ftr-mast {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(247 241 232 / 22%);
+  transition: color 500ms ease, -webkit-text-stroke-color 500ms ease;
+}
+
+@media (hover: hover) {
+  .jm-ftr-mast:hover {
+    color: rgb(223 194 184 / 22%);
+    -webkit-text-stroke-color: rgb(223 194 184 / 70%);
+  }
+}
+
+@keyframes jm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes jm-kenburns {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes jm-mockscroll {
+  0%,
+  14% {
+    transform: translateY(0);
+  }
+  30%,
+  44% {
+    transform: translateY(-34%);
+  }
+  60%,
+  74% {
+    transform: translateY(-58%);
+  }
+  88%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jm-eq-bar {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+@keyframes jm-float-mark {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes jm-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.jm-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.jm-eq i {
+  display: block;
+  width: 4px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--jm-plum);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jm-marquee-track {
+    animation: jm-marquee 40s linear infinite;
+  }
+
+  .jm-marquee-wrap:hover .jm-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .jm-kenburns {
+    animation: jm-kenburns 24s ease-in-out infinite alternate;
+  }
+
+  .jm-mock-scroll {
+    animation: jm-mockscroll 18s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+
+  .jm-eq.jm-eq-on i {
+    animation: jm-eq-bar 0.95s ease-in-out infinite;
+  }
+
+  .jm-eq.jm-eq-on i:nth-child(2) {
+    animation-delay: -0.2s;
+  }
+
+  .jm-eq.jm-eq-on i:nth-child(3) {
+    animation-delay: -0.5s;
+  }
+
+  .jm-eq.jm-eq-on i:nth-child(4) {
+    animation-delay: -0.1s;
+  }
+
+  .jm-eq.jm-eq-on i:nth-child(5) {
+    animation-delay: -0.7s;
+  }
+
+  .jm-float-mark {
+    animation: jm-float-mark 6s ease-in-out infinite;
+  }
+
+  .jm-scroll-cue-line {
+    animation: jm-scroll-cue 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-marquee-track,
+  .jm-kenburns,
+  .jm-mock-scroll,
+  .jm-eq.jm-eq-on i,
+  .jm-float-mark,
+  .jm-scroll-cue-line {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .jm-marquee-wrap {
+    overflow-x: auto;
+  }
+}
