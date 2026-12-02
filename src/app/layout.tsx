@@ -14,9 +14,10 @@ export function generateMetadata(): Metadata {
   const config = getSiteConfig();
 
   return {
-    metadataBase: config.canonicalOrigin
-      ? new URL(config.canonicalOrigin)
-      : undefined,
+    metadataBase: new URL(
+      config.canonicalOrigin ??
+        `http://localhost:${process.env.PORT ?? "3000"}`,
+    ),
     title: {
       default: "Jayant Moments | Digital Celebration Studio",
       template: "%s | Jayant Moments",

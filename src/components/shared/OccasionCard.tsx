@@ -8,12 +8,14 @@ interface OccasionCardProps {
   occasion: Occasion;
   variant?: "default" | "featured-horizontal";
   indexLabel?: string;
+  priority?: boolean;
   className?: string;
 }
 
 export function OccasionCard({
   occasion,
   variant = "default",
+  priority = false,
   className,
 }: OccasionCardProps) {
   const isHorizontal = variant === "featured-horizontal";
@@ -38,6 +40,7 @@ export function OccasionCard({
             <EditorialPhoto
               mediaId={occasion.mediaId}
               decorative
+              priority={priority}
               sizes="(min-width: 1024px) 360px, (min-width: 768px) 46vw, 92vw"
               fallbackLabel={`${occasion.title} contextual preview`}
             />

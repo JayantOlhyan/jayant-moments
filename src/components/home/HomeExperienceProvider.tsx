@@ -80,14 +80,14 @@ export function HomeExperienceProvider({
       {children}
 
       <ExperienceBuilderModal
-        key={builderKey}
+        key={`builder-${builderKey}`}
         open={builderOpen}
         onOpenChange={setBuilderOpen}
         preset={builderPreset}
       />
 
       <LiveDemoModal
-        key={demoKey}
+        key={`demo-${demoKey}`}
         open={demoOpen}
         onOpenChange={setDemoOpen}
         designId={demoId}
@@ -103,7 +103,7 @@ export function HomeExperienceProvider({
       />
 
       <SuiteLightboxModal
-        key={suiteKey}
+        key={`suite-${suiteKey}`}
         open={suiteOpen}
         onOpenChange={setSuiteOpen}
         initialIndex={suiteIndex}

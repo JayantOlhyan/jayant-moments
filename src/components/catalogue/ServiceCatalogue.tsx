@@ -23,6 +23,7 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
                   width={1000}
                   height={760}
                   unoptimized
+                  loading="eager"
                   alt=""
                   className="aspect-[25/19] w-full object-contain"
                   sizes="(max-width: 767px) 100vw, 33vw"
@@ -51,7 +52,7 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
 
   return (
     <div className="divide-y divide-border">
-      {SERVICE_CATALOGUE.map((service) => (
+      {SERVICE_CATALOGUE.map((service, index) => (
         <section
           key={service.id}
           id={service.id}
@@ -66,6 +67,8 @@ export function ServiceCatalogue({ compact = true }: ServiceCatalogueProps) {
                   width={1000}
                   height={760}
                   unoptimized
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : undefined}
                   alt=""
                   className="aspect-[25/19] w-full object-contain"
                   sizes="(max-width: 1023px) 100vw, 50vw"

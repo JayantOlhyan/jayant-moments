@@ -6,9 +6,10 @@ import { ConceptThumbnail } from "@/components/work/ConceptThumbnail";
 interface WorkCardProps {
   work: WorkItem;
   indexLabel?: string;
+  priority?: boolean;
 }
 
-export function WorkCard({ work }: WorkCardProps) {
+export function WorkCard({ work, priority = false }: WorkCardProps) {
   return (
     <Link
       href={`/work/${work.slug}`}
@@ -16,7 +17,7 @@ export function WorkCard({ work }: WorkCardProps) {
     >
       <div className="relative aspect-[16/11] w-full overflow-hidden bg-paper-raised">
         <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:group-hover:scale-100">
-          <ConceptThumbnail work={work} />
+          <ConceptThumbnail work={work} priority={priority} />
         </div>
       </div>
       <div className="flex flex-1 flex-col pt-5">

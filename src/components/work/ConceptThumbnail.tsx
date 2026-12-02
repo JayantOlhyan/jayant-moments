@@ -4,9 +4,10 @@ import type { WorkItem } from "@/data/work";
 
 interface ConceptThumbnailProps {
   work: WorkItem;
+  priority?: boolean;
 }
 
-export function ConceptThumbnail({ work }: ConceptThumbnailProps) {
+export function ConceptThumbnail({ work, priority = false }: ConceptThumbnailProps) {
   if (work.slug === "the-beginning") {
     return (
       <div className="flex h-full w-full flex-col justify-between bg-paper p-3">
@@ -15,6 +16,7 @@ export function ConceptThumbnail({ work }: ConceptThumbnailProps) {
             <EditorialPhoto
               mediaId="wedding-portrait"
               decorative
+              priority={priority}
               sizes="(min-width: 1024px) 160px, 42vw"
               fallbackLabel="Wedding concept visual"
             />
@@ -85,6 +87,7 @@ export function ConceptThumbnail({ work }: ConceptThumbnailProps) {
           <EditorialPhoto
             mediaId="corporate-auditorium"
             decorative
+            priority={priority}
             sizes="(min-width: 1024px) 180px, 45vw"
             fallbackLabel="Corporate event visual"
           />

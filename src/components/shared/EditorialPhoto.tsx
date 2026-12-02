@@ -53,8 +53,8 @@ export function EditorialPhoto({
       height={asset.height}
       alt={decorative ? "" : (altOverride ?? asset.alt)}
       sizes={sizes}
-      priority={priority}
       loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       onError={() => setFailed(true)}
       style={{ objectPosition: objectPosition ?? asset.focalPoint }}
       className={cn("h-full w-full object-cover", className)}

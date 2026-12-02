@@ -24,7 +24,13 @@ export default function OccasionsDirectoryPage() {
           </div>
           <h2 className="sr-only">Browse occasions</h2>
           <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3 md:mt-16">
-            {OCCASIONS.map((occasion) => <OccasionCard key={occasion.slug} occasion={occasion} />)}
+            {OCCASIONS.map((occasion, index) => (
+              <OccasionCard
+                key={occasion.slug}
+                occasion={occasion}
+                priority={index < 3}
+              />
+            ))}
           </div>
           <p className="mt-10 text-sm text-muted-foreground">
             Contextual stock photography via Pexels. The retirement cover is an original studio study.

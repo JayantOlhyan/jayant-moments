@@ -69,7 +69,9 @@ export function WorkGallery({ items, initialCategory = "all" }: WorkGalleryProps
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => <WorkCard key={item.slug} work={item} />)}
+          {filtered.map((item, index) => (
+            <WorkCard key={item.slug} work={item} priority={index < 3} />
+          ))}
         </div>
       )}
     </div>
