@@ -59,7 +59,7 @@ export function BrandLockup({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-3",
+        "inline-flex items-center gap-2.5 sm:gap-3",
         tone === "white" ? "text-paper" : "text-primary",
         className,
       )}
@@ -69,17 +69,17 @@ export function BrandLockup({
         tone={tone}
         className={cn(
           "shrink-0",
-          compact ? "w-8 sm:w-9" : "w-9 sm:w-10",
+          compact ? "w-7 sm:w-9" : "w-7 sm:w-9",
         )}
       />
       <span
         aria-hidden="true"
-        className="h-5 w-px shrink-0 bg-current opacity-25"
+        className="h-4 w-px shrink-0 bg-current opacity-20 sm:h-4.5"
       />
       <span
         className={cn(
-          "font-display leading-none tracking-[-0.02em] whitespace-nowrap",
-          compact ? "text-[1.125rem] sm:text-[1.25rem]" : "text-[1.2rem] sm:text-[1.35rem]",
+          "font-display font-medium leading-none tracking-[-0.01em] whitespace-nowrap",
+          compact ? "text-[1.125rem] min-[375px]:text-[1.225rem] sm:text-[1.375rem]" : "text-[1.125rem] min-[375px]:text-[1.225rem] sm:text-[1.45rem]",
         )}
       >
         Jayant Moments
