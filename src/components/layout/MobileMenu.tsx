@@ -99,9 +99,16 @@ export function MobileMenu({ links }: MobileMenuProps) {
 
           <div className="mt-8 border-t border-border pt-6">
             <Link
-              href="/inquire"
+              href="/build-your-package"
               onClick={() => setOpen(false)}
               className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-base font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+            >
+              Build your package
+            </Link>
+            <Link
+              href="/inquire"
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-primary px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-paper-raised"
             >
               Discuss a project
             </Link>
