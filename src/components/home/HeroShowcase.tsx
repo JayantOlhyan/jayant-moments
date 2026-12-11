@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -82,39 +83,44 @@ export function HeroShowcase() {
           {/* Left editorial column */}
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-rose">
-              Every occasion. Every memory.
+              Event technology &amp; digital experience studio
             </p>
 
             <h1
               id="home-heading"
               className="mt-4 max-w-[14ch] font-display text-[clamp(2.75rem,6.2vw,5.5rem)] leading-[0.98] tracking-[-0.03em] text-paper"
             >
-              Your story deserves{" "}
-              <span className="italic text-rose">more than an invitation.</span>
+              Every moment.{" "}
+              <span className="italic text-rose">Beautifully connected.</span>
             </h1>
 
             <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-paper/85 md:text-lg">
-              We craft bespoke digital invitations, personalised event websites
-              and editorial keepsakes — shaped around your celebration and
-              effortless to open on any phone.
+              Extraordinary digital experiences for the moments that matter. From
+              the first invitation to the last memory.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <MagneticButton
-                onClick={() => openBuilder()}
+              <Link
+                href="/demos"
                 className="inline-flex min-h-12 items-center gap-3 rounded-full bg-paper px-7 py-3 text-sm font-bold text-plum shadow-[var(--shadow-paper)] transition-colors duration-200 hover:bg-rose md:text-base"
               >
-                <span>Create Your Experience</span>
+                <span>Explore live experiences</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </MagneticButton>
+              </Link>
 
-              <a
-                href="#work"
+              <Link
+                href="/build-your-package"
                 className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-paper/30 px-6 py-3 text-sm font-bold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10 md:text-base"
               >
-                Explore Our Work
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
+                Plan your event
+              </Link>
+
+              <MagneticButton
+                onClick={() => openBuilder()}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-rose underline underline-offset-4 transition-colors hover:text-paper"
+              >
+                Quick brief modal
+              </MagneticButton>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-xs text-paper/80 sm:text-sm">
@@ -195,7 +201,6 @@ export function HeroShowcase() {
                 <button
                   type="button"
                   onClick={() => openDemo(slide.id)}
-                  aria-label={`Open ${slide.titleA} ${slide.titleB} studio concept preview`}
                   className="group relative w-full -rotate-3 rounded-t-[999px] rounded-b-[24px] bg-paper p-5 pt-7 text-center text-plum shadow-[var(--shadow-paper)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-1"
                 >
                   <span
@@ -259,13 +264,17 @@ export function HeroShowcase() {
                       aria-label={`Show studio concept ${idx + 1}: ${item.tagSubtitle}`}
                       aria-current={current ? "true" : undefined}
                       onClick={() => setActiveIndex(idx)}
-                      className={cn(
-                        "h-2.5 rounded-full transition-[width,background-color] duration-300",
-                        current
-                          ? "w-7 bg-rose"
-                          : "w-2.5 bg-paper/35 hover:bg-paper/65",
-                      )}
-                    />
+                      className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full"
+                    >
+                      <span
+                        className={cn(
+                          "h-2.5 rounded-full transition-[width,background-color] duration-300",
+                          current
+                            ? "w-6 bg-rose"
+                            : "w-2.5 bg-paper/45 hover:bg-paper/75",
+                        )}
+                      />
+                    </button>
                   );
                 })}
               </div>
