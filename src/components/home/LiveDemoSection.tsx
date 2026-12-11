@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { EditorialReveal } from "@/components/motion/MotionPrimitives";
+import { EditorialReveal, SPRING_SMOOTH } from "@/components/motion/MotionPrimitives";
 import { useHomeExperience } from "@/components/home/HomeExperienceProvider";
 import { FRESH_STUDIO_DESIGNS } from "@/data/home-showcase";
 import { WORK_ITEMS } from "@/data/work";
@@ -35,15 +35,15 @@ export function LiveDemoSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left column */}
           <EditorialReveal className="lg:col-span-6">
-            <p className="text-sm font-medium text-rose">
+            <p className="jm-kicker text-rose">
               Live interactive concepts
             </p>
             <h2
               id="demo-heading"
-              className="mt-3 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.04] tracking-[-0.025em] text-paper"
+              className="jm-section-title mt-3 text-paper"
             >
               Don&apos;t take our word for it.{" "}
-              <span className="italic text-rose">Experience it yourself.</span>
+              <span className="text-rose">Experience it yourself.</span>
             </h2>
             <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-paper/85 md:text-lg">
               Explore real studio concepts right inside the phone frame — switch
@@ -80,7 +80,7 @@ export function LiveDemoSection() {
                     {active ? (
                       <motion.span
                         layoutId="live-demo-tab"
-                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        transition={SPRING_SMOOTH}
                         className="absolute inset-0 -z-0 rounded-full bg-paper"
                       />
                     ) : null}
@@ -91,14 +91,14 @@ export function LiveDemoSection() {
             </div>
 
             {/* Demo Dossier Card */}
-            <div className="mt-7 max-w-[460px] rounded-[28px] border border-paper/20 bg-plum-hover/85 p-7 shadow-[var(--shadow-paper)]">
+            <div className="mt-7 max-w-[460px] rounded-[28px] border border-paper/14 bg-plum-surface/70 p-7 shadow-[var(--shadow-paper)] ring-1 ring-inset ring-paper/8">
               <p className="text-xs font-semibold text-rose">
                 {activeWork.occasionLabel} · Studio Concept
               </p>
-              <h3 className="mt-2 font-display text-3xl text-paper">
+              <h3 className="mt-2 font-display text-[2rem] leading-[1.12] text-paper">
                 {activeWork.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-paper/80">
+              <p className="mt-2 text-sm leading-relaxed text-paper/85">
                 {spec.subheadline}
               </p>
 
@@ -112,7 +112,7 @@ export function LiveDemoSection() {
                 ].map((chip) => (
                   <li
                     key={chip}
-                    className="rounded-full border border-paper/20 px-3 py-1 text-xs text-paper/85"
+                    className="rounded-full border border-paper/14 px-3 py-1 text-xs text-paper/85"
                   >
                     {chip}
                   </li>
@@ -122,15 +122,18 @@ export function LiveDemoSection() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/work/${activeWork.slug}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-bold text-plum transition-colors duration-200 hover:bg-rose"
+                  className="jm-btn-interactive group inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-bold text-plum hover:bg-rose"
                 >
                   Open full concept
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <button
                   type="button"
                   onClick={() => openDemo(activeWork.slug)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-sm font-bold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10"
+                  className="jm-btn-interactive inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-sm font-bold text-paper hover:border-paper hover:bg-paper/10"
                 >
                   Expand preview
                 </button>
@@ -142,7 +145,7 @@ export function LiveDemoSection() {
           <div className="relative flex min-h-[600px] items-center justify-center lg:col-span-6">
             <div
               aria-hidden="true"
-              className="jm-arch absolute inset-y-2 inset-x-4 opacity-50 sm:inset-x-8"
+              className="jm-arch absolute inset-y-2 inset-x-6 opacity-50 sm:inset-x-8"
             >
               <EditorialPhoto
                 mediaId="outdoor-gathering"
@@ -152,7 +155,7 @@ export function LiveDemoSection() {
               <div className="absolute inset-0 bg-gradient-to-b from-plum/20 to-plum/90" />
             </div>
 
-            <div className="relative z-10 w-[308px] rounded-[46px] bg-ink p-2.5 shadow-[var(--shadow-paper)] ring-1 ring-paper/20 sm:w-[324px]">
+            <div className="relative z-10 w-full max-w-[304px] rounded-[46px] bg-ink p-2.5 shadow-[var(--shadow-paper)] ring-1 ring-paper/20 sm:max-w-[324px]">
               <div
                 aria-hidden="true"
                 className="mx-auto mb-1.5 h-4 w-[32%] rounded-full bg-ink"
@@ -178,7 +181,7 @@ export function LiveDemoSection() {
                       tone="white"
                       className="mb-2 w-7"
                     />
-                    <p className="text-[10px] font-semibold text-rose">
+                    <p className="text-[11px] font-semibold text-rose">
                       {spec.eyebrow}
                     </p>
                     <p className="mt-1 font-display text-2xl leading-tight">
@@ -246,7 +249,7 @@ export function LiveDemoSection() {
                           </button>
                         ))}
                       </div>
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-[11px] text-muted-foreground">
                         {rsvpState
                           ? `Demo response: "${rsvpState}" — no data sent.`
                           : spec.demoControl.disclaimer}
@@ -261,7 +264,7 @@ export function LiveDemoSection() {
                     onClick={() => setUnlocked(true)}
                     className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-plum/55 p-6 text-center backdrop-blur-[2px]"
                   >
-                    <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-xs font-bold text-plum shadow-lg">
+                    <span className="inline-flex min-h-11 max-w-[230px] items-center justify-center gap-2 rounded-full bg-paper px-5 py-2.5 text-center text-xs leading-snug font-bold text-plum shadow-lg">
                       Tap to explore the live concept →
                     </span>
                   </button>
@@ -283,19 +286,19 @@ export function LiveDemoSection() {
               <p className="text-sm font-medium text-rose">
                 Studio studies · Interactive concept collection
               </p>
-              <h3 className="mt-2 font-display text-3xl text-paper">
+              <h3 className="mt-2 font-display text-[2rem] leading-[1.12] text-paper">
                 Fresh from the studio.
               </h3>
             </div>
             <Link
               href="/work"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper underline underline-offset-4 hover:text-rose"
+              className="jm-link-editorial inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper transition-colors hover:text-rose"
             >
               View all studio concepts →
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
             {FRESH_STUDIO_DESIGNS.map((card) => (
               <button
                 key={card.id}
@@ -303,32 +306,42 @@ export function LiveDemoSection() {
                 onClick={() => openDemo(card.id)}
                 className="group flex flex-col text-left"
               >
-                <div className="relative mb-3 aspect-[9/16] w-full overflow-hidden rounded-[24px] border border-paper/20 bg-plum-hover shadow-xl transition-transform duration-300 group-hover:-translate-y-1.5">
-                  <span className="absolute top-3 right-3 z-10 rounded-full bg-paper px-3 py-1 text-[10px] font-bold text-plum">
+                <div className="relative mb-2.5 aspect-[9/16] w-full overflow-hidden rounded-[24px] border border-paper/14 bg-plum-surface shadow-xl transition-transform duration-300 group-hover:-translate-y-1.5">
+                  <span className="absolute top-3 right-3 z-10 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-bold text-plum shadow-sm">
                     {card.badge}
                   </span>
 
-                  {card.mediaId ? (
-                    <EditorialPhoto
-                      mediaId={card.mediaId}
-                      sizes="(min-width: 1024px) 220px, 44vw"
-                      fallbackLabel={card.title}
-                    />
-                  ) : card.plateSrc ? (
-                    <Image
-                      src={card.plateSrc}
-                      alt=""
-                      fill
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full flex-col items-center justify-center bg-plum p-4 text-center">
-                      <BrandLogo variant="monogram" tone="white" className="w-10" />
-                      <p className="mt-3 font-display text-xl text-rose">
-                        {card.title}
-                      </p>
-                    </div>
-                  )}
+                  <div className="jm-img-hover h-full w-full">
+                    {card.mediaId ? (
+                      <EditorialPhoto
+                        mediaId={card.mediaId}
+                        sizes="(min-width: 1024px) 220px, 44vw"
+                        fallbackLabel={card.title}
+                      />
+                    ) : card.plateSrc ? (
+                      <Image
+                        src={card.plateSrc}
+                        alt=""
+                        fill
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="relative flex h-full flex-col items-center justify-center bg-plum p-4 text-center">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-2.5 rounded-[16px] border border-brass/35"
+                        />
+                        <BrandLogo variant="monogram" tone="white" className="w-10" />
+                        <span
+                          aria-hidden="true"
+                          className="my-2.5 h-px w-8 bg-brass/70"
+                        />
+                        <p className="font-display text-xl text-rose">
+                          {card.title}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-plum/85 via-transparent to-transparent"
@@ -338,10 +351,10 @@ export function LiveDemoSection() {
                 <span className="text-xs font-semibold text-rose">
                   {card.kind}
                 </span>
-                <strong className="mt-1 font-display text-lg font-normal text-paper group-hover:underline group-hover:underline-offset-4">
+                <strong className="mt-0.5 font-display text-[1.3125rem] leading-snug font-medium text-paper group-hover:underline group-hover:underline-offset-4">
                   {card.title}
                 </strong>
-                <small className="mt-0.5 text-xs text-paper/70">
+                <small className="mt-0.5 text-xs text-paper/82">
                   {card.subtitle}
                 </small>
               </button>
