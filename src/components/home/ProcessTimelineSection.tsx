@@ -42,12 +42,12 @@ export function ProcessTimelineSection() {
       className="jm-grain bg-plum py-16 text-paper md:py-24"
     >
       <Container className="relative z-10">
-        <EditorialReveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
           <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-rose">How it works</p>
+            <p className="jm-kicker text-rose">How it works</p>
             <h2
               id="process-heading"
-              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-paper"
+              className="jm-section-title mt-2.5 text-paper"
             >
               From idea to celebration.
             </h2>
@@ -87,15 +87,15 @@ export function ProcessTimelineSection() {
                 key={step.stepNumber}
                 className="relative grid grid-cols-[56px_1fr] items-start gap-x-5 gap-y-2 lg:block"
               >
-                <span className="relative z-10 flex size-14 items-center justify-center rounded-full border border-paper/25 bg-plum-hover font-display text-xl italic text-rose lg:mb-5">
+                <span className="relative z-10 flex size-14 items-center justify-center rounded-full border border-paper/25 bg-plum-hover font-display text-2xl font-medium tabular-nums text-rose lg:mb-5">
                   {step.stepNumber}
                 </span>
 
                 <div>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-rose">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-rose">
                     {step.timing}
                   </span>
-                  <h3 className="mt-2 font-display text-2xl text-paper">
+                  <h3 className="mt-2 font-display text-[1.625rem] leading-[1.15] text-paper">
                     {step.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-paper/80">
