@@ -5,11 +5,11 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { BrandLockup } from "@/components/shared/BrandLogo";
 
 const NAV_LINKS = [
-  { href: "/services", label: "Experiences" },
-  { href: "/work", label: "Our Work" },
-  { href: "/#demo", label: "Live Demos" },
-  { href: "/occasions", label: "Occasions" },
-  { href: "/studio", label: "Studio" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/events", label: "Events" },
+  { href: "/demos", label: "Demos" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/partners", label: "Partners" },
 ] as const;
 
 export function Header() {
@@ -50,10 +50,10 @@ export function Header() {
                 ))}
                 <li>
                   <Link
-                    href="/inquire"
+                    href="/build-your-package"
                     className="prose-link font-bold text-primary"
                   >
-                    Discuss a project
+                    Build package
                   </Link>
                 </li>
               </ul>
