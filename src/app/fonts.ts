@@ -1,53 +1,33 @@
-import localFont from "next/font/local";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  Noto_Serif_Devanagari,
+} from "next/font/google";
 
-export const lora = localFont({
-  src: [
-    {
-      path: "./fonts/Lora-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-lora",
+export const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
   preload: true,
   fallback: ["Georgia", "serif"],
 });
 
-export const loraAccents = localFont({
-  src: [
-    {
-      path: "./fonts/Lora-Italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "./fonts/Lora-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-lora-accents",
+export const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+  preload: true,
+  fallback: ["system-ui", "-apple-system", "sans-serif"],
+});
+
+export const notoSerifDevanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500"],
+  variable: "--font-devanagari",
   display: "swap",
   preload: false,
   fallback: ["Georgia", "serif"],
-});
-
-export const instrumentSans = localFont({
-  src: [
-    {
-      path: "./fonts/InstrumentSans-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/InstrumentSans-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-instrument-sans",
-  display: "swap",
-  preload: true,
-  fallback: ["Arial", "sans-serif"],
 });
