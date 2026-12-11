@@ -2,8 +2,11 @@ import { HomeExperienceProvider } from "@/components/home/HomeExperienceProvider
 import { HeroShowcase } from "@/components/home/HeroShowcase";
 import { MarqueeStrip } from "@/components/home/MarqueeStrip";
 import { StatementSection } from "@/components/home/StatementSection";
+import { LifecycleSection } from "@/components/home/LifecycleSection";
 import { ExperiencesShowcase } from "@/components/home/ExperiencesShowcase";
 import { LiveDemoSection } from "@/components/home/LiveDemoSection";
+import { VerifiedPortfolioSection } from "@/components/home/VerifiedPortfolioSection";
+import { ProductEcosystemSection } from "@/components/home/ProductEcosystemSection";
 import { WorkRailSection } from "@/components/home/WorkRailSection";
 import { StyleSelectorSection } from "@/components/home/StyleSelectorSection";
 import { FeaturesBentoSection } from "@/components/home/FeaturesBentoSection";
@@ -13,6 +16,7 @@ import { OccasionsShowcaseSection } from "@/components/home/OccasionsShowcaseSec
 import { EmotionalMomentSection } from "@/components/home/EmotionalMomentSection";
 import { StudioPromiseSection } from "@/components/home/StudioPromiseSection";
 import { PackagesSection } from "@/components/home/PackagesSection";
+import { PartnerProgrammeSection } from "@/components/home/PartnerProgrammeSection";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { getSiteConfig } from "@/data/site-config";
@@ -31,8 +35,11 @@ export default function HomePage() {
         <HeroShowcase />
         <MarqueeStrip />
         <StatementSection />
+        <LifecycleSection />
         <ExperiencesShowcase />
         <LiveDemoSection />
+        <VerifiedPortfolioSection />
+        <ProductEcosystemSection />
         <WorkRailSection />
         <StyleSelectorSection />
         <FeaturesBentoSection />
@@ -42,6 +49,7 @@ export default function HomePage() {
         <EmotionalMomentSection />
         <StudioPromiseSection />
         <PackagesSection />
+        <PartnerProgrammeSection />
         <HomeFaqSection />
         <FinalCtaSection />
       </HomeExperienceProvider>
