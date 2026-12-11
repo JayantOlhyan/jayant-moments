@@ -140,7 +140,7 @@ export function ComparisonSliderSection() {
                 }}
               >
                 <div className="flex h-[80%] w-[74%] flex-col items-center justify-center gap-3 rounded-[8px] border border-border bg-background p-6 text-center text-muted-foreground">
-                  <div className="flex aspect-[4/3] w-[78%] items-center justify-center rounded bg-border/40 text-xs font-bold uppercase tracking-wider">
+                  <div className="flex aspect-[4/3] w-[78%] items-center justify-center rounded bg-border/40 text-xs font-bold uppercase tracking-wider text-ink">
                     [ Stock box ]
                   </div>
                   <p className="font-sans text-lg font-bold tracking-wide text-muted-foreground">
