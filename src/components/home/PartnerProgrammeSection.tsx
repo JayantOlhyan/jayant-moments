@@ -21,7 +21,7 @@ export function PartnerProgrammeSection() {
             </span>
             <h2
               id="partners-heading"
-              className="mt-4 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.025em] text-paper"
+              className="jm-section-title mt-4 text-paper"
             >
               Built to complement planners, photographers, and venues.
             </h2>
@@ -33,14 +33,17 @@ export function PartnerProgrammeSection() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/partners"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-bold text-plum transition-colors hover:bg-rose"
+                className="jm-btn-interactive group inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-bold text-plum hover:bg-rose"
               >
                 Explore partnership opportunities
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
               </Link>
               <Link
                 href="/partners#apply"
-                className="inline-flex min-h-12 items-center rounded-full border border-paper/35 px-6 py-3 text-sm font-bold text-paper transition-colors hover:border-paper hover:bg-paper/10"
+                className="jm-btn-interactive inline-flex min-h-12 items-center rounded-full border border-paper/35 px-6 py-3 text-sm font-bold text-paper hover:border-paper hover:bg-paper/10"
               >
                 Apply as a partner
               </Link>
@@ -52,7 +55,7 @@ export function PartnerProgrammeSection() {
               <Link
                 key={vertical.slug}
                 href={`/partners/${vertical.slug}`}
-                className="rounded-[22px] border border-paper/20 bg-plum-hover/85 p-5 transition-colors hover:border-rose"
+                className="rounded-[22px] border border-paper/14 bg-plum-surface/70 p-5 ring-1 ring-inset ring-paper/8 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-rose/60 sm:p-6"
               >
                 <p className="text-xs font-bold text-rose">
                   {vertical.audienceLabel}
