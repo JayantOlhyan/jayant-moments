@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/layout/Container";
 import { EditorialPhoto } from "@/components/shared/EditorialPhoto";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { EditorialReveal } from "@/components/motion/MotionPrimitives";
+import { EditorialReveal, SPRING_SMOOTH } from "@/components/motion/MotionPrimitives";
 import { useHomeExperience } from "@/components/home/HomeExperienceProvider";
 import { STYLE_DIRECTIONS } from "@/data/home-showcase";
 import { cn } from "@/lib/utils";
@@ -42,17 +42,17 @@ export function StyleSelectorSection() {
     <section
       id="styles"
       aria-labelledby="styles-heading"
-      className="border-y border-border bg-rose/25 py-16 md:py-24"
+      className="border-y border-border bg-parchment/65 py-16 md:py-24"
     >
       <Container>
-        <EditorialReveal className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
           <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-muted-foreground">
+            <p className="jm-kicker text-muted-foreground">
               Style selector
             </p>
             <h2
               id="styles-heading"
-              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+              className="jm-section-title mt-2.5 text-primary"
             >
               What does your celebration look like?
             </h2>
@@ -86,31 +86,32 @@ export function StyleSelectorSection() {
                     aria-controls="style-preview-panel"
                     onClick={() => setActiveIndex(idx)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={cn(
-                      "relative grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 border-b border-border px-3 py-4 text-left transition-[padding,color] duration-300",
-                      selected ? "pl-5" : "hover:pl-4",
-                    )}
+                    className="group relative grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 border-b border-border px-3 py-4 text-left transition-colors duration-200"
                   >
                     {selected ? (
                       <motion.div
                         layoutId="style-tab-active"
-                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        transition={SPRING_SMOOTH}
                         className="absolute inset-y-1 inset-x-0 -z-0 rounded-[16px] bg-paper-raised/90 shadow-[var(--shadow-soft)]"
                       />
                     ) : null}
 
                     <span
                       className={cn(
-                        "relative z-10 font-display text-lg italic",
-                        selected ? "text-primary" : "text-muted-foreground",
+                        "relative z-10 font-display text-lg italic transition-transform duration-240 ease-out motion-reduce:transform-none",
+                        selected
+                          ? "translate-x-1.5 text-primary"
+                          : "text-muted-foreground group-hover:translate-x-1",
                       )}
                     >
                       {style.index}
                     </span>
                     <span
                       className={cn(
-                        "relative z-10 font-display text-2xl leading-none md:text-3xl",
-                        selected ? "italic text-primary" : "text-foreground",
+                        "relative z-10 font-display text-[1.625rem] leading-none transition-transform duration-240 ease-out motion-reduce:transform-none md:text-[2rem]",
+                        selected
+                          ? "translate-x-1.5 italic text-primary"
+                          : "text-foreground group-hover:translate-x-1",
                       )}
                     >
                       {style.name}
@@ -132,7 +133,7 @@ export function StyleSelectorSection() {
               })}
             </div>
 
-            <div className="mt-6 flex items-center gap-4 rounded-[22px] border border-dashed border-primary/35 bg-paper-raised p-5 text-sm text-foreground">
+            <div className="mt-6 flex items-center gap-4 rounded-[22px] border border-border/75 border-l-2 border-l-brass/75 bg-paper-raised/90 p-5 text-sm text-foreground">
               <strong className="shrink-0 font-display text-2xl leading-tight font-normal text-primary">
                 1 story.
                 <br />
@@ -152,7 +153,7 @@ export function StyleSelectorSection() {
             role="tabpanel"
             aria-labelledby={`style-tab-${active.key}`}
             aria-live="polite"
-            className="grid items-center gap-8 rounded-[28px] border border-border/80 bg-paper-raised p-6 shadow-[var(--shadow-paper)] sm:grid-cols-12 sm:p-8 lg:col-span-7"
+            className="grid items-center gap-8 rounded-[28px] border border-border/70 bg-paper-raised p-6 shadow-[var(--shadow-paper)] sm:grid-cols-12 sm:p-8 lg:col-span-7"
           >
             {/* Mini styled phone with smooth cross-dissolve */}
             <div className="mx-auto w-[210px] rounded-[38px] bg-ink p-2.5 shadow-xl sm:col-span-5 sm:w-full sm:max-w-[228px]">
@@ -236,7 +237,7 @@ export function StyleSelectorSection() {
               </p>
               <h3
                 className={cn(
-                  "text-4xl leading-none md:text-5xl",
+                  "text-[2.5rem] leading-none md:text-[3.25rem]",
                   active.accentTextClass,
                   active.fontFeel === "sans"
                     ? "font-sans font-bold tracking-tight"
@@ -282,10 +283,13 @@ export function StyleSelectorSection() {
               <button
                 type="button"
                 onClick={() => openBuilder({ style: active.name })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-plum-hover"
+                className="jm-btn-interactive group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] hover:bg-plum-hover"
               >
                 Build with {active.name}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
