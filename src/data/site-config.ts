@@ -59,6 +59,30 @@ export function buildWhatsAppHref(rawNumber: string | null): string | null {
   return `https://wa.me/${digits}?text=${text}`;
 }
 
+export function buildContextualWhatsAppHref(
+  rawNumber: string | null,
+  context: {
+    eventCategory?: string;
+    eventDate?: string;
+    serviceName?: string;
+    quoteRef?: string;
+    estimatedTotal?: string;
+  },
+): string | null {
+  if (!rawNumber) return null;
+  const digits = rawNumber.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) return null;
+
+  const parts = ["Hello Jayant Moments, I would like to discuss an event digital experience."];
+  if (context.eventCategory) parts.push(`Event: ${context.eventCategory}`);
+  if (context.eventDate) parts.push(`Date: ${context.eventDate}`);
+  if (context.serviceName) parts.push(`Service: ${context.serviceName}`);
+  if (context.quoteRef) parts.push(`Estimate Ref: ${context.quoteRef}`);
+  if (context.estimatedTotal) parts.push(`Estimated Scope: ${context.estimatedTotal}`);
+
+  return `https://wa.me/${digits}?text=${encodeURIComponent(parts.join("\n"))}`;
+}
+
 export function getSiteConfig(): SiteConfig {
   const email = cleanEnvValue(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
   const phone = cleanEnvValue(process.env.NEXT_PUBLIC_CONTACT_PHONE);
