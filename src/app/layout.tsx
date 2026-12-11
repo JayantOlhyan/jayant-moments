@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StartupIntro } from "@/components/layout/StartupIntro";
 import { MotionProvider } from "@/components/motion/MotionPrimitives";
+import { AttributionTracker } from "@/components/shared/AttributionTracker";
 
 export const viewport: Viewport = {
   themeColor: "#402333",
@@ -72,6 +73,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <MotionProvider>
+          <AttributionTracker />
           <StartupIntro />
           <Header />
           <main id="main-content" className="flex-1">
