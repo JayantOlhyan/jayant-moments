@@ -3,9 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck2, Camera, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/layout/Container";
-import { EditorialReveal } from "@/components/motion/MotionPrimitives";
+import {
+  EDITORIAL_EASE,
+  EditorialReveal,
+  SPRING_SMOOTH,
+} from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const LIFECYCLE_PHASES = [
@@ -70,6 +74,7 @@ const LIFECYCLE_PHASES = [
 
 export function LifecycleSection() {
   const [activeId, setActiveId] = React.useState<(typeof LIFECYCLE_PHASES)[number]["id"]>("before");
+  const shouldReduce = useReducedMotion();
   const activePhase =
     LIFECYCLE_PHASES.find((phase) => phase.id === activeId) ?? LIFECYCLE_PHASES[0];
   const Icon = activePhase.icon;
@@ -78,20 +83,20 @@ export function LifecycleSection() {
     <section
       id="lifecycle"
       aria-labelledby="lifecycle-heading"
-      className="border-b border-border bg-paper py-16 md:py-24"
+      className="border-b border-border bg-paper py-14 md:py-20"
     >
       <Container>
-        <EditorialReveal className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="grid gap-5 pb-9 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground">
+            <p className="jm-kicker text-muted-foreground">
               Connected event lifecycle
             </p>
             <h2
               id="lifecycle-heading"
-              className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.06] tracking-[-0.025em] text-primary"
+              className="jm-section-title mt-3 text-primary"
             >
               Before, during, and after —{" "}
-              <span className="italic text-muted-foreground">one connected story.</span>
+              <span className="text-muted-foreground">one connected story.</span>
             </h2>
           </div>
           <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:text-lg">
@@ -116,21 +121,28 @@ export function LifecycleSection() {
                 aria-selected={selected}
                 onClick={() => setActiveId(phase.id)}
                 className={cn(
-                  "relative flex min-h-14 flex-col items-start rounded-[20px] border p-5 text-left transition-colors duration-200",
+                  "relative flex min-h-14 flex-col items-start overflow-hidden rounded-[20px] border p-5 text-left transition-colors duration-200",
                   selected
-                    ? "border-primary bg-plum text-paper shadow-[var(--shadow-paper)]"
+                    ? "border-primary text-paper shadow-[var(--shadow-paper)]"
                     : "border-border bg-paper-raised text-foreground hover:border-primary/50",
                 )}
               >
+                {selected ? (
+                  <motion.span
+                    layoutId="lifecycle-active-tab"
+                    transition={SPRING_SMOOTH}
+                    className="absolute inset-0 z-0 rounded-[20px] bg-plum"
+                  />
+                ) : null}
                 <span
                   className={cn(
-                    "text-xs font-bold tracking-[0.08em]",
+                    "relative z-10 text-xs font-bold tracking-[0.08em]",
                     selected ? "text-rose" : "text-muted-foreground",
                   )}
                 >
                   {phase.step}
                 </span>
-                <span className="mt-1 font-display text-2xl">{phase.title}</span>
+                <span className="relative z-10 mt-1 font-display text-2xl">{phase.title}</span>
               </button>
             );
           })}
@@ -138,10 +150,10 @@ export function LifecycleSection() {
 
         <motion.div
           key={activePhase.id}
-          initial={{ opacity: 0.4, y: 8 }}
+          initial={shouldReduce ? { opacity: 0.6 } : { opacity: 0.4, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 grid gap-8 rounded-[28px] border border-border bg-paper-raised p-7 shadow-[var(--shadow-soft)] md:p-10 lg:grid-cols-12 lg:items-center"
+          transition={{ duration: shouldReduce ? 0.12 : 0.28, ease: EDITORIAL_EASE }}
+          className="mt-6 grid gap-8 rounded-[28px] border border-border/75 bg-paper-raised p-7 shadow-[var(--shadow-soft)] md:p-10 lg:grid-cols-12 lg:items-center"
         >
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-bold text-primary">
@@ -157,21 +169,24 @@ export function LifecycleSection() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={activePhase.ctaHref}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                className="jm-btn-interactive group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground hover:bg-plum-hover"
               >
                 {activePhase.ctaLabel}
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
               </Link>
               <Link
                 href={activePhase.familyHref}
-                className="inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-rose-soft/50"
+                className="jm-btn-interactive inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 py-2.5 text-sm font-bold text-primary hover:bg-rose-soft/50"
               >
                 Inspect product family
               </Link>
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-border bg-background p-6 lg:col-span-5">
+          <div className="border-t border-border/70 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <p className="text-xs font-bold tracking-[0.06em] text-muted-foreground">
               Included capabilities
             </p>
