@@ -66,12 +66,12 @@ export function ComparisonSliderSection() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <EditorialReveal className="lg:col-span-6">
-            <p className="text-sm font-medium text-muted-foreground">
+            <p className="jm-kicker text-muted-foreground">
               Personalisation
             </p>
             <h2
               id="personal-heading"
-              className="mt-3 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-primary"
+              className="jm-section-title mt-3 text-primary"
             >
               Built around <span className="italic text-brass">you.</span>
             </h2>
@@ -87,10 +87,10 @@ export function ComparisonSliderSection() {
                   key={row.label}
                   className="flex items-baseline justify-between gap-4 border-b border-border py-3.5"
                 >
-                  <span className="font-display text-xl text-primary">
+                  <span className="font-display text-[1.375rem] font-medium text-primary">
                     {row.label}
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="text-xs font-medium tracking-[0.02em] text-muted-foreground">
                     {row.value}
                   </span>
                 </li>
@@ -102,7 +102,7 @@ export function ComparisonSliderSection() {
           <div className="lg:col-span-6">
             <div
               ref={containerRef}
-              className="relative mx-auto aspect-[4/5] max-h-[600px] w-full max-w-[490px] overflow-hidden rounded-[28px] border border-border bg-background shadow-[var(--shadow-paper)] select-none"
+              className="relative mx-auto aspect-[4/5] max-h-[600px] w-full max-w-[490px] overflow-hidden rounded-[28px] border border-border bg-background shadow-[var(--shadow-paper)] select-none focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-primary"
             >
               {/* Right side: Bespoke Jayant Moments experience */}
               <div className="absolute inset-0 bg-plum text-paper">
