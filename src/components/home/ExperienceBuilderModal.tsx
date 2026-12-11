@@ -263,8 +263,8 @@ export function ExperienceBuilderModal({
 
         <div className="h-1 w-full bg-border">
           <div
-            className="h-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
-            style={{ width: `${progressPct}%` }}
+            className="h-full w-full origin-left bg-primary transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `scaleX(${progressPct / 100})` }}
           />
         </div>
 
