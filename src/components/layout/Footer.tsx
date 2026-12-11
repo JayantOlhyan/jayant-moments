@@ -5,18 +5,19 @@ import { OCCASIONS } from "@/data/occasions";
 import type { SiteConfig } from "@/data/site-config";
 
 const EXPERIENCES_LINKS = [
+  { href: "/solutions", label: "Product ecosystem" },
   { href: "/services", label: "Service catalogue" },
-  { href: "/#demo", label: "Live interactive demo" },
-  { href: "/#styles", label: "Style directions" },
-  { href: "/occasions", label: "All occasions" },
+  { href: "/events", label: "Event categories" },
+  { href: "/demos", label: "Live demonstrations" },
+  { href: "/build-your-package", label: "Package builder" },
 ] as const;
 
 const STUDIO_LINKS = [
-  { href: "/work", label: "Studio examples" },
-  { href: "/studio", label: "About the studio" },
-  { href: "/#packages", label: "Scope tiers" },
-  { href: "/#faq", label: "Questions" },
-  { href: "/inquire", label: "Inquiry brief" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/pricing", label: "Pricing & packages" },
+  { href: "/partners", label: "Partner programme" },
+  { href: "/about", label: "About Jayant Moments" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Footer({ config }: { config: SiteConfig }) {
