@@ -47,17 +47,17 @@ export function OccasionsShowcaseSection() {
     >
       <Container>
         <EditorialReveal>
-          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.06em] text-brass">
+              <p className="jm-kicker text-brass-ink">
                 Every celebration
               </p>
               <h2
                 id="occasions-heading"
-                className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+                className="jm-section-title mt-2.5 text-primary"
               >
                 Leading with life&apos;s biggest days.{" "}
-                <span className="block">Built for every milestone.</span>
+                <span className="sm:block">Built for every milestone.</span>
               </h2>
             </div>
 
@@ -82,13 +82,15 @@ export function OccasionsShowcaseSection() {
           <div className="grid gap-6 md:grid-cols-2">
             <Link
               href="/occasions/weddings"
-              className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 md:min-h-[460px] md:p-9"
+              className="group relative flex min-h-[320px] items-end overflow-hidden rounded-[28px] bg-plum p-6 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 sm:p-7 md:min-h-[440px] md:p-9"
             >
-              <EditorialPhoto
-                mediaId="wedding-ceremony"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                fallbackLabel="Weddings and engagements"
-              />
+              <div className="jm-img-hover absolute inset-0">
+                <EditorialPhoto
+                  mediaId="wedding-ceremony"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  fallbackLabel="Weddings and engagements"
+                />
+              </div>
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
@@ -125,13 +127,15 @@ export function OccasionsShowcaseSection() {
 
             <Link
               href="/occasions/corporate"
-              className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 md:min-h-[460px] md:p-9"
+              className="group relative flex min-h-[320px] items-end overflow-hidden rounded-[28px] bg-plum p-6 text-paper shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1 sm:p-7 md:min-h-[440px] md:p-9"
             >
-              <EditorialPhoto
-                mediaId="corporate-auditorium"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                fallbackLabel="Corporate and milestone gatherings"
-              />
+              <div className="jm-img-hover absolute inset-0">
+                <EditorialPhoto
+                  mediaId="corporate-auditorium"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  fallbackLabel="Corporate and milestone gatherings"
+                />
+              </div>
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-plum via-plum/55 to-transparent transition-opacity group-hover:opacity-95"
@@ -181,7 +185,7 @@ export function OccasionsShowcaseSection() {
                   {renderOccasionIcon(tile.iconKey)}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl text-primary group-hover:underline group-hover:underline-offset-4">
+                  <h3 className="font-display text-[1.625rem] leading-[1.15] text-primary group-hover:underline group-hover:underline-offset-4">
                     {tile.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
