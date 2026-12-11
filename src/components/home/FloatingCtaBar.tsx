@@ -28,7 +28,6 @@ export function FloatingCtaBar({ onCreateClick }: FloatingCtaBarProps) {
       <button
         type="button"
         onClick={onCreateClick}
-        aria-label="Create your digital celebration experience"
         className="group fixed right-5 bottom-5 z-30 hidden items-center gap-2.5 rounded-[var(--radius-pill)] border border-paper/25 bg-plum px-4 py-2.5 text-sm font-bold text-paper shadow-[var(--shadow-paper)] transition-transform hover:-translate-y-0.5 md:inline-flex"
       >
         <span className="inline-flex size-8 items-center justify-center rounded-full bg-paper/10">
