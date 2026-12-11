@@ -11,9 +11,22 @@ import {
   useTransform,
 } from "motion/react";
 
-const EDITORIAL_EASE: readonly [number, number, number, number] = [
+export const EDITORIAL_EASE: readonly [number, number, number, number] = [
   0.22, 1, 0.36, 1,
 ];
+
+export const SPRING_SNAPPY = {
+  type: "spring",
+  stiffness: 420,
+  damping: 32,
+  mass: 0.85,
+} as const;
+
+export const SPRING_SMOOTH = {
+  type: "spring",
+  stiffness: 300,
+  damping: 30,
+} as const;
 
 export function ScrollProgressSpine() {
   const shouldReduce = useReducedMotion();
@@ -31,7 +44,7 @@ export function ScrollProgressSpine() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-brass via-rose to-plum"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-brass via-rose to-plum opacity-85"
       style={{ scaleX }}
     />
   );
@@ -41,7 +54,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig
       reducedMotion="user"
-      transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
     >
       <ScrollProgressSpine />
       {children}
@@ -60,7 +73,7 @@ export function EditorialReveal({
   children,
   className,
   delay = 0,
-  y = 20,
+  y = 10,
 }: EditorialRevealProps) {
   const shouldReduce = useReducedMotion();
 
@@ -72,8 +85,8 @@ export function EditorialReveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.6, delay, ease: EDITORIAL_EASE }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.48, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -121,15 +134,15 @@ interface MagneticButtonProps
 export function MagneticButton({
   children,
   className,
-  strength = 4,
+  strength = 3,
   type = "button",
   ...rest
 }: MagneticButtonProps) {
   const shouldReduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 20 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20 });
+  const springX = useSpring(x, SPRING_SNAPPY);
+  const springY = useSpring(y, SPRING_SNAPPY);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (shouldReduce || e.pointerType !== "mouse") return;
