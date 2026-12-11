@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import {
   Sheet,
@@ -28,6 +29,7 @@ interface MobileMenuProps {
 export function MobileMenu({ links }: MobileMenuProps) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -40,11 +42,11 @@ export function MobileMenu({ links }: MobileMenuProps) {
             aria-expanded={open}
             aria-controls="mobile-navigation-sheet"
             aria-label="Open navigation menu"
-            className="min-h-11 min-w-11 rounded-full border-primary/40 px-4 text-sm font-bold text-primary lg:hidden"
+            className="min-h-11 min-w-11 gap-2 rounded-full border-primary/25 bg-paper-raised/85 px-3.5 text-xs font-semibold tracking-[0.04em] uppercase text-primary lg:hidden"
           />
         }
       >
-        <Menu className="size-5" aria-hidden="true" />
+        <Menu className="size-4" aria-hidden="true" />
         <span>Menu</span>
       </SheetTrigger>
 
@@ -84,17 +86,27 @@ export function MobileMenu({ links }: MobileMenuProps) {
           className="flex flex-1 flex-col justify-between px-5 py-6"
         >
           <ul className="flex flex-col gap-2">
-            {links.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-[16px] border border-transparent px-3.5 text-lg font-normal text-foreground transition-colors hover:border-border hover:bg-paper-raised hover:text-primary"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {links.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (!item.href.includes("#") && pathname.startsWith(`${item.href}/`));
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-12 items-center rounded-[16px] border px-3.5 text-lg font-normal transition-colors ${
+                      isActive
+                        ? "border-border bg-rose-soft/55 text-primary"
+                        : "border-transparent text-foreground hover:border-border hover:bg-paper-raised hover:text-primary"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-8 border-t border-border pt-6">
