@@ -53,7 +53,7 @@ export function HeroShowcase() {
       ref={heroRef}
       data-surface="plum"
       aria-labelledby="home-heading"
-      className="jm-grain relative flex min-h-[calc(100svh-84px)] items-center overflow-hidden bg-plum py-12 text-paper md:py-16"
+      className="jm-grain relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-plum py-10 text-paper md:py-16 lg:py-20"
     >
       {/* Background depth plane with subtle Ken Burns + scroll drift */}
       <motion.div
@@ -82,48 +82,51 @@ export function HeroShowcase() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left editorial column */}
           <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-rose">
+            <p className="jm-kicker text-rose">
               Event technology &amp; digital experience studio
             </p>
 
             <h1
               id="home-heading"
-              className="mt-4 max-w-[14ch] font-display text-[clamp(2.75rem,6.2vw,5.5rem)] leading-[0.98] tracking-[-0.03em] text-paper"
+              className="jm-hero-title mt-3 max-w-[13ch] text-paper"
             >
               Every moment.{" "}
               <span className="italic text-rose">Beautifully connected.</span>
             </h1>
 
-            <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-paper/85 md:text-lg">
+            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-paper/85 md:text-lg">
               Extraordinary digital experiences for the moments that matter. From
               the first invitation to the last memory.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/demos"
-                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-paper px-7 py-3 text-sm font-bold text-plum shadow-[var(--shadow-paper)] transition-colors duration-200 hover:bg-rose md:text-base"
+                className="jm-btn-interactive group inline-flex min-h-12 items-center gap-3 rounded-full bg-paper px-7 py-3 text-sm font-bold text-plum shadow-[var(--shadow-paper)] hover:bg-rose md:text-base"
               >
                 <span>Explore live experiences</span>
-                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
               </Link>
 
               <Link
                 href="/build-your-package"
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-paper/30 px-6 py-3 text-sm font-bold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10 md:text-base"
+                className="jm-btn-interactive inline-flex min-h-12 items-center gap-2.5 rounded-full border border-paper/30 px-6 py-3 text-sm font-bold text-paper hover:border-paper hover:bg-paper/10 md:text-base"
               >
                 Plan your event
               </Link>
 
               <MagneticButton
                 onClick={() => openBuilder()}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-rose underline underline-offset-4 transition-colors hover:text-paper"
+                className="jm-link-editorial inline-flex min-h-11 items-center gap-1.5 px-1 py-2 text-sm font-semibold text-rose transition-colors hover:text-paper"
               >
                 Quick brief modal
               </MagneticButton>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/20 pt-6 text-xs text-paper/80 sm:text-sm">
+            <div className="mt-9 grid max-w-[540px] grid-cols-1 gap-x-8 gap-y-2.5 border-t border-paper/15 pt-5 text-xs text-paper/80 sm:grid-cols-2 sm:text-sm">
               {[
                 { label: "Invitations", value: "Bespoke & mobile-first" },
                 { label: "Event sites", value: "Schedules & maps" },
@@ -196,12 +199,12 @@ export function HeroShowcase() {
               {/* Foreground plane: Arched invitation card — clean, unobstructed */}
               <motion.div
                 style={shouldReduce ? undefined : { y: cardY }}
-                className="absolute bottom-6 left-0 z-20 w-[62%]"
+                className="absolute bottom-6 left-0 z-20 w-[68%] sm:w-[60%] lg:w-[64%]"
               >
                 <button
                   type="button"
                   onClick={() => openDemo(slide.id)}
-                  className="group relative w-full -rotate-3 rounded-t-[999px] rounded-b-[24px] bg-paper p-5 pt-7 text-center text-plum shadow-[var(--shadow-paper)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-1"
+                  className="group relative w-full -rotate-3 rounded-t-[999px] rounded-b-[24px] bg-paper p-4 pt-6 text-center text-plum shadow-[var(--shadow-paper)] transition-transform duration-300 hover:-translate-y-1.5 hover:-rotate-1 sm:p-5 sm:pt-7"
                 >
                   <span
                     aria-hidden="true"
@@ -218,17 +221,17 @@ export function HeroShowcase() {
                       className="relative flex flex-col items-center"
                     >
                       <BrandLogo variant="monogram" tone="plum" className="w-7" />
-                      <p className="mt-2.5 text-[10px] font-semibold tracking-wide text-brass">
+                      <p className="mt-2.5 text-[11px] font-semibold tracking-wide text-brass-ink sm:text-xs">
                         {slide.eyebrow}
                       </p>
-                      <p className="mt-2 font-display text-2xl leading-[0.95] tracking-[0.03em] text-plum sm:text-3xl">
+                      <p className="mt-2 font-display text-[1.5rem] font-medium leading-[0.98] tracking-[0.02em] text-plum sm:text-[2.125rem]">
                         <span className="block">{slide.titleA}</span>
-                        <span className="my-0.5 block font-display text-xl italic text-brass">
+                        <span className="my-0.5 block font-display text-xl italic text-brass-ink">
                           {slide.amp}
                         </span>
                         <span className="block">{slide.titleB}</span>
                       </p>
-                      <p className="mt-3 text-[10px] font-bold tracking-[0.2em] text-plum">
+                      <p className="mt-3 text-[11px] font-bold tracking-[0.18em] text-plum sm:text-xs">
                         {slide.dateLabel}
                       </p>
                       <p className="mt-2 font-display text-xs italic leading-snug text-muted-foreground">
@@ -264,7 +267,7 @@ export function HeroShowcase() {
                       aria-label={`Show studio concept ${idx + 1}: ${item.tagSubtitle}`}
                       aria-current={current ? "true" : undefined}
                       onClick={() => setActiveIndex(idx)}
-                      className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full"
+                      className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full"
                     >
                       <span
                         className={cn(
