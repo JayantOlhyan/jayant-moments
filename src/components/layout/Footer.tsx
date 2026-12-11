@@ -31,7 +31,7 @@ export function Footer({ config }: { config: SiteConfig }) {
       data-surface="plum"
       className="jm-grain relative overflow-hidden border-t border-paper/15 bg-plum text-paper"
     >
-      <Container className="pb-10 pt-14 md:pt-20">
+      <Container className="pb-24 pt-14 md:pb-10 md:pt-20">
         <div className="grid gap-10 border-b border-paper/15 pb-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <Link
@@ -39,8 +39,10 @@ export function Footer({ config }: { config: SiteConfig }) {
               aria-label="Jayant Moments — home"
               className="inline-flex min-h-11 flex-col items-start gap-3"
             >
-              <BrandLogo variant="monogram" tone="white" className="w-14" />
-              <BrandLogo variant="wordmark" tone="white" className="w-[210px]" />
+              <BrandLogo variant="monogram" tone="white" className="w-12" />
+              <span className="font-display text-[1.75rem] font-medium leading-none tracking-[-0.01em] text-paper">
+                Jayant Moments
+              </span>
             </Link>
             <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-paper/80 md:text-base">
               {config.tagline} A digital celebration studio crafting bespoke
@@ -60,7 +62,7 @@ export function Footer({ config }: { config: SiteConfig }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-paper/85 transition-colors hover:text-rose hover:underline hover:underline-offset-4"
+                    className="jm-link-editorial inline-flex min-h-11 items-center text-paper/85 transition-colors hover:text-rose"
                   >
                     {link.label}
                   </Link>
@@ -78,7 +80,7 @@ export function Footer({ config }: { config: SiteConfig }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-paper/85 transition-colors hover:text-rose hover:underline hover:underline-offset-4"
+                    className="jm-link-editorial inline-flex min-h-11 items-center text-paper/85 transition-colors hover:text-rose"
                   >
                     {link.label}
                   </Link>
@@ -94,7 +96,7 @@ export function Footer({ config }: { config: SiteConfig }) {
             <div className="mt-4">
               <Link
                 href="/inquire"
-                className="inline-flex min-h-11 items-center font-bold text-paper underline underline-offset-4 transition-colors hover:text-rose"
+                className="jm-link-editorial inline-flex min-h-11 items-center font-bold text-paper transition-colors hover:text-rose"
               >
                 Tell us about your occasion
               </Link>
