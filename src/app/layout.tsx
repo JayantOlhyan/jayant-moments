@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { lora, loraAccents, instrumentSans } from "@/app/fonts";
+import {
+  cormorantGaramond,
+  manrope,
+  notoSerifDevanagari,
+} from "@/app/fonts";
 import { getSiteConfig } from "@/data/site-config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -69,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${lora.variable} ${loraAccents.variable} ${instrumentSans.variable} antialiased`}
+      className={`${cormorantGaramond.variable} ${manrope.variable} ${notoSerifDevanagari.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <MotionProvider>
