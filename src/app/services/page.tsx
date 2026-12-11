@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { EditorialReveal } from "@/components/motion/MotionPrimitives";
 import { ServiceCatalogue } from "@/components/catalogue/ServiceCatalogue";
+import { FullServiceExplorer } from "@/components/catalogue/FullServiceExplorer";
 import { SERVICE_CATALOGUE } from "@/data/catalogue";
 
 export const metadata: Metadata = {
@@ -50,6 +51,7 @@ export default function ServicesPage() {
 
       <Container>
         <ServiceCatalogue compact={false} />
+        <FullServiceExplorer />
       </Container>
 
       <section className="border-t border-border bg-paper-raised py-12 md:py-16">
