@@ -10,20 +10,20 @@ export function ProductEcosystemSection() {
     <section
       id="ecosystem"
       aria-labelledby="ecosystem-heading"
-      className="bg-background py-16 md:py-24"
+      className="bg-background py-14 md:py-20"
     >
       <Container>
-        <EditorialReveal className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <EditorialReveal className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground">
+            <p className="jm-kicker text-muted-foreground">
               12-module product ecosystem
             </p>
             <h2
               id="ecosystem-heading"
-              className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.025em] text-primary"
+              className="jm-section-title mt-3 text-primary"
             >
               One studio,{" "}
-              <span className="italic text-muted-foreground">twelve connected capabilities.</span>
+              <span className="text-muted-foreground">twelve connected capabilities.</span>
             </h2>
           </div>
           <div className="lg:col-span-5">
@@ -33,7 +33,7 @@ export function ProductEcosystemSection() {
             </p>
             <Link
               href="/solutions"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline underline-offset-4"
+              className="jm-link-editorial mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-plum-hover"
             >
               Browse all 12 solutions →
             </Link>
@@ -45,7 +45,7 @@ export function ProductEcosystemSection() {
             <Link
               key={family.id}
               href={`/solutions/${family.slug}`}
-              className="group flex flex-col justify-between rounded-[22px] border border-border bg-paper-raised p-5 transition-colors duration-200 hover:border-primary"
+              className="group flex flex-col justify-between rounded-[22px] border border-border/70 bg-paper-raised p-5 transition-colors duration-200 hover:border-primary/60 sm:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -61,7 +61,7 @@ export function ProductEcosystemSection() {
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-2 font-display text-xl text-primary">
+                <h3 className="mt-2 font-display text-[1.5rem] leading-[1.15] text-primary">
                   {family.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -69,7 +69,7 @@ export function ProductEcosystemSection() {
                 </p>
               </div>
 
-              <div className="mt-4 border-t border-border/70 pt-3 text-xs font-bold text-primary">
+              <div className="mt-4 border-t border-border/70 pt-3 text-xs font-bold tabular-nums text-primary">
                 {family.startingPriceInr
                   ? `From ${formatInr(family.startingPriceInr)}`
                   : "Custom scope"}
