@@ -34,6 +34,11 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
   - Integrated `motion/react` with `<MotionProvider>` (`<MotionConfig reducedMotion="user">`), `ScrollProgressSpine`, `EditorialReveal`, `ParallaxPlane`, and `MagneticButton` in [src/components/motion/MotionPrimitives.tsx](./src/components/motion/MotionPrimitives.tsx), plus spring-animated `layoutId` pill indicators in `HeaderNav`, `LiveDemoSection`, `StyleSelectorSection`, and `WorkGallery`.
   - Softened border radii across all surfaces (`--radius-control: 14px`, `--radius-card: 24px`, `--radius-panel: 28px`, pill CTAs/badges) with warm paper shadows (`--shadow-soft`, `--shadow-paper`), subtle `.jm-grain` texture on plum bands, tightened `JM | Jayant Moments` lockup in `BrandLogo`, clean Hero study-bar & `.jm-arch` framing, and zero `transition-all` declarations.
   - Extended tactile refinement consistently across all inner pages and modals (`/occasions`, `/occasions/[slug]`, `/services`, `/work`, `/work/[slug]`, `/studio`, `/inquire`, `ExperienceBuilderModal`, `LiveDemoModal`, `SuiteLightboxModal`, and `FloatingCtaBar`) while preserving canonical Paper/Plum/Rose/Brass/Sage tokens and `DESIGN.md` scope discipline.
+- [x] **Phase 7 — Commercial Platform Expansion (Phases 0, 1 & 2):**
+  - **Phase 0 Documentation (`docs/` + `CHANGELOG.md`):** `EXISTING_SYSTEM_AUDIT.md`, `COMPETITOR_ANALYSIS.md`, `PRODUCT_REQUIREMENTS.md`, `IMPLEMENTATION_ROADMAP.md`, `DESIGN_SYSTEM.md`, `DATABASE_ARCHITECTURE.md`, `MARKETING_ARCHITECTURE.md`, `SECURITY_REQUIREMENTS.md`, `TESTING_PLAN.md`, `FEATURE_MATRIX.md`, and `BLOCKERS.md`.
+  - **Centralised Commercial Data & Engines:** 12 product families (`src/data/product-families.ts`), structured service catalogue (`src/data/service-catalog.ts`), 6 event categories & subcategories (`src/data/event-categories.ts`), central INR pricing & duplicate add-on prevention calculator (`src/data/pricing.ts`, `src/lib/pricing/calculator.ts`), CRM 100-point lead scorer & safe CSV exporter (`src/lib/crm/lead-scoring.ts`), and UTM/referral attribution (`src/lib/attribution.ts`).
+  - **Commercial Routes & Interactive Experiences:** `/solutions`, `/solutions/[family]`, `/services/[slug]` + `FullServiceExplorer`, `/events`, `/events/[category]`, `/pricing`, `/packages`, `/build-your-package` (5-stage Package Builder with save/resume, printable A4 summary, WhatsApp link, and `POST /api/quotations`), `/portfolio` (verified Sarvodaya Vidyalaya case study + pending anniversary disclosure), `/demos` & `/demos/[slug]` (10 demos including Wedding + browser-only QR Upload & Moderation Sandbox, Bilingual School Annual Day, Corporate Conference), `/partners`, `/partners/[vertical]`, `POST /api/partners/apply`, `/about`, and `/contact`.
+  - **Homepage Commercial Alignment:** Added `LifecycleSection` (Before → During → After), `VerifiedPortfolioSection`, `ProductEcosystemSection`, `PartnerProgrammeSection`, and updated `HeroShowcase`, `PackagesSection` (4 INR packages), and `FinalCtaSection`.
 - [ ] **Production Launch:** Blocked on owner business, legal, domain, and inquiry destination approvals listed in [Launch Blockers](#launch-blockers).
 
 ---
@@ -74,6 +79,14 @@ npm test                     # vitest run
 npm run build                # Production Next.js build
 npm run start                # Serve production build locally
 ```
+
+### Verification Summary (Commercial Platform Phase 0, 1 & 2)
+
+- `npm run typecheck`: `0` errors
+- `npm run lint`: `0` errors, `0` warnings
+- `npm test`: `6` test files, `35/35` tests passing (`pricing-calculator.test.ts`, `crm-and-attribution.test.ts`, `catalog-and-routes.test.ts`, `commercial-apis.test.ts`, `content-and-seo.test.ts`, `inquiry.test.ts`)
+- `npm run build`: `93/93` static/SSG/dynamic pages generated cleanly
+- **Playwright + `axe-core` WCAG 2.2 AA audit (`19` commercial & core routes × desktop `1440×900` + mobile `390×844` + `3` 404 checks):** `0px` horizontal overflow, `0` page errors, interactive Package Builder duplicate add-on guard and QR Upload & Moderation Sandbox verified, `0` `axe-core` violations across scanned routes.
 
 ### Verification Summary (Phase 6 Craft & Motion Release)
 
