@@ -41,21 +41,28 @@ export function FinalCtaSection() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <MagneticButton
-                type="button"
-                onClick={() => openBuilder()}
+              <Link
+                href="/build-your-package"
                 className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-paper)] transition-colors hover:bg-plum-hover md:text-base"
               >
-                Create My Experience
+                Get instant estimated quote
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </MagneticButton>
+              </Link>
 
               <Link
                 href="/inquire"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-primary px-7 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground md:text-base"
               >
-                Open Inquiry Page
+                Discuss your event
               </Link>
+
+              <MagneticButton
+                type="button"
+                onClick={() => openBuilder()}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-paper-raised px-6 py-3 text-sm font-bold text-primary transition-colors hover:border-primary"
+              >
+                Quick brief modal
+              </MagneticButton>
             </div>
 
             <p className="mt-8 text-xs text-muted-foreground">
