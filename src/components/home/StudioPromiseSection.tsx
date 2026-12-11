@@ -33,15 +33,15 @@ export function StudioPromiseSection() {
     >
       <Container>
         <EditorialReveal>
-          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.06em] text-brass">Studio standards</p>
+              <p className="jm-kicker text-brass-ink">Studio standards</p>
               <h2
                 id="promise-heading"
-                className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+                className="jm-section-title mt-2.5 text-primary"
               >
                 Personal in the details.{" "}
-                <span className="block">Clear from the start.</span>
+                <span className="sm:block">Clear from the start.</span>
               </h2>
             </div>
             <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:text-lg">
@@ -54,10 +54,11 @@ export function StudioPromiseSection() {
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left photographic editorial feature */}
           <EditorialReveal delay={0.05} className="lg:col-span-6">
-            <figure className="relative flex min-h-[440px] h-full flex-col justify-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] md:p-10">
+            <figure className="relative flex min-h-[440px] h-full flex-col justify-end overflow-hidden rounded-[28px] bg-plum p-7 text-paper shadow-[var(--shadow-paper)] ring-1 ring-inset ring-paper/15 md:p-10">
               <EditorialPhoto
                 mediaId="outdoor-gathering"
                 sizes="(min-width: 1024px) 580px, 100vw"
+                objectPosition="50% 42%"
                 fallbackLabel="Multi-generational gathering context"
               />
               <div
@@ -99,10 +100,10 @@ export function StudioPromiseSection() {
                     key={item.title}
                     className="border-b border-border py-6"
                   >
-                    <span className="text-xs font-semibold tracking-[0.04em] text-brass">
+                    <span className="text-xs font-semibold tracking-[0.04em] text-brass-ink">
                       {item.tag}
                     </span>
-                    <h3 className="mt-1.5 font-display text-2xl text-primary">
+                    <h3 className="mt-1.5 font-display text-[1.625rem] leading-[1.15] text-primary">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-base leading-relaxed text-muted-foreground">
@@ -115,13 +116,13 @@ export function StudioPromiseSection() {
               <div className="flex flex-wrap gap-3 pt-6">
                 <Link
                   href="/studio"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="jm-btn-interactive inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-5 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   Meet the studio →
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="jm-btn-interactive inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-5 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   Inspect concept studies →
                 </Link>
