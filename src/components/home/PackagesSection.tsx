@@ -12,18 +12,18 @@ export function PackagesSection() {
     <section
       id="packages"
       aria-labelledby="packages-heading"
-      className="border-y border-border bg-rose/25 py-16 md:py-24"
+      className="border-y border-border bg-parchment/65 py-16 md:py-24"
     >
       <Container>
         <EditorialReveal>
-          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="mb-9 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 md:mb-11">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.06em] text-muted-foreground">
+              <p className="jm-kicker text-muted-foreground">
                 Transparent launch pricing
               </p>
               <h2
                 id="packages-heading"
-                className="mt-3 font-display text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-primary"
+                className="jm-section-title mt-2.5 text-primary"
               >
                 Four clear packages.
               </h2>
@@ -36,13 +36,13 @@ export function PackagesSection() {
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
                   href="/pricing"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="jm-btn-interactive inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper-raised px-4 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   Full pricing &amp; add-ons →
                 </Link>
                 <Link
                   href="/build-your-package"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-colors hover:bg-plum-hover"
+                  className="jm-btn-interactive inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:bg-plum-hover"
                 >
                   Configure custom quote
                 </Link>
@@ -60,19 +60,21 @@ export function PackagesSection() {
                   "relative flex h-full flex-col gap-5 rounded-[28px] border p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7",
                   tier.featured
                     ? "jm-grain overflow-hidden border-brass/40 bg-plum text-paper shadow-[var(--shadow-paper)]"
-                    : "border-border bg-paper-raised text-foreground shadow-[var(--shadow-soft)]",
+                    : "border-border/75 bg-paper-raised text-foreground shadow-[var(--shadow-soft)]",
                 )}
               >
-                {tier.badge ? (
-                  <span className="self-start rounded-full bg-rose px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-plum">
-                    {tier.badge}
-                  </span>
-                ) : null}
+                <div className="relative z-10 flex min-h-7 items-center">
+                  {tier.badge ? (
+                    <span className="rounded-full bg-rose px-3 py-1 text-[11px] font-bold tracking-[0.04em] text-plum">
+                      {tier.badge}
+                    </span>
+                  ) : null}
+                </div>
 
-                <div className="relative z-10">
+                <div className="relative z-10 xl:min-h-[108px]">
                   <h3
                     className={cn(
-                      "font-display text-3xl leading-none",
+                      "font-display text-[2.125rem] leading-none",
                       tier.featured ? "italic text-rose" : "text-primary",
                     )}
                   >
@@ -96,7 +98,7 @@ export function PackagesSection() {
                 >
                   <p
                     className={cn(
-                      "font-display text-3xl",
+                      "font-display text-[2.25rem] font-medium leading-none tracking-[-0.015em] tabular-nums",
                       tier.featured ? "text-paper" : "text-primary",
                     )}
                   >
@@ -136,14 +138,17 @@ export function PackagesSection() {
                 <Link
                   href={`/build-your-package?package=${tier.id}`}
                   className={cn(
-                    "relative z-10 mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors",
+                    "jm-btn-interactive group relative z-10 mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold",
                     tier.featured
                       ? "bg-paper text-plum hover:bg-rose"
                       : "bg-primary text-primary-foreground hover:bg-plum-hover",
                   )}
                 >
                   Select {tier.name}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </EditorialReveal>
