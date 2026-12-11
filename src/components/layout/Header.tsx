@@ -14,7 +14,7 @@ const NAV_LINKS = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/88 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/55 bg-background/90 backdrop-blur-md">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-primary focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground"
@@ -22,7 +22,7 @@ export function Header() {
         Skip to main content
       </a>
 
-      <Container className="flex min-h-[76px] items-center justify-between gap-4 py-3 lg:min-h-[84px]">
+      <Container className="flex min-h-[60px] items-center justify-between gap-2 py-1.5 sm:gap-4 lg:min-h-[76px] lg:py-2">
         <Link
           href="/"
           aria-label="Jayant Moments — home"
