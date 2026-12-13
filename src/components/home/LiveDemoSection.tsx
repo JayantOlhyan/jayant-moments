@@ -290,12 +290,20 @@ export function LiveDemoSection() {
                 Fresh from the studio.
               </h3>
             </div>
-            <Link
-              href="/work"
-              className="jm-link-editorial inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper transition-colors hover:text-rose"
-            >
-              View all studio concepts →
-            </Link>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link
+                href="/demos"
+                className="jm-link-editorial inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper transition-colors hover:text-rose"
+              >
+                Explore all 14 live demos &amp; proposals →
+              </Link>
+              <Link
+                href="/work"
+                className="jm-link-editorial inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper/80 transition-colors hover:text-rose"
+              >
+                View studio concepts →
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">

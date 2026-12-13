@@ -76,7 +76,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["additional-language", "custom-domain", "urgent-delivery"],
     storageRequirements: "Included in package hosting",
     supportRequirements: "Pre-launch phone & desktop QA + 1 revision round",
-    relatedDemoSlugs: ["luxury-indian-wedding", "birthday-celebration", "school-annual-day"],
+    relatedDemoSlugs: ["luxury-indian-wedding", "cinematic-invitation-suite", "birthday-celebration", "school-annual-day"],
     portfolioRefs: ["sv-dichaon-kalan-annual-day"],
     faqs: [
       {
@@ -124,7 +124,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["custom-invitation-video", "custom-animation", "additional-language"],
     storageRequirements: "10–50 GB with package",
     supportRequirements: "Structured review cycle before launch",
-    relatedDemoSlugs: ["luxury-indian-wedding", "golden-wedding-anniversary"],
+    relatedDemoSlugs: ["cinematic-invitation-suite", "luxury-indian-wedding", "golden-wedding-anniversary"],
     portfolioRefs: ["sv-dichaon-kalan-annual-day"],
     faqs: [
       {
@@ -307,7 +307,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["additional-ceremony", "additional-language"],
     storageRequirements: "Included",
     supportRequirements: "Standard review round",
-    relatedDemoSlugs: ["luxury-indian-wedding", "marathon-event"],
+    relatedDemoSlugs: ["luxury-indian-wedding", "cinematic-invitation-suite", "marathon-event", "community-cultural-gala"],
     portfolioRefs: ["sv-dichaon-kalan-annual-day"],
     faqs: [
       {
@@ -494,7 +494,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["extra-25gb-storage", "album-hosting-renewal"],
     storageRequirements: "10 GB – 50 GB+ bounded allowance",
     supportRequirements: "Explicit retention & renewal schedule",
-    relatedDemoSlugs: ["live-qr-gallery", "golden-wedding-anniversary"],
+    relatedDemoSlugs: ["live-qr-gallery", "post-event-keepsake-archive", "golden-wedding-anniversary"],
     portfolioRefs: [],
     faqs: [
       {
@@ -580,7 +580,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["digital-guestbook"],
     storageRequirements: "Minimal",
     supportRequirements: "Included",
-    relatedDemoSlugs: ["golden-wedding-anniversary", "luxury-indian-wedding"],
+    relatedDemoSlugs: ["post-event-keepsake-archive", "golden-wedding-anniversary", "luxury-indian-wedding"],
     portfolioRefs: [],
     faqs: [],
     availabilityStatus: "scoped-delivery",
@@ -821,7 +821,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["extra-25gb-storage", "album-hosting-renewal"],
     storageRequirements: "10–50 GB+",
     supportRequirements: "Explicit renewal reminders",
-    relatedDemoSlugs: ["live-qr-gallery", "golden-wedding-anniversary"],
+    relatedDemoSlugs: ["live-qr-gallery", "post-event-keepsake-archive", "golden-wedding-anniversary"],
     portfolioRefs: [],
     faqs: [],
     availabilityStatus: "available",
@@ -902,7 +902,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["album-hosting-renewal", "extra-25gb-storage"],
     storageRequirements: "10–50 GB+",
     supportRequirements: "Annual renewal management",
-    relatedDemoSlugs: ["golden-wedding-anniversary", "luxury-indian-wedding"],
+    relatedDemoSlugs: ["post-event-keepsake-archive", "golden-wedding-anniversary", "luxury-indian-wedding"],
     portfolioRefs: [],
     faqs: [],
     availabilityStatus: "available",
@@ -936,7 +936,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["album-hosting-renewal"],
     storageRequirements: "Maintains existing quota",
     supportRequirements: "Expiry reminder workflow",
-    relatedDemoSlugs: ["golden-wedding-anniversary"],
+    relatedDemoSlugs: ["post-event-keepsake-archive", "golden-wedding-anniversary"],
     portfolioRefs: [],
     faqs: [],
     availabilityStatus: "available",
@@ -1050,7 +1050,7 @@ export const SERVICE_CATALOG: readonly ServiceCatalogItem[] = [
     associatedAddOnIds: ["custom-domain"],
     storageRequirements: "Per-event allocation",
     supportRequirements: "Dedicated partner onboarding",
-    relatedDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery"],
+    relatedDemoSlugs: ["white-label-partner-portal", "luxury-indian-wedding", "live-qr-gallery"],
     portfolioRefs: [],
     faqs: [],
     availabilityStatus: "scoped-delivery",

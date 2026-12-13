@@ -62,7 +62,7 @@ export const EVENT_CATEGORIES: readonly EventCategory[] = [
       "digital-guestbook",
       "qr-standee-design",
     ],
-    relatedDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery"],
+    relatedDemoSlugs: ["luxury-indian-wedding", "cinematic-invitation-suite", "live-qr-gallery"],
     legacyOccasionSlug: "weddings",
     seo: {
       title: "Wedding Event Technology & Digital Invitations",
@@ -103,7 +103,7 @@ export const EVENT_CATEGORIES: readonly EventCategory[] = [
       "custom-invitation-video",
       "album-hosting-renewal",
     ],
-    relatedDemoSlugs: ["golden-wedding-anniversary", "birthday-celebration"],
+    relatedDemoSlugs: ["golden-wedding-anniversary", "birthday-celebration", "post-event-keepsake-archive"],
     legacyOccasionSlug: "anniversaries",
     seo: {
       title: "Birthday, Anniversary & Milestone Digital Experiences",
@@ -262,7 +262,7 @@ export const EVENT_CATEGORIES: readonly EventCategory[] = [
       "qr-standee-design",
       "digital-guestbook",
     ],
-    relatedDemoSlugs: ["school-annual-day", "live-qr-gallery"],
+    relatedDemoSlugs: ["community-cultural-gala", "school-annual-day", "live-qr-gallery"],
     legacyOccasionSlug: "other-celebrations",
     seo: {
       title: "Community & Cultural Event Websites and QR Galleries",

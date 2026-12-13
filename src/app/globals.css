@@ -275,6 +275,7 @@
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
     .group:hover .jm-img-hover,
     .group:focus-visible .jm-img-hover {
       transform: scale(1.028);
@@ -287,6 +288,7 @@
   0% {
     transform: translateY(-16px) rotate(-3deg);
   }
+
   100% {
     transform: translateY(0) rotate(0deg);
   }
@@ -297,6 +299,7 @@
     opacity: 0.15;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -340,9 +343,11 @@
   0% {
     stroke-dashoffset: 100;
   }
+
   42% {
     stroke-dashoffset: 0;
   }
+
   100% {
     stroke-dashoffset: -100;
   }
@@ -352,6 +357,7 @@
   0% {
     stroke-dashoffset: 100;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -362,6 +368,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -416,6 +423,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .jm-fold-panel,
   .jm-fold-info,
   .jm-reveal,
@@ -441,6 +449,7 @@
 }
 
 @media (forced-colors: active) {
+
   [data-surface="plum"],
   [data-surface="rose"],
   [data-surface="sage"],
@@ -455,13 +464,26 @@
 }
 
 /* Catalogue: quiet action-led feedback, with original service plates. */
-.catalogue-service-visual img { transition: transform 260ms ease-out; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a:hover .catalogue-service-visual img { transform: scale(1.025); }
+.catalogue-service-visual img {
+  transition: transform 260ms ease-out;
 }
-a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); outline-offset: -2px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .catalogue-service-visual img {
+    transform: scale(1.025);
+  }
+}
+
+a:focus-visible .catalogue-service-visual {
+  outline: 2px solid var(--jm-plum);
+  outline-offset: -2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .catalogue-service-visual img { transition: none; transform: none; }
+  .catalogue-service-visual img {
+    transition: none;
+    transform: none;
+  }
 }
 
 /* Experiential home components — tokenized, reduced-motion-safe */
@@ -513,6 +535,7 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -522,24 +545,29 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
   from {
     transform: scale(1.02) translate3d(0, 0, 0);
   }
+
   to {
     transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
   }
 }
 
 @keyframes jm-mockscroll {
+
   0%,
   14% {
     transform: translateY(0);
   }
+
   30%,
   44% {
     transform: translateY(-34%);
   }
+
   60%,
   74% {
     transform: translateY(-58%);
   }
+
   88%,
   100% {
     transform: translateY(0);
@@ -547,20 +575,24 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
 }
 
 @keyframes jm-eq-bar {
+
   0%,
   100% {
     height: 30%;
   }
+
   50% {
     height: 100%;
   }
 }
 
 @keyframes jm-float-mark {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
@@ -622,6 +654,7 @@ a:focus-visible .catalogue-service-visual { outline: 2px solid var(--jm-plum); o
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .jm-marquee-track,
   .jm-kenburns,
   .jm-mock-scroll,

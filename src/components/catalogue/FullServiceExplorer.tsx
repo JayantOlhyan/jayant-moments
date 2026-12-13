@@ -102,19 +102,29 @@ export function FullServiceExplorer() {
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <span className="text-sm font-bold text-primary">
                   {service.startingPriceInr
                     ? `From ${formatInr(service.startingPriceInr)}`
                     : "Custom scope"}
                 </span>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4 hover:text-plum-hover"
-                >
-                  Inspect service
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="flex items-center gap-4">
+                  {service.relatedDemoSlugs[0] ? (
+                    <Link
+                      href={`/demos/${service.relatedDemoSlugs[0]}`}
+                      className="inline-flex min-h-11 items-center text-xs font-bold text-brass-ink underline underline-offset-4 hover:text-primary"
+                    >
+                      Live demo
+                    </Link>
+                  ) : null}
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4 hover:text-plum-hover"
+                  >
+                    Inspect service
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </article>
           );

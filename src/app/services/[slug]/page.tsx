@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SERVICE_CATALOG, getServiceBySlug } from "@/data/service-catalog";
 import { getProductFamilyBySlug } from "@/data/product-families";
+import { getDemosByServiceSlug, getDemoBySlug } from "@/data/demos";
 import { formatInr } from "@/data/pricing";
 
 export const dynamicParams = false;
@@ -37,6 +38,11 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const family = getProductFamilyBySlug(service.productFamilyId);
+  const directDemos = service.relatedDemoSlugs
+    .map((dSlug) => getDemoBySlug(dSlug))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+  const relatedDemos =
+    directDemos.length > 0 ? directDemos : getDemosByServiceSlug(service.slug);
 
   return (
     <section className="py-12 md:py-16 lg:py-20">
@@ -145,6 +151,40 @@ export default async function ServiceDetailPage({
             </p>
           </div>
         </div>
+
+        {relatedDemos.length > 0 ? (
+          <div className="mt-12 rounded-[28px] border border-border bg-rose-soft/35 p-6 md:p-8">
+            <p className="jm-kicker text-brass-ink">Live interactive examples</p>
+            <h2 className="mt-1 font-display text-2xl text-primary md:text-3xl">
+              Experience this service &amp; proposal live
+            </h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {relatedDemos.map((demo) => (
+                <Link
+                  key={demo.slug}
+                  href={`/demos/${demo.slug}`}
+                  className="group flex flex-col justify-between rounded-[20px] border border-border bg-background p-5 transition-colors hover:border-primary"
+                >
+                  <div>
+                    <p className="text-xs font-bold text-brass-ink">
+                      {demo.editionTag}
+                    </p>
+                    <h3 className="mt-1 font-display text-2xl text-primary group-hover:underline group-hover:underline-offset-4">
+                      {demo.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {demo.subheadline}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-primary">
+                    Launch live demo &amp; proposal
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {service.faqs.length > 0 ? (
           <div className="mt-12 rounded-[24px] border border-border bg-background p-6 md:p-8">

@@ -93,7 +93,7 @@ export const PARTNER_VERTICALS: readonly PartnerVertical[] = [
         "Pre-launch QA & scheduled remote event support",
       ],
     },
-    relevantDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery"],
+    relevantDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery", "white-label-partner-portal"],
     faqs: [
       {
         question: "Do you handle physical decor or on-site vendor management?",
@@ -133,7 +133,7 @@ export const PARTNER_VERTICALS: readonly PartnerVertical[] = [
         "Privacy controls & renewal reminders",
       ],
     },
-    relevantDemoSlugs: ["live-qr-gallery", "golden-wedding-anniversary"],
+    relevantDemoSlugs: ["live-qr-gallery", "post-event-keepsake-archive", "white-label-partner-portal"],
     faqs: [
       {
         question: "Will our studio name be credited?",
@@ -227,7 +227,7 @@ export const PARTNER_VERTICALS: readonly PartnerVertical[] = [
       partnerOwns: ["Client branding, invoicing, and primary creative direction"],
       jayantMomentsOwns: ["Frontend engineering, hosting, QR infrastructure, and QA"],
     },
-    relevantDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery"],
+    relevantDemoSlugs: ["white-label-partner-portal", "luxury-indian-wedding", "live-qr-gallery"],
     faqs: [
       {
         question: "How are white-label commercial terms agreed?",

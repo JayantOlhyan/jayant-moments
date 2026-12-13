@@ -68,7 +68,12 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "educational-events",
       "corporate-events",
     ],
-    relatedDemoSlugs: ["luxury-indian-wedding", "school-annual-day", "birthday-celebration"],
+    relatedDemoSlugs: [
+      "luxury-indian-wedding",
+      "cinematic-invitation-suite",
+      "school-annual-day",
+      "birthday-celebration",
+    ],
     startingPriceInr: 2999,
     seo: {
       title: "Moments Invite — Digital Invitations & Event Websites",
@@ -136,7 +141,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "corporate-events",
       "community-cultural",
     ],
-    relatedDemoSlugs: ["live-qr-gallery", "luxury-indian-wedding"],
+    relatedDemoSlugs: ["live-qr-gallery", "luxury-indian-wedding", "community-cultural-gala"],
     startingPriceInr: 7999,
     seo: {
       title: "Moments Live — QR Guest Photo Sharing & Live Photo Walls",
@@ -172,7 +177,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "educational-events",
       "corporate-events",
     ],
-    relatedDemoSlugs: ["live-qr-gallery", "golden-wedding-anniversary"],
+    relatedDemoSlugs: ["live-qr-gallery", "post-event-keepsake-archive", "golden-wedding-anniversary"],
     startingPriceInr: 7999,
     seo: {
       title: "Moments Gallery — Private Digital Albums & Media Delivery",
@@ -206,7 +211,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "cinematic-event-memory-websites",
     ],
     relatedEventCategories: ["personal-celebrations", "weddings"],
-    relatedDemoSlugs: ["golden-wedding-anniversary"],
+    relatedDemoSlugs: ["golden-wedding-anniversary", "post-event-keepsake-archive"],
     startingPriceInr: 7999,
     seo: {
       title: "Moments Story — Milestone Storytelling & Memory Websites",
@@ -277,7 +282,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "corporate-events",
       "educational-events",
     ],
-    relatedDemoSlugs: ["corporate-conference", "golden-wedding-anniversary"],
+    relatedDemoSlugs: ["corporate-conference", "golden-wedding-anniversary", "luxury-indian-wedding"],
     startingPriceInr: 1499,
     seo: {
       title: "Moments Engage — Digital Guestbooks & Live Audience Polls",
@@ -313,7 +318,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "educational-events",
       "sports-entertainment",
     ],
-    relatedDemoSlugs: ["luxury-indian-wedding", "marathon-event"],
+    relatedDemoSlugs: ["luxury-indian-wedding", "marathon-event", "community-cultural-gala"],
     startingPriceInr: 2999,
     seo: {
       title: "Moments Connect — Event Itineraries & Guest Logistics Guides",
@@ -414,7 +419,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
     availability: "scoped-delivery",
     featuredServiceIds: ["white-label-event-portals"],
     relatedEventCategories: ["weddings", "corporate-events", "personal-celebrations"],
-    relatedDemoSlugs: ["luxury-indian-wedding", "live-qr-gallery"],
+    relatedDemoSlugs: ["white-label-partner-portal", "luxury-indian-wedding", "live-qr-gallery"],
     startingPriceInr: 2199,
     seo: {
       title: "Moments Partner — B2B Reseller & White-Label Programme",
@@ -449,7 +454,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
       "gallery-hosting-renewals",
     ],
     relatedEventCategories: ["weddings", "personal-celebrations", "educational-events"],
-    relatedDemoSlugs: ["golden-wedding-anniversary"],
+    relatedDemoSlugs: ["post-event-keepsake-archive", "golden-wedding-anniversary", "live-qr-gallery"],
     startingPriceInr: 1999,
     seo: {
       title: "Moments Legacy — Event Archives & Gallery Hosting Renewals",

@@ -5,6 +5,7 @@ import { EVENT_CATEGORIES } from "@/data/event-categories";
 import { DEMO_EXPERIENCES } from "@/data/demos";
 import { VERIFIED_PORTFOLIO_PROJECTS, PENDING_PORTFOLIO_PROJECTS } from "@/data/portfolio";
 import { PARTNER_VERTICALS } from "@/data/partners";
+import { PRICING_CONFIG } from "@/data/pricing";
 import { buildSitemapEntries } from "@/lib/sitemap-entries";
 
 describe("commercial catalog, taxonomy & portfolio integrity", () => {
@@ -28,11 +29,36 @@ describe("commercial catalog, taxonomy & portfolio integrity", () => {
     }
   });
 
-  it("contains 10 interactive demos with explicit demo notices", () => {
-    expect(DEMO_EXPERIENCES).toHaveLength(10);
-    expect(DEMO_EXPERIENCES.filter((d) => d.isFlagship)).toHaveLength(3);
+  it("contains 14 interactive demos & proposals with complete dossiers and valid cross-links", () => {
+    expect(DEMO_EXPERIENCES).toHaveLength(14);
+    expect(DEMO_EXPERIENCES.filter((d) => d.isFlagship)).toHaveLength(4);
+    const serviceSlugs = new Set(SERVICE_CATALOG.map((s) => s.slug));
+    const addOnIds = new Set(PRICING_CONFIG.addOns.map((a) => a.id));
+    const familyIds = new Set(PRODUCT_FAMILIES.map((f) => f.id));
+
     for (const demo of DEMO_EXPERIENCES) {
       expect(demo.demoNotice.length).toBeGreaterThan(15);
+      expect(demo.proposal.proposalCode).toMatch(/^JM-PROP-/);
+      expect(demo.proposal.beforeDeliverables.length).toBeGreaterThan(0);
+      expect(demo.proposal.afterDeliverables.length).toBeGreaterThan(0);
+      expect(demo.relatedServiceSlugs.length).toBeGreaterThan(0);
+      for (const sSlug of demo.relatedServiceSlugs) {
+        expect(serviceSlugs.has(sSlug)).toBe(true);
+      }
+      for (const addOnId of demo.proposal.optionalAddOnIds) {
+        expect(addOnIds.has(addOnId)).toBe(true);
+      }
+      for (const fId of demo.productFamilyIds) {
+        expect(familyIds.has(fId)).toBe(true);
+      }
+    }
+
+    const demoSlugs = new Set(DEMO_EXPERIENCES.map((d) => d.slug));
+    for (const family of PRODUCT_FAMILIES) {
+      expect(family.relatedDemoSlugs.some((slug) => demoSlugs.has(slug))).toBe(true);
+    }
+    for (const service of SERVICE_CATALOG) {
+      expect(service.relatedDemoSlugs.some((slug) => demoSlugs.has(slug))).toBe(true);
     }
   });
 

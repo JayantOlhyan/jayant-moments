@@ -143,7 +143,7 @@ export function VerifiedPortfolioSection() {
                 href="/demos"
                 className="jm-link-editorial mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-plum-hover"
               >
-                Explore 10 studio demos →
+                Explore 14 live demos &amp; proposals →
               </Link>
             </div>
           </aside>
