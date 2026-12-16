@@ -46,6 +46,11 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
   - Expanded `src/data/demos.ts` to 14 interactive experiences (4 Flagships + 10 Occasion/Capability Showcases, adding `cinematic-invitation-suite`, `community-cultural-gala`, `post-event-keepsake-archive`, and `white-label-partner-portal`) with full Before/During/After **Client Proposal Dossiers** (`JM-PROP-*`), studio milestones, host inputs, and add-on mappings covering 100% of all 12 product families, 25 services, 6 event categories, and 5 partner verticals.
   - Built `src/components/demos/DemoInteractiveModules.tsx`, `src/components/demos/DemoProposalDossier.tsx`, `src/components/demos/DemosDirectoryClient.tsx`, and upgraded `src/components/demos/DemoShowcaseClient.tsx` with dual-mode **Live Guest Experience** (Editorial & 390px Phone view) + **Complete Client Proposal** switcher, wax-seal envelope opening, live countdowns, aesthetic theme switchers, 9:16 vertical reel storyboard + 5-card function suite, ceremony-wise RSVP + WhatsApp preview, moderated digital guestbook, QR entry pass + check-in simulator, live poll & Q&A, certificate ID verifier, curated gallery lightbox, and white-label B2B margin estimator.
   - Cross-wired `/demos`, `/demos/[slug]`, `/services`, `/services/[slug]`, `/solutions/[family]`, `/events/[category]`, `/partners/[vertical]`, `/build-your-package`, `/inquire`, and homepage `LiveDemoSection` / `VerifiedPortfolioSection` (`97/97` routes built cleanly).
+- [x] **Fixed-Scope Packages, Razorpay Checkout, Customer Dashboard & Reels Gallery:**
+  - Three fixed-scope INR tiers (`Baseline` ₹1,000, `Plus` ₹2,000, `Complete` ₹5,000) in `src/data/fixed-packages.ts` and `FixedPackages`, wired into `/packages` and `/pricing`.
+  - Hosted Razorpay Payment Links flow (`/checkout/[category]/[tier]`, `/checkout/receipt`, `POST /api/payments/razorpay/link`, `POST /api/payments/razorpay/webhook`) with HMAC signature verification, Redis REST paid-link ledger (`src/lib/payments/razorpay.ts`), optional commercial invoice support (`src/lib/payments/billing.ts`), `.env.example` template, and operations guide (`docs/FIXED_PACKAGE_CHECKOUT.md`).
+  - Private customer workspace (`/dashboard`, `/dashboard/[order]`, `/dashboard/[order]/invoice`, `/dashboard/[order]/invitation` PNG export, and shareable `/guest/[slug]`) backed by signed order cookies (`src/lib/customer/workspace.ts`, `src/lib/customer/event.ts`, `WorkspaceEditor`, `EventCard`, `PrintButton`).
+  - Short walkthrough reels gallery (`/reels`, `public/media/reels/*`) linked from `/demos`, `Footer`, and `sitemap-entries.ts`.
 - [ ] **Production Launch:** Blocked on owner business, legal, domain, and inquiry destination approvals listed in [Launch Blockers](#launch-blockers).
 
 ---
@@ -59,7 +64,10 @@ Local Next.js App Router preview website built from `Jayant-Moments-Brand-Kit-v1
   - `/studio` — Purpose, services, studio boundaries, workflow, and Jayant Systems relationship
   - `/inquire` & `POST /api/inquire` — Guided inquiry form supporting `?occasion=` allowlist preselection, Zod validation, origin/size/honeypot/rate-limit protections, and Resend/webhook delivery adapters (defaults to Preview Mode `503`)
   - `/privacy`, `/terms` — Provisional notices (`noindex`), `sitemap.ts`, `robots.ts`, `not-found.tsx`, `error.tsx`
-- **Data (`src/data/`):** `media.ts`, `occasions.ts`, `work.ts`, `studio.ts`, `site-config.ts`
+  - `/packages`, `/checkout/[category]/[tier]`, `/checkout/receipt` — Fixed-scope INR package comparison and hosted Razorpay Payment Links checkout & verification
+  - `/dashboard`, `/dashboard/[order]`, `/dashboard/[order]/invoice`, `/dashboard/[order]/invitation`, `/guest/[slug]` — Private customer workspace, printable billing document, PNG invitation export, and shareable published event guest view
+  - `/reels` — Short 9:16 walkthrough reels gallery
+- **Data & Lib (`src/data/`, `src/lib/`):** `media.ts`, `occasions.ts`, `work.ts`, `studio.ts`, `site-config.ts`, `fixed-packages.ts`, `src/lib/payments/*`, `src/lib/customer/*`
 - **Components (`src/components/`):**
   - Shared/Layout: `StartupIntro.tsx`, `Header.tsx`, `HeaderNav.tsx`, `MobileMenu.tsx`, `Footer.tsx`, `Container.tsx`, `BrandLogo.tsx`, `EditorialPhoto.tsx`, `ConceptLabel.tsx`, `OccasionCard.tsx`, `WorkCard.tsx`, `ProcessSteps.tsx`, `FaqList.tsx`
   - Home/Work/Inquire: `HeroFoldComposition.tsx`, `RevealSection.tsx`, `WorkGallery.tsx`, `ConceptThumbnail.tsx`, `ConceptPreview.tsx`, `InquiryForm.tsx`
@@ -86,6 +94,11 @@ npm test                     # vitest run
 npm run build                # Production Next.js build
 npm run start                # Serve production build locally
 ```
+
+### Verification Summary (Fixed Packages, Checkout, Customer Dashboard & Reels)
+
+- `npm run typecheck`: `0` errors
+- `npm test`: `8` test files, `42/42` tests passing (including `fixed-payments.test.ts` and `customer-workspace.test.ts`)
 
 ### Verification Summary (Commercial Platform Phase 0, 1 & 2)
 
