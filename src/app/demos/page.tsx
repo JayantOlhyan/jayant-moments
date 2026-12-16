@@ -42,6 +42,10 @@ export default function DemosIndexPage() {
           </div>
         </div>
 
+        <Link href="/reels" className="mb-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">
+          Watch the short walkthroughs
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Link>
         <DemosDirectoryClient />
       </Container>
     </section>
