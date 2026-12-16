@@ -697,3 +697,12 @@ a:focus-visible .catalogue-service-visual {
     break-inside: avoid;
   }
 }
+@media print {
+  body:has([data-printed-document]) > :not(main) {
+    display: none !important;
+  }
+}
+
+body:has([data-guest-page]) > :is(header, footer) {
+  display: none;
+}
