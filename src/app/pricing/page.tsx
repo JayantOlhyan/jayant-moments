@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { PRICING_CONFIG, formatInr } from "@/data/pricing";
+import { FixedPackages } from "@/components/FixedPackages";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -15,14 +16,15 @@ export default function PricingPage() {
   return (
     <section className="py-12 md:py-16 lg:py-20">
       <Container>
+        <FixedPackages />
         <div className="grid gap-6 border-b border-border pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.06em] text-muted-foreground">
               Transparent INR pricing
             </p>
-            <h1 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.06] tracking-[-0.03em] text-primary">
-              Simple packages. Honest boundaries.
-            </h1>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.06] tracking-[-0.03em] text-primary">
+              Custom project estimates
+            </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-base leading-relaxed text-muted-foreground">
