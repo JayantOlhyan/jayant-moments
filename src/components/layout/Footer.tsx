@@ -9,12 +9,14 @@ const EXPERIENCES_LINKS = [
   { href: "/services", label: "Service catalogue" },
   { href: "/events", label: "Event categories" },
   { href: "/demos", label: "Live demonstrations" },
+  { href: "/reels", label: "Reels" },
   { href: "/build-your-package", label: "Package builder" },
 ] as const;
 
 const STUDIO_LINKS = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/pricing", label: "Pricing & packages" },
+  { href: "/dashboard", label: "Your orders" },
   { href: "/partners", label: "Partner programme" },
   { href: "/about", label: "About Jayant Moments" },
   { href: "/contact", label: "Contact" },
