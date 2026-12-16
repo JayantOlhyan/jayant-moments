@@ -49,6 +49,7 @@ export function buildSitemapEntries(
     { url: `${base}/build-your-package`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/portfolio`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/demos`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/reels`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/partners`, changeFrequency: "monthly", priority: 0.9 },
     ...PARTNER_VERTICALS.map((v) => ({
       url: `${base}/partners/${v.slug}`,
