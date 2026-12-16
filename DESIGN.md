@@ -105,3 +105,19 @@ Visual grammar: borderless image/title/short-copy catalogue entries; a shared 10
 Motion is action-led. No full-screen intro gates, repeating hero effects or section-by-section entrance choreography on the home catalogue. First paint includes the offer and catalogue. Navigation, filters and disclosure interactions provide visible focus and reduced-motion-safe feedback. Existing deep concept demonstrations remain inspectable. No new animation library or backend has been introduced.
 
 Verification of this refinement is recorded separately in the catalogue review handoff; earlier phase checks above do not certify these new changes. Identity choices remain proposed; the layout direction is authorised for implementation by the owner.
+
+## Fixed-scope packages and checkout
+
+Use the existing Lora, Instrument Sans, paper and plum palette. Show three fixed price cards and a semantic scope comparison for the selected event category. Stack cards on phones and keep the comparison in its own scroll region. Show the total and included scope again before handing off to Razorpay. Keep hosted payment status distinct from production or delivery status. The custom estimate remains available for larger events.
+
+## Customer workspace
+
+Use the existing display and body fonts, plum and paper. Give each paid order a private workspace with a compact payment summary, billing document, event editor and guest preview. The event accent can vary independently. Keep guest body text on paper, and use the selected accent for decoration only so user-selected colors do not change text contrast. Mark drafts, published links and expiring links in text. Stack the form and preview at tablet widths. Use a plain print layout for the billing document.
+
+## Instagram launch
+
+Use the approved JM monogram as the profile avatar, with plum as the primary background and a paper alternative. Use Lora headlines and Instrument Sans for short captions and scope details. Feed pages use 1080 × 1350, Stories use 1080 × 1920 and covers use centered type within the circular crop. Keep sample footage distinct from permissioned case work. The launch kit in the Jayant Moments workspace contains the feed planning board, profile exports, story sequences and motion prototype.
+
+## Reel gallery
+
+Use native playback controls and a 9:16 poster. Keep video preload off and leave autoplay to the viewer. Give every Reel a plain-language summary and a direct link to the corresponding interactive experience. The vertical edits use paper and plum with local Lora and Instrument Sans, and show captures of the actual published demo or delivered invitation. Label studio demos directly in the footage.
