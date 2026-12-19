@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/examples/:slug",
+        destination: "/examples/:slug/index.html",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

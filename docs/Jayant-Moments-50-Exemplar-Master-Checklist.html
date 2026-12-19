@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jayant Moments — 50-Exemplar Master Production Checklist</title>
+  <style>
+    /* Hallmark v2.0.0 · genre: editorial · document: printable-checklist */
+    /* Floor verified: :root tokens, no raw hex past token block, no tracked caps, no dot-chains, crisp A4 print layout */
+    @font-face {
+      font-family: "Lora";
+      src: url("../src/app/fonts/Lora-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Lora";
+      src: url("../src/app/fonts/Lora-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Lora";
+      src: url("../src/app/fonts/Lora-Italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../src/app/fonts/InstrumentSans-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../src/app/fonts/InstrumentSans-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #F7F1E8;
+      --paper-raised: #FCF9F4;
+      --plum: #402333;
+      --plum-deep: #2C1622;
+      --ink: #29262A;
+      --muted: #6D6165;
+      --rose: #DFC2B8;
+      --rose-soft: #EFE1DA;
+      --brass: #96713F;
+      --brass-soft: #F3EAD9;
+      --sage: #D5DDCE;
+      --sage-ink: #2A4B3B;
+      --line: #CDBDB5;
+      --font-display: "Lora", Georgia, serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 13mm 15mm 13mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 9.5pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Cover Header Band */
+    .cover-band {
+      background: var(--plum);
+      color: var(--paper);
+      border-radius: 14px;
+      padding: 24px 26px 22px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--paper) 20%, transparent);
+      padding-bottom: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 13pt;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .doc-meta {
+      font-size: 8pt;
+      color: var(--rose);
+      text-align: right;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 24pt;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 8px;
+      color: var(--paper);
+    }
+
+    .cover-lead {
+      margin: 0;
+      font-size: 9.5pt;
+      line-height: 1.5;
+      color: var(--rose-soft);
+      max-width: 62ch;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+
+    .kpi-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .kpi-card.is-accent {
+      background: var(--sage);
+      border-color: var(--sage-ink);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 19pt;
+      line-height: 1.1;
+      color: var(--plum);
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-label {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    .kpi-card.is-accent .kpi-label {
+      color: var(--sage-ink);
+      font-weight: 700;
+    }
+
+    /* Tier Legend */
+    .legend-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .legend-item {
+      background: var(--rose-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .legend-item.is-bespoke {
+      background: var(--brass-soft);
+    }
+
+    .legend-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--plum);
+      margin: 0 0 3px;
+    }
+
+    .legend-desc {
+      font-size: 7.8pt;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Standard Requirements Strip */
+    .standard-box {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .standard-heading {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--plum);
+      margin: 0 0 4px;
+    }
+
+    .standard-copy {
+      margin: 0;
+      font-size: 7.8pt;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Category Section */
+    .category-block {
+      margin-bottom: 16px;
+      break-inside: avoid-page;
+    }
+
+    .page-break {
+      break-before: page;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--plum);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 13.5pt;
+      font-weight: 400;
+      color: var(--plum);
+      margin: 0;
+    }
+
+    .category-count {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--plum);
+      background: var(--rose-soft);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr {
+      break-inside: avoid;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody tr.is-done {
+      background: var(--sage);
+    }
+
+    tbody tr.is-star {
+      background: var(--brass-soft);
+    }
+
+    td {
+      padding: 4.5px 7px;
+      vertical-align: top;
+      font-size: 7.5pt;
+      line-height: 1.32;
+    }
+
+    .category-block {
+      margin-bottom: 12px;
+      break-inside: avoid-page;
+    }
+
+    .summary-table td {
+      padding: 8px 10px;
+      font-size: 8.5pt;
+    }
+
+    .summary-table thead th {
+      padding: 7px 10px;
+      font-size: 8pt;
+    }
+
+    .overview-heading {
+      font-family: var(--font-display);
+      font-size: 13pt;
+      font-weight: 400;
+      color: var(--plum);
+      margin: 18px 0 8px;
+      border-bottom: 1.5px solid var(--plum);
+      padding-bottom: 4px;
+    }
+
+    .roadmap-note {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--plum);
+      color: var(--paper);
+      font-size: 8.2pt;
+      line-height: 1.48;
+      break-inside: avoid;
+    }
+
+    .roadmap-note strong {
+      color: var(--rose);
+    }
+
+    .col-check {
+      width: 28px;
+      text-align: center;
+    }
+
+    .col-num {
+      width: 30px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-name {
+      width: 30%;
+      font-weight: 700;
+      color: var(--plum);
+    }
+
+    .col-ritual {
+      width: 33%;
+      color: var(--ink);
+    }
+
+    .col-tier {
+      width: 12%;
+      color: var(--muted);
+      font-size: 7.4pt;
+    }
+
+    .col-status {
+      width: 15%;
+      font-size: 7.3pt;
+      font-weight: 700;
+    }
+
+    .check-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      border: 1.25px solid var(--plum);
+      border-radius: 3px;
+      background: var(--paper-raised);
+      margin-top: 1px;
+    }
+
+    .check-box.is-checked {
+      background: var(--plum);
+      border-color: var(--plum);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 7pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-star {
+      background: var(--plum);
+      color: var(--paper);
+    }
+
+    .badge-built {
+      background: var(--sage-ink);
+      color: var(--paper);
+    }
+
+    .badge-queued {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .sub-note {
+      display: block;
+      font-weight: 400;
+      font-size: 7.2pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      color: var(--muted);
+      break-inside: avoid;
+    }
+
+    .doc-footer strong {
+      color: var(--plum);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="cover-band">
+      <div class="brand-row">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="../public/brand/logos/jm-monogram-white.svg" alt="Jayant Moments monogram">
+          <span class="brand-name">Jayant Moments</span>
+        </div>
+        <div class="doc-meta">
+          Digital Celebration Studio<br>
+          Updated 19 December 2026
+        </div>
+      </div>
+      <h1>50-Exemplar Master Production Checklist</h1>
+      <p class="cover-lead">
+        Standalone, deployable, scroll-storytelling invitation and event website examples across all six Jayant Moments event categories. Built for Instagram DM previews, client consultations, and clear template-versus-bespoke pricing.
+      </p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Progress summary">
+      <div class="kpi-card">
+        <div class="kpi-value">50</div>
+        <div class="kpi-label">Total planned exemplars</div>
+      </div>
+      <div class="kpi-card is-accent">
+        <div class="kpi-value">3 / 50</div>
+        <div class="kpi-label">Completed and ready</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Live Star Projects</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">47</div>
+        <div class="kpi-label">Queued for production</div>
+      </div>
+    </section>
+
+    <section class="legend-bar" aria-label="Commercial tier legend">
+      <div class="legend-item">
+        <p class="legend-title">Curated Template Tier</p>
+        <p class="legend-desc">Proven standalone layout, opening ritual, and interactive suite tailored to the client's names, dates, photos, and ceremonies for rapid turnaround.</p>
+      </div>
+      <div class="legend-item is-bespoke">
+        <p class="legend-title">100% Bespoke Commission Tier</p>
+        <p class="legend-desc">Custom-illustrated visual world, original interactive gate, custom score, bespoke storytelling copy, and multi-function suite created exclusively for one host.</p>
+      </div>
+    </section>
+
+    <section class="standard-box" aria-label="Standalone build standard">
+      <p class="standard-heading">Mandatory Architecture for Every Standalone Exemplar</p>
+      <p class="standard-copy">
+        Separate editable folder (index.html, styles.css, app.js, assets, README.md) ready for its own Netlify link. Editable window.INVITATION_DATA block, bespoke art direction with zero generic template reuse, signature interactive opening ritual, ambient audio with mute toggle and Web Audio fallback, personalized ?to=Guest+Name URL greetings, ?skip=1 direct preview flag, live countdown, Google Maps, .ics calendar export, WhatsApp RSVP builder, accessible reduced-motion support, and 768x1024 WhatsApp/Instagram Open Graph card.
+      </p>
+    </section>
+
+    <h2 class="overview-heading">Category Allocation Overview</h2>
+    <table class="summary-table" aria-label="50 exemplar category breakdown">
+      <thead>
+        <tr>
+          <th>Event Category</th>
+          <th>Range</th>
+          <th>Total</th>
+          <th>Completed</th>
+          <th>First Priority / Flagship</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Weddings</strong></td>
+          <td>#01 – #14</td>
+          <td>14</td>
+          <td>1 built</td>
+          <td>Coastal Garden Soiree (Built), Royal Jaipur Jharokha (Next)</td>
+        </tr>
+        <tr>
+          <td><strong>2. Personal Celebrations</strong></td>
+          <td>#15 – #24</td>
+          <td>10</td>
+          <td>1 Star Project</td>
+          <td>Subhash &amp; Madhu Goel 50th Anniversary (Live)</td>
+        </tr>
+        <tr>
+          <td><strong>3. Educational Events</strong></td>
+          <td>#25 – #32</td>
+          <td>8</td>
+          <td>1 Star Project</td>
+          <td>Sarvodaya Vidyalaya Annual Day (Live)</td>
+        </tr>
+        <tr>
+          <td><strong>4. Corporate Events</strong></td>
+          <td>#33 – #40</td>
+          <td>8</td>
+          <td>0 built</td>
+          <td>Executive Leadership Summit, Luxury Product Launch</td>
+        </tr>
+        <tr>
+          <td><strong>5. Sports and Entertainment</strong></td>
+          <td>#41 – #45</td>
+          <td>5</td>
+          <td>0 built</td>
+          <td>City Marathon Runner Companion</td>
+        </tr>
+        <tr>
+          <td><strong>6. Community and Cultural</strong></td>
+          <td>#46 – #50</td>
+          <td>5</td>
+          <td>0 built</td>
+          <td>Sharad Utsav / Diwali Mela Cultural Festival</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="roadmap-note">
+      <strong>Recommended Production Sequence:</strong> Build one flagship bespoke exemplar per aesthetic family first (Weddings #02 Royal Jaipur Jharokha and #12 Midnight Chandelier Sangeet, then Corporate #34 Luxury Product Launch and #33 Executive Summit, then Educational #27 College Fest), followed by rapid high-volume Curated Template variants for every regional culture and milestone so Instagram DM inquiries immediately receive tailored links.
+    </div>
+
+    <!-- Category 1: Weddings -->
+    <section class="category-block page-break">
+      <div class="category-header">
+        <h2>1. Weddings</h2>
+        <span class="category-count">14 Exemplars (01 to 14)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-done">
+            <td class="col-check"><span class="check-box is-checked" aria-label="Done"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="#F7F1E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="col-num">01</td>
+            <td class="col-name">Coastal Garden Soiree (Goa)<span class="sub-note">/examples/coastal-garden-wedding</span></td>
+            <td class="col-ritual">Hand-painted coastal watercolor, parting golden damask curtains, Mughal-arch medallion, Raag Yaman synth, 3 ceremony worlds, gold scratch note</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-built">Built (#1)</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">02</td>
+            <td class="col-name">Royal Jaipur Palace Jharokha</td>
+            <td class="col-ritual">Carved sandstone palace doors swing open on drag, courtyard fountain parallax, royal procession timeline, dress swatches</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">03</td>
+            <td class="col-name">Udaipur Lakefront Heritage</td>
+            <td class="col-ritual">Lake Pichola dusk reflections, interactive boat-jetty schedule reveal, candlelit palace scroll, 5-function card suite</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">04</td>
+            <td class="col-name">Auspicious Marigold and Gathbandhan</td>
+            <td class="col-ritual">Warm saffron and vermilion palette, interactive silk-knot tie reveal, sacred vows explainer, bilingual EN/HI switch</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">05</td>
+            <td class="col-name">South Indian Temple and Pichwai</td>
+            <td class="col-ritual">Kanjeevaram gold border, temple-bell chime opener, lotus pond motif, Muhurtham countdown, EN/TA script switch</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">06</td>
+            <td class="col-name">Anand Karaj and Gurudwara Dawn</td>
+            <td class="col-ritual">Serene sunrise dome watercolor, Ardaas blessing scroll, pastel blush floral accents, morning langar and venue guide</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">07</td>
+            <td class="col-name">Nikah and Walima Moonlight</td>
+            <td class="col-ritual">Emerald and antique brass geometric arch, crescent lantern opener, calligraphic greeting, EN/UR bilingual notes</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">08</td>
+            <td class="col-name">Heritage Chapel and Botanical Waltz</td>
+            <td class="col-ritual">Ivory vellum wax-seal opening, white rose wreath framing, church service order, seated reception meal selector</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">09</td>
+            <td class="col-name">Bengali Subho Bibaho</td>
+            <td class="col-ritual">Terracotta red and shankha-pola ivory, animated alpona border draw, Biye and Boubhat timeline, EN/BN toggle</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">10</td>
+            <td class="col-name">Marathi Shahi Lagnasohala</td>
+            <td class="col-ritual">Paithani silk jewel palette, tutari fanfare cue, Saptapadi ceremony guide, EN/MR script toggle</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">11</td>
+            <td class="col-name">Himalayan Mountain Destination</td>
+            <td class="col-ritual">Misty cedar and alpine lake painting, hot-air lantern scroll, altitude/weather advisories, resort shuttle planner</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">12</td>
+            <td class="col-name">Midnight Chandelier Sangeet</td>
+            <td class="col-ritual">Noir midnight navy and champagne foil, interactive candle-lighting gate, live song request form, cocktail menu</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">13</td>
+            <td class="col-name">Whimsical Illustrated Couple Story</td>
+            <td class="col-ritual">Playful editorial illustration panels, chapter-by-chapter meet-cute timeline, scratch-off date reveal</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">14</td>
+            <td class="col-name">Minimalist Editorial Save-the-Date</td>
+            <td class="col-ritual">Quiet luxury typography, generous negative space, pressed botanical frame, instant calendar save for micro-weddings</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 2: Personal Celebrations -->
+    <section class="category-block page-break">
+      <div class="category-header">
+        <h2>2. Personal Celebrations</h2>
+        <span class="category-count">10 Exemplars (15 to 24)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-star">
+            <td class="col-check"><span class="check-box is-checked" aria-label="Done"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="#F7F1E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="col-num">15</td>
+            <td class="col-name">Subhash and Madhu Goel — 50th Anniversary<span class="sub-note">subhash-madhu-goel-50.netlify.app</span></td>
+            <td class="col-ritual">Udaipur burgundy-and-gold benchmark, wind-up gramophone gate, 1976 vs 2026 diptych, Sitar audio, gold-leaf scratch note</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-star">Star Project</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">16</td>
+            <td class="col-name">25th Silver Jubilee Memory Book</td>
+            <td class="col-ritual">Silver vellum parchment, elder-friendly text size toggle, decade story chapters, moderated family blessing wall</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">17</td>
+            <td class="col-name">Milestone 30th and 50th Birthday</td>
+            <td class="col-ritual">Warm rooftop twilight palette, vinyl record spin opener, evening itinerary, 2-tap WhatsApp RSVP</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">18</td>
+            <td class="col-name">Kids Storybook First Birthday</td>
+            <td class="col-ritual">Hand-painted carousel or woodland book, page-turn opening ritual, milestone month cards, parent gift note</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">19</td>
+            <td class="col-name">Engagement and Ring Ceremony</td>
+            <td class="col-ritual">Champagne foil monogram seal, subtle shimmer reveal, ring-exchange hour countdown, photo gallery teaser</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">20</td>
+            <td class="col-name">Roka and Intimate Family Blessing</td>
+            <td class="col-ritual">Soft rose and sandstone folded-letter opener, dual-family introduction card, lunch seating and valet map</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">21</td>
+            <td class="col-name">Baby Shower / Godh Bharai</td>
+            <td class="col-ritual">Pastel sage and watercolor marigold cradle motif, interactive wish jar submission, dress palette and lunch note</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">22</td>
+            <td class="col-name">Naming Ceremony (Namkaran)</td>
+            <td class="col-ritual">Soft ivory folded card, interactive ribbon pull revealing baby's name meaning, family blessing wall</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">23</td>
+            <td class="col-name">Griha Pravesh / Housewarming</td>
+            <td class="col-ritual">Warm terracotta toran doorway opener, havan and lunch schedule, exact home pin and parking instruction sheet</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">24</td>
+            <td class="col-name">Retirement and Career Tribute</td>
+            <td class="col-ritual">Deep plum and paper archival typography, colleague message anthology, career chapter timeline, farewell dinner guide</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 3: Educational Events -->
+    <section class="category-block">
+      <div class="category-header">
+        <h2>3. Educational Events</h2>
+        <span class="category-count">8 Exemplars (25 to 32)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-star">
+            <td class="col-check"><span class="check-box is-checked" aria-label="Done"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="#F7F1E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="col-num">25</td>
+            <td class="col-name">Sarvodaya Vidyalaya Annual Day<span class="sub-note">sv-co-ed-dichaon-kalan.netlify.app</span></td>
+            <td class="col-ritual">Bharat thematic storytelling, bilingual Hindi and English Open Graph preview, paper-cut art, responsive cellular load</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-star">Star Project</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">26</td>
+            <td class="col-name">Heritage School Annual Day Suite</td>
+            <td class="col-ritual">Bilingual EN/HI programme order, principal welcome card, digital parent gate pass, child-privacy archive mode</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">27</td>
+            <td class="col-name">College Cultural and Tech Fest</td>
+            <td class="col-ritual">Energetic editorial poster aesthetic, multi-stage track filter, competition rules accordion, student QR pass</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">28</td>
+            <td class="col-name">University Convocation Portal</td>
+            <td class="col-ritual">Ceremonial crest gate, robing and seating zone guide, graduand QR pass, certificate ID verification lookup</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">29</td>
+            <td class="col-name">Campus Sports Day Fixtures Hub</td>
+            <td class="col-ritual">Crisp track-field layout, house points board, heat schedule filters, parent seating and live gallery link</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">30</td>
+            <td class="col-name">College Hackathon Microsite</td>
+            <td class="col-ritual">Clean dark technical aesthetic, problem-statement cards, mentor roster, submission countdown timer</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">31</td>
+            <td class="col-name">Alumni Reunion Memory Wall</td>
+            <td class="col-ritual">Vintage yearbook reveal, batch-wise RSVP counter, archival photo slider, campus tour timetable</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">32</td>
+            <td class="col-name">Freshers and Farewell Night Pass</td>
+            <td class="col-ritual">Bold ticket-stub tear opener, theme dress code swatch, DJ lineup, personal QR entry ticket export</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 4: Corporate Events -->
+    <section class="category-block page-break">
+      <div class="category-header">
+        <h2>4. Corporate Events</h2>
+        <span class="category-count">8 Exemplars (33 to 40)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">33</td>
+            <td class="col-name">Executive Leadership Summit</td>
+            <td class="col-ritual">Sage and slate architectural elegance, track-filtered keynote agenda, delegate QR check-in desk, live audience poll</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">34</td>
+            <td class="col-name">Luxury Product Launch Microsite</td>
+            <td class="col-ritual">Noir obsidian and warm brass reveal gate, launch countdown, VIP press accreditation QR pass, embargoed press kit</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">35</td>
+            <td class="col-name">Annual Awards and Gala Dinner</td>
+            <td class="col-ritual">Velvet black-tie stationery, nominee showcase, table seating finder, gala evening menu and parking guide</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">36</td>
+            <td class="col-name">National Dealer Partner Meet</td>
+            <td class="col-ritual">Crisp regional brand grid, travel desk and flight checklist, breakout session switcher, takeaway deck download</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">37</td>
+            <td class="col-name">Company Milestone Anniversary</td>
+            <td class="col-ritual">Editorial retrospective scroll, founding-year to present timeline, leadership notes, dinner RSVP and map</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">38</td>
+            <td class="col-name">Investor Day and Roundtable</td>
+            <td class="col-ritual">Minimal high-trust Swiss grid, executive bio drawer, confidential briefing gate, one-tap calendar invite</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">39</td>
+            <td class="col-name">Exhibition Booth Lead Companion</td>
+            <td class="col-ritual">Mobile-first QR catalogue, hall floor-map guidance, instant demo slot booking, WhatsApp follow-up link</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">40</td>
+            <td class="col-name">B2B White-Label Partner Showcase</td>
+            <td class="col-ritual">Live studio co-branding switcher, wholesale versus retail margin calculator, client-facing gallery preview</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 5: Sports and Entertainment -->
+    <section class="category-block">
+      <div class="category-header">
+        <h2>5. Sports and Entertainment</h2>
+        <span class="category-count">5 Exemplars (41 to 45)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">41</td>
+            <td class="col-name">City Marathon Runner Companion</td>
+            <td class="col-ritual">High-contrast dawn palette, 21K and 10K route filter, hydration station guide, bib pickup QR pass</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">42</td>
+            <td class="col-name">Live Indie Music Festival</td>
+            <td class="col-ritual">Warm sunset poster collage, stage-by-stage lineup timeline, audio preview cues, festival ground map</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">43</td>
+            <td class="col-name">Inter-Club Cricket / Padel Cup</td>
+            <td class="col-ritual">Clean club crest header, fixture bracket preview, team roster cards, match-day reporting checklist</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">44</td>
+            <td class="col-name">Creator Meetup and Fan Pass</td>
+            <td class="col-ritual">Editorial portrait framing, interactive pass stamp reveal, session Q&amp;A prompt, venue arrival guide</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">45</td>
+            <td class="col-name">Theatre / Comedy Premiere Ticket</td>
+            <td class="col-ritual">Velvet stage curtain opener, showtime seat guide, cast bio cards, post-show audience reflection wall</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Category 6: Community and Cultural -->
+    <section class="category-block">
+      <div class="category-header">
+        <h2>6. Community and Cultural</h2>
+        <span class="category-count">5 Exemplars (46 to 50)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">Done</th>
+            <th class="col-num">#</th>
+            <th class="col-name">Exemplar Title</th>
+            <th class="col-ritual">Visual World and Signature Ritual</th>
+            <th class="col-tier">Tier</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">46</td>
+            <td class="col-name">Sharad Utsav / Diwali Mela</td>
+            <td class="col-ritual">Warm diya glow watercolor, bilingual EN/HI lineup, senior-citizen shuttle info, community QR album</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">47</td>
+            <td class="col-name">Charity Fundraiser Patron Gala</td>
+            <td class="col-ritual">Dignified rose and ink editorial layout, impact story chapters, table reservation RSVP, patron acknowledgement</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">48</td>
+            <td class="col-name">Residential Society Annual Night</td>
+            <td class="col-ritual">Festive courtyard map, block-wise programme timings, prasad and dinner slots, household WhatsApp share</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">49</td>
+            <td class="col-name">Spiritual Discourse / Mata Ki Chowki</td>
+            <td class="col-ritual">Traditional lotus and brass bell chime opener, bilingual EN/HI schedule, seating and prasad timings, map pin</td>
+            <td class="col-tier">Template</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+          <tr>
+            <td class="col-check"><span class="check-box"></span></td>
+            <td class="col-num">50</td>
+            <td class="col-name">Art Gallery Exhibition Opening</td>
+            <td class="col-ritual">Museum-quiet alabaster grid, curatorial essay, interactive artwork plate zoom, private preview RSVP</td>
+            <td class="col-tier">Bespoke</td>
+            <td class="col-status"><span class="badge badge-queued">Queued</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="doc-footer">
+      <span><strong>Jayant Moments</strong> — Powered by Jayant Systems</span>
+      <span>Every occasion. Every memory.</span>
+      <span>Master Production Checklist (v1.0)</span>
+    </footer>
+  </main>
+</body>
+</html>
