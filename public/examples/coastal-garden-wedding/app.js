@@ -586,12 +586,12 @@
     function partCurtains(withAudioAndAutoScroll) {
       if (parted) return;
       parted = true;
-      try { sessionStorage.setItem("jm-goa-open", "1"); } catch {}
       gate.classList.add("is-parting");
       document.body.classList.remove("gate-locked");
+      /* Always start ambient music right away inside the user gesture */
+      startMusic();
       if (withAudioAndAutoScroll) {
         scheduleAutoScrollAfterGate();
-        startMusic();
       }
       setTimeout(function () {
         gate.classList.add("is-gone");
