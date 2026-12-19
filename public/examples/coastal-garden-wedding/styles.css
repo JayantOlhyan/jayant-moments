@@ -319,9 +319,9 @@ p {
 .btn-heritage {
   position: relative;
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  padding: 12px 32px;
+  padding: 12px 24px;
   border-radius: 6px;
   background: var(--teal-gradient);
   color: var(--gold-light);
@@ -630,7 +630,7 @@ html.js-enhanced .gate.is-gone {
 .arch-medallion {
   position: relative;
   width: 100%;
-  padding: 48px 28px 56px;
+  padding: 60px 36px 96px;
   text-align: center;
 }
 
@@ -709,10 +709,10 @@ html.js-enhanced .gate.is-gone {
 
 .hero-venue {
   margin-top: 4px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--ocean-teal);
-  max-width: 28ch;
+  max-width: 24ch;
 }
 
 .hero-cta {
@@ -750,7 +750,7 @@ html.js-enhanced .gate.is-gone {
   }
 
   .arch-medallion {
-    padding: 56px 44px 64px;
+    padding: 68px 52px 104px;
   }
 
   .crest-ganesha-art {
