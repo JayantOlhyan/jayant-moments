@@ -1,47 +1,54 @@
-/* Hallmark v2.0.0 · genre: editorial · standalone-exemplar: 01 · theme: coastal-garden-watercolor-v2 */
-/* Critique: Zero top-corner badge clutter; upgraded Cinzel + Great Vibes + Plus Jakarta Sans hierarchy; themed ceremony numerals and countdown digits; 4 ceremony worlds with dedicated map pins and faceless His/Her attire lookbooks; cinematic auto-scroll with WCAG pause. */
+/* Hallmark v2.0.0 · genre: editorial · standalone-exemplar: 01 · theme: coastal-garden-goa-v3 */
+/* Critique: 100% theme-native Goa coastal ocean-teal, rose-petal, palm-sage, and antique champagne-gold palette (zero Jayant plum/burgundy spillover). Ornate hand-painted Ganesha crest, double-ruled antique-gold heritage CTA, lush twilight coastal flora behind Countdown, botanical washes on paper sections, and pan-y scroll hygiene. */
 
 :root {
-  /* Core Palette Tokens */
-  --paper: #f8f2e7;
-  --paper-raised: #fdfaf4;
-  --paper-warm: #efe4cf;
-  --blush-wash: #f4e6e1;
-  --sage-wash: #e5eae0;
-  --plum: #3f1d2b;
-  --plum-deep: #260d18;
-  --plum-soft: #6c384b;
-  --berry-ink: #8a294f;
-  --ink: #2c1e24;
-  --ink-muted: #59464d;
-  --gold: #c99d4a;
-  --gold-light: #f6df9f;
-  --gold-mid: #b3832e;
-  --gold-ink: #795416;
-  --rose-line: #d4bfb8;
-  --gold-line: #d9be83;
-  --ivory-surface: #fcf9f3;
-  --error: #9c243a;
-  --error-bg: #faeef0;
-  --success: #25543e;
+  /* Coastal Goa Theme Palette (Strictly NO Jayant brand plum/burgundy) */
+  --paper: #fcf8f0;
+  --paper-raised: #fffdf8;
+  --paper-warm: #f1e9d8;
+  --mist-wash: #e8f1f1;
+  --blush-wash: #f6ebe8;
+  --sage-wash: #e6efe8;
+
+  --ocean-teal: #173f46;
+  --ocean-deep: #0e2d34;
+  --ocean-soft: #265962;
+  --rose-ink: #8f3754;
+  --ink: #223033;
+  --ink-muted: #4b5d61;
+  --gold: #c69844;
+  --gold-light: #f6e0a2;
+  --gold-mid: #aa7c2c;
+  --gold-ink: #7a5514;
+  --sea-line: #c4d3d3;
+  --rose-line: #dcc6c0;
+  --gold-line: #dcc28a;
+  --ivory-surface: #fdfaf3;
+  --error: #9c2b3e;
+  --error-bg: #faeff1;
+  --success: #1f5c45;
 
   /* Ceremony Accent Tokens (themed numerals & visual markers) */
-  --accent-haldi: #b56608;
-  --accent-sangeet: #243775;
-  --accent-phere: #7f2f53;
-  --accent-reception: #6e1e36;
+  --accent-haldi: #914d08;
+  --accent-sangeet: #1f406b;
+  --accent-phere: #8f3754;
+  --accent-reception: #173f46;
 
   /* Translucent & Shadow Tokens */
   --vellum-strong: rgba(253, 250, 244, 0.96);
-  --scrim-soft: rgba(248, 242, 231, 0.14);
-  --gate-dark: rgba(38, 13, 24, 0.84);
-  --dock-bg: rgba(38, 13, 24, 0.95);
-  --dock-fg: #f8f2e7;
-  --dialog-backdrop: rgba(28, 10, 18, 0.78);
-  --shadow-soft: 0 20px 44px -24px rgba(38, 13, 24, 0.22), 0 2px 10px -4px rgba(38, 13, 24, 0.08);
-  --shadow-card: 0 28px 64px -26px rgba(38, 13, 24, 0.36);
-  --shadow-medallion: drop-shadow(0 20px 40px rgba(38, 13, 24, 0.18));
-  --gold-gradient: linear-gradient(135deg, #f8e5b2, #c99d4a 38%, #fff4d1 56%, #9d7122 86%, #ebc976);
+  --scrim-soft: rgba(252, 248, 240, 0.14);
+  --gate-dark: rgba(14, 45, 52, 0.86);
+  --twilight-veil: linear-gradient(180deg, rgba(14, 45, 52, 0.8), rgba(19, 58, 66, 0.72) 50%, rgba(14, 45, 52, 0.86));
+  --paper-wash-veil: linear-gradient(180deg, rgba(252, 248, 240, 0.9), rgba(252, 248, 240, 0.82) 50%, rgba(252, 248, 240, 0.94));
+  --dock-bg: rgba(14, 45, 52, 0.95);
+  --dock-fg: #fcf8f0;
+  --dialog-backdrop: rgba(14, 45, 52, 0.78);
+  --shadow-soft: 0 18px 42px -22px rgba(14, 45, 52, 0.2), 0 2px 10px -4px rgba(14, 45, 52, 0.08);
+  --shadow-card: 0 26px 60px -24px rgba(14, 45, 52, 0.34);
+  --shadow-medallion: drop-shadow(0 20px 40px rgba(14, 45, 52, 0.18));
+  --crest-mask: radial-gradient(circle, #000 58%, transparent 74%);
+  --gold-gradient: linear-gradient(135deg, #f8e6b4, #c69844 38%, #fff4d2 56%, #996d1e 86%, #ebc976);
+  --teal-gradient: linear-gradient(135deg, #1b4a52, #12363d 55%, #235861);
 
   /* Dress-Code Swatch Tokens */
   --swatch-marigold: #e0961f;
@@ -101,7 +108,7 @@ body.gate-locked {
 }
 
 ::selection {
-  background: var(--plum);
+  background: var(--ocean-teal);
   color: var(--paper);
 }
 
@@ -110,7 +117,7 @@ body.gate-locked {
   outline-offset: 3px;
 }
 
-.section-plum :focus-visible,
+.section-twilight :focus-visible,
 .site-footer :focus-visible,
 .quick-dock :focus-visible,
 .gate :focus-visible {
@@ -151,7 +158,7 @@ h1, h2, h3 {
   font-weight: 600;
   line-height: 1.16;
   margin: 0;
-  color: var(--plum);
+  color: var(--ocean-teal);
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
@@ -176,7 +183,7 @@ p {
   left: 12px;
   z-index: 200;
   transform: translateY(-140%);
-  background: var(--plum);
+  background: var(--ocean-teal);
   color: var(--paper);
   padding: 12px 16px;
   border-radius: var(--radius-control);
@@ -189,8 +196,10 @@ p {
   transform: translateY(0);
 }
 
-/* Shared Layout & Buttons */
+/* Shared Layout & Flora Backgrounds (Zero plain flat sections) */
 .container {
+  position: relative;
+  z-index: 2;
   width: min(100%, var(--container));
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -206,24 +215,55 @@ p {
 
 .section {
   position: relative;
-  padding-block: clamp(64px, 9vw, 108px);
+  padding-block: clamp(64px, 9vw, 112px);
+  overflow: clip;
 }
 
 .section-paper {
   background: var(--paper);
 }
 
+.section-flora-light {
+  background-color: var(--paper);
+  background-image: var(--paper-wash-veil), url("./assets/rsvp-garden-arch.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
 .section-blush {
-  background: var(--blush-wash);
+  background-color: var(--blush-wash);
+  background-image: linear-gradient(180deg, var(--mist-wash) 0%, var(--blush-wash) 48%, var(--paper) 100%);
 }
 
 .section-sage {
-  background: var(--sage-wash);
+  background-color: var(--sage-wash);
+  background-image: linear-gradient(180deg, var(--sage-wash), var(--mist-wash));
 }
 
-.section-plum {
-  background: var(--plum);
+.section-twilight {
+  position: relative;
+  background: var(--ocean-deep);
   color: var(--paper);
+}
+
+.section-flora-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.section-flora-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.section-flora-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--twilight-veil);
 }
 
 .section-head {
@@ -250,16 +290,17 @@ p {
 }
 
 .on-dark-muted {
-  color: var(--blush-wash);
+  color: var(--mist-wash);
 }
 
+/* Buttons: Refined Coastal Teal & Antique-Gold Double-Ruled Heritage CTA */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
   padding: 12px 24px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
@@ -275,19 +316,44 @@ p {
   transform: translateY(0);
 }
 
-.btn-plum {
-  background: var(--plum);
-  color: var(--paper);
+.btn-heritage {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: 6px;
+  background: var(--teal-gradient);
+  color: var(--gold-light);
+  border: 1.5px solid var(--gold);
+  outline: 1px solid var(--gold-line);
+  outline-offset: 4px;
   box-shadow: var(--shadow-soft);
+  letter-spacing: normal;
+}
+
+.btn-heritage:hover {
+  background: var(--ocean-soft);
+  color: var(--ivory-surface);
+  border-color: var(--gold-light);
+}
+
+.btn-plum {
+  background: var(--teal-gradient);
+  color: var(--ivory-surface);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-pill);
 }
 
 .btn-plum:hover {
-  background: var(--plum-soft);
+  background: var(--ocean-soft);
 }
 
 .btn-gold {
   background: var(--gold-gradient);
-  color: var(--plum-deep);
+  color: var(--ocean-deep);
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
 }
 
@@ -296,24 +362,26 @@ p {
 }
 
 .btn-outline {
-  background: transparent;
-  border-color: var(--plum);
-  color: var(--plum);
+  background: var(--paper-raised);
+  border-color: var(--ocean-teal);
+  color: var(--ocean-teal);
+  border-radius: var(--radius-pill);
 }
 
 .btn-outline:hover {
-  background: var(--paper-raised);
+  background: var(--mist-wash);
 }
 
 .btn-outline-light {
-  background: transparent;
+  background: var(--ocean-deep);
   border-color: var(--gold-light);
   color: var(--gold-light);
+  border-radius: var(--radius-pill);
 }
 
 .btn-outline-light:hover {
-  background: var(--plum-soft);
-  color: var(--paper);
+  background: var(--ocean-soft);
+  color: var(--ivory-surface);
 }
 
 /* Opening Gate: Interactive Golden Damask Curtains */
@@ -329,8 +397,8 @@ html.js-enhanced .gate {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--plum-deep);
-  transition: opacity 0.55s ease;
+  background: var(--ocean-deep);
+  transition: opacity 0.45s ease;
 }
 
 html.js-enhanced .gate.is-gone {
@@ -362,7 +430,7 @@ html.js-enhanced .gate.is-gone {
   overflow: hidden;
   will-change: transform;
   box-shadow: var(--shadow-card);
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .curtain-left {
@@ -409,18 +477,18 @@ html.js-enhanced .gate.is-gone {
   align-items: center;
   text-align: center;
   padding: 28px 24px;
-  width: min(90%, 348px);
+  width: min(90%, 352px);
   color: var(--paper);
   background: var(--gate-dark);
   border: 1.5px solid var(--gold-line);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
-  transition: opacity 0.45s ease, transform 0.55s ease;
+  transition: opacity 0.4s ease, transform 0.45s ease;
 }
 
 .gate.is-parting .gate-center {
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale(0.95);
   pointer-events: none;
 }
 
@@ -478,7 +546,7 @@ html.js-enhanced .gate.is-gone {
 .gate-hint {
   margin-top: 8px;
   font-size: 0.875rem;
-  color: var(--blush-wash);
+  color: var(--mist-wash);
   max-width: 28ch;
 }
 
@@ -497,14 +565,15 @@ html.js-enhanced .gate.is-gone {
   text-underline-offset: 4px;
 }
 
-/* 1. Hero Section (Mobile-First Full-Bleed, Desktop Uncropped Architectural Split) */
+/* 1. Hero Section */
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--paper-warm);
+  background-color: var(--paper-warm);
+  background-image: linear-gradient(135deg, var(--mist-wash), var(--paper-warm) 55%, var(--blush-wash));
   padding: 40px var(--gutter) 84px;
   overflow: clip;
 }
@@ -531,7 +600,7 @@ html.js-enhanced .gate.is-gone {
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(100%, 420px);
+  width: min(100%, 428px);
   display: flex;
   justify-content: center;
 }
@@ -539,7 +608,7 @@ html.js-enhanced .gate.is-gone {
 .arch-medallion {
   position: relative;
   width: 100%;
-  padding: 56px 28px 52px;
+  padding: 48px 28px 56px;
   text-align: center;
 }
 
@@ -550,7 +619,7 @@ html.js-enhanced .gate.is-gone {
   height: 100%;
   fill: var(--vellum-strong);
   stroke: var(--gold);
-  stroke-width: 2;
+  stroke-width: 2.2;
   filter: var(--shadow-medallion);
 }
 
@@ -564,36 +633,39 @@ html.js-enhanced .gate.is-gone {
 
 .guest-ribbon {
   display: inline-block;
-  margin-bottom: 12px;
-  padding: 6px 14px;
+  margin-bottom: 8px;
+  padding: 8px 16px;
   border-radius: var(--radius-control);
   border: 1px solid var(--gold-line);
   background: var(--paper);
-  color: var(--berry-ink);
+  color: var(--ocean-teal);
   font-size: 0.875rem;
   font-weight: 700;
 }
 
-.crest-ganesha {
-  width: 42px;
-  height: 44px;
-  color: var(--gold-ink);
-  margin-bottom: 8px;
+.crest-ganesha-art {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: var(--crest-mask);
+  mask-image: var(--crest-mask);
+  margin-bottom: 4px;
 }
 
 .couple-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: var(--berry-ink);
+  color: var(--rose-ink);
 }
 
 .couple-script {
   font-family: var(--font-script);
-  font-size: clamp(3.5rem, 11vw, 5.1rem);
+  font-size: clamp(3.4rem, 11vw, 5rem);
   font-weight: 400;
-  line-height: 0.98;
-  color: var(--berry-ink);
+  line-height: 0.96;
+  color: var(--rose-ink);
 }
 
 .couple-join {
@@ -605,9 +677,9 @@ html.js-enhanced .gate.is-gone {
 }
 
 .hero-date {
-  margin-top: 16px;
+  margin-top: 12px;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 2.6vw, 1.2rem);
+  font-size: clamp(0.98rem, 2.5vw, 1.18rem);
   font-weight: 700;
   color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
@@ -617,12 +689,12 @@ html.js-enhanced .gate.is-gone {
   margin-top: 4px;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--plum);
+  color: var(--ocean-teal);
   max-width: 28ch;
 }
 
 .hero-cta {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 @media (min-width: 900px) {
@@ -632,7 +704,6 @@ html.js-enhanced .gate.is-gone {
     align-items: center;
     gap: clamp(32px, 5vw, 72px);
     padding: 48px clamp(40px, 6vw, 96px) 84px;
-    background: var(--paper-warm);
   }
 
   .hero-backdrop {
@@ -653,27 +724,32 @@ html.js-enhanced .gate.is-gone {
 
   .hero-content {
     justify-self: start;
-    width: min(100%, 468px);
+    width: min(100%, 476px);
   }
 
   .arch-medallion {
-    padding: 68px 44px 64px;
+    padding: 56px 44px 64px;
+  }
+
+  .crest-ganesha-art {
+    width: 112px;
+    height: 112px;
   }
 
   .couple-script {
-    font-size: clamp(4.1rem, 5.8vw, 5.5rem);
+    font-size: clamp(4rem, 5.6vw, 5.3rem);
   }
 }
 
-/* 2. Family Invitation & Themed Story Strip */
+/* 2. Family Invitation & Story Strip */
 .family-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding: 28px 24px;
   border-radius: var(--radius-panel);
-  border: 1px solid var(--gold-line);
-  background: var(--paper-raised);
+  border: 1.5px solid var(--gold-line);
+  background: var(--vellum-strong);
   text-align: center;
   box-shadow: var(--shadow-soft);
 }
@@ -682,7 +758,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   font-weight: 700;
-  color: var(--berry-ink);
+  color: var(--rose-ink);
 }
 
 .family-line {
@@ -712,12 +788,12 @@ html.js-enhanced .gate.is-gone {
 }
 
 .story-strip {
-  margin-top: 44px;
+  margin-top: 40px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  border-top: 1px solid var(--rose-line);
-  padding-top: 36px;
+  border-top: 1px solid var(--gold-line);
+  padding-top: 32px;
 }
 
 @media (min-width: 720px) {
@@ -745,7 +821,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .story-detail {
@@ -754,7 +830,7 @@ html.js-enhanced .gate.is-gone {
   line-height: 1.6;
 }
 
-/* 3. Four Illustrated Ceremony Worlds + Faceless His/Her Dress-Code Lookbooks */
+/* 3. Ceremony Worlds + Faceless His/Her Dress-Code Lookbooks */
 .ceremonies-top {
   display: flex;
   flex-direction: column;
@@ -780,22 +856,22 @@ html.js-enhanced .gate.is-gone {
   min-height: 44px;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--rose-line);
+  border: 1.5px solid var(--sea-line);
   background: var(--paper-raised);
-  color: var(--plum);
+  color: var(--ocean-teal);
   font-size: 0.875rem;
   font-weight: 700;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .filter-tab:hover {
-  border-color: var(--plum);
+  border-color: var(--ocean-teal);
 }
 
 .filter-tab[aria-selected="true"] {
-  background: var(--plum);
-  border-color: var(--plum);
-  color: var(--paper);
+  background: var(--ocean-teal);
+  border-color: var(--ocean-teal);
+  color: var(--gold-light);
 }
 
 .ceremony-stack {
@@ -809,7 +885,7 @@ html.js-enhanced .gate.is-gone {
   gap: 28px;
   align-items: start;
   padding-bottom: 48px;
-  border-bottom: 1.5px solid var(--rose-line);
+  border-bottom: 1.5px solid var(--gold-line);
 }
 
 .ceremony-spread:last-child {
@@ -865,7 +941,7 @@ html.js-enhanced .gate.is-gone {
   font-size: clamp(2.2rem, 5.2vw, 3.25rem);
   font-weight: 400;
   line-height: 1.08;
-  color: var(--ceremony-accent, var(--plum));
+  color: var(--ceremony-accent, var(--ocean-teal));
 }
 
 .ceremony-meta-grid {
@@ -874,7 +950,7 @@ html.js-enhanced .gate.is-gone {
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding-block: 16px;
-  border-block: 1.5px solid var(--rose-line);
+  border-block: 1.5px solid var(--sea-line);
 }
 
 @media (min-width: 560px) {
@@ -892,7 +968,7 @@ html.js-enhanced .gate.is-gone {
 .meta-value {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .meta-address {
@@ -907,12 +983,11 @@ html.js-enhanced .gate.is-gone {
   max-width: 58ch;
 }
 
-/* Faceless His & Her Dress-Code Lookbook Module */
 .lookbook-box {
   margin-top: 24px;
   padding: 20px;
   border-radius: var(--radius-card);
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid var(--gold-line);
   background: var(--paper-raised);
   box-shadow: var(--shadow-soft);
 }
@@ -930,7 +1005,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--ceremony-accent, var(--plum));
+  color: var(--ceremony-accent, var(--ocean-teal));
 }
 
 .lookbook-subtitle {
@@ -942,7 +1017,7 @@ html.js-enhanced .gate.is-gone {
 .lookbook-plate {
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--rose-line);
+  border: 1px solid var(--gold-line);
   background: var(--paper);
   aspect-ratio: 4 / 3;
 }
@@ -954,7 +1029,7 @@ html.js-enhanced .gate.is-gone {
 }
 
 .lookbook-guides {
-  margin-top: 14px;
+  margin-top: 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
@@ -970,7 +1045,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .lookbook-guide-copy {
@@ -981,7 +1056,7 @@ html.js-enhanced .gate.is-gone {
 }
 
 .swatch-row {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -992,18 +1067,18 @@ html.js-enhanced .gate.is-gone {
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  padding: 4px 12px 4px 6px;
+  padding: 4px 12px 4px 8px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--rose-line);
+  border: 1.5px solid var(--sea-line);
   background: var(--paper);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--plum);
+  color: var(--ocean-teal);
   transition: border-color 0.2s ease;
 }
 
 .swatch-btn[aria-pressed="true"] {
-  border-color: var(--plum);
+  border-color: var(--ocean-teal);
   font-weight: 700;
 }
 
@@ -1011,7 +1086,7 @@ html.js-enhanced .gate.is-gone {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid var(--rose-line);
+  border: 1px solid var(--sea-line);
   flex-shrink: 0;
 }
 
@@ -1028,7 +1103,7 @@ html.js-enhanced .gate.is-gone {
   gap: 12px;
 }
 
-/* 4. Countdown & Gold-Leaf Scratch Card */
+/* 4. Countdown & Gold-Leaf Scratch Card (Over Twilight Coastal Flora Backdrop) */
 .countdown-row {
   margin: 36px auto 40px;
   display: grid;
@@ -1041,7 +1116,7 @@ html.js-enhanced .gate.is-gone {
   padding: 20px 8px;
   border-radius: var(--radius-card);
   border: 1.5px solid var(--gold-line);
-  background: var(--plum-deep);
+  background: var(--gate-dark);
 }
 
 .cd-num {
@@ -1059,10 +1134,10 @@ html.js-enhanced .gate.is-gone {
 
 .cd-lbl {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: var(--font-display);
   font-size: 0.8125rem;
-  color: var(--blush-wash);
+  color: var(--mist-wash);
 }
 
 .scratch-wrap {
@@ -1079,7 +1154,7 @@ html.js-enhanced .gate.is-gone {
   min-height: 220px;
   display: grid;
   place-items: center;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   box-shadow: var(--shadow-card);
 }
@@ -1087,7 +1162,7 @@ html.js-enhanced .gate.is-gone {
 .scratch-under {
   padding: 32px 24px;
   text-align: center;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .scratch-kicker {
@@ -1101,14 +1176,14 @@ html.js-enhanced .gate.is-gone {
   margin-top: 12px;
   font-size: 1.08rem;
   line-height: 1.55;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .scratch-sign {
   margin-top: 12px;
   font-family: var(--font-script);
   font-size: 2.1rem;
-  color: var(--berry-ink);
+  color: var(--rose-ink);
 }
 
 .scratch-foil {
@@ -1117,6 +1192,7 @@ html.js-enhanced .gate.is-gone {
   width: 100%;
   height: 100%;
   cursor: crosshair;
+  touch-action: pan-y;
   transition: opacity 0.35s ease;
 }
 
@@ -1130,9 +1206,9 @@ html.js-enhanced .gate.is-gone {
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 6px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-control);
-  background: var(--plum-deep);
+  background: var(--ocean-deep);
   color: var(--gold-light);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -1177,9 +1253,9 @@ html.js-enhanced .gate.is-gone {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: 16px;
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid var(--gold-line);
   background: var(--paper-raised);
 }
 
@@ -1187,7 +1263,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--ceremony-accent, var(--plum));
+  color: var(--ceremony-accent, var(--ocean-teal));
 }
 
 .venue-stop-loc {
@@ -1197,10 +1273,10 @@ html.js-enhanced .gate.is-gone {
 
 .venue-stop-link {
   min-height: 36px;
-  padding: 6px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--plum);
-  color: var(--plum);
+  border: 1.5px solid var(--ocean-teal);
+  color: var(--ocean-teal);
   font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
@@ -1208,27 +1284,27 @@ html.js-enhanced .gate.is-gone {
 }
 
 .venue-stop-link:hover {
-  background: var(--plum);
-  color: var(--paper);
+  background: var(--ocean-teal);
+  color: var(--gold-light);
 }
 
 .hospitality-list {
   list-style: none;
   margin: 28px 0 0;
   padding: 0;
-  border-top: 1px solid var(--rose-line);
+  border-top: 1px solid var(--sea-line);
 }
 
 .hospitality-list li {
   padding-block: 16px;
-  border-bottom: 1px solid var(--rose-line);
+  border-bottom: 1px solid var(--sea-line);
 }
 
 .hosp-title {
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .hosp-detail {
@@ -1279,7 +1355,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .map-placeholder-copy {
@@ -1311,7 +1387,7 @@ html.js-enhanced .gate.is-gone {
 .compliments-heading {
   font-family: var(--font-script);
   font-size: 2.3rem;
-  color: var(--berry-ink);
+  color: var(--rose-ink);
 }
 
 .compliments-family {
@@ -1319,7 +1395,7 @@ html.js-enhanced .gate.is-gone {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .contacts-list {
@@ -1336,12 +1412,12 @@ html.js-enhanced .gate.is-gone {
 }
 
 .contacts-list strong {
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .rsvp-form-panel {
   background: var(--paper-raised);
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid var(--gold-line);
   border-radius: var(--radius-panel);
   padding: clamp(24px, 4vw, 40px);
   box-shadow: var(--shadow-soft);
@@ -1349,9 +1425,9 @@ html.js-enhanced .gate.is-gone {
 
 .exemplar-note {
   margin-top: 12px;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-control);
-  background: var(--paper-warm);
+  background: var(--mist-wash);
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
@@ -1372,7 +1448,7 @@ html.js-enhanced .gate.is-gone {
 .vip-label {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--ocean-teal);
 }
 
 .field input,
@@ -1381,9 +1457,9 @@ html.js-enhanced .gate.is-gone {
 .vip-row input {
   width: 100%;
   min-height: 48px;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-control);
-  border: 1.5px solid var(--plum);
+  border: 1.5px solid var(--ocean-teal);
   background: var(--ivory-surface);
   color: var(--ink);
 }
@@ -1414,7 +1490,7 @@ html.js-enhanced .gate.is-gone {
 .check-grid {
   margin-top: 12px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .check-item {
@@ -1422,9 +1498,9 @@ html.js-enhanced .gate.is-gone {
   align-items: center;
   gap: 12px;
   min-height: 48px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--rose-line);
+  border: 1px solid var(--sea-line);
   background: var(--paper);
   cursor: pointer;
 }
@@ -1432,7 +1508,7 @@ html.js-enhanced .gate.is-gone {
 .check-item input {
   width: 18px;
   height: 18px;
-  accent-color: var(--plum);
+  accent-color: var(--ocean-teal);
   flex-shrink: 0;
 }
 
@@ -1468,7 +1544,7 @@ html.js-enhanced .gate.is-gone {
   padding: 16px;
   border-radius: var(--radius-control);
   background: var(--ivory-surface);
-  border: 1px solid var(--rose-line);
+  border: 1px solid var(--sea-line);
   font-family: var(--font-body);
   font-size: 0.9rem;
   white-space: pre-wrap;
@@ -1494,7 +1570,7 @@ html.js-enhanced .gate.is-gone {
 .vip-personalizer {
   margin: 40px auto 0;
   padding-top: 32px;
-  border-top: 1px solid var(--rose-line);
+  border-top: 1px solid var(--gold-line);
   max-width: 560px;
   text-align: left;
 }
@@ -1521,7 +1597,7 @@ html.js-enhanced .gate.is-gone {
 
 /* Footer (Official Jayant Moments Branding Lives Strictly Here) */
 .site-footer {
-  background: var(--plum-deep);
+  background: var(--ocean-deep);
   color: var(--paper);
   padding: 52px var(--gutter) 120px;
   text-align: center;
@@ -1543,7 +1619,7 @@ html.js-enhanced .gate.is-gone {
 
 .footer-meta {
   font-size: 0.9rem;
-  color: var(--blush-wash);
+  color: var(--mist-wash);
 }
 
 .footer-meta a {
@@ -1553,10 +1629,10 @@ html.js-enhanced .gate.is-gone {
 
 .footer-endorsement {
   font-size: 0.8125rem;
-  color: var(--rose-line);
+  color: var(--sea-line);
 }
 
-/* Auto-Scroll Pill (top-right clear sky zone so it never overlaps centered buttons or bottom dock) */
+/* Top-Right Guided Auto-Scroll Pill */
 .autoscroll-pill {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -1574,6 +1650,7 @@ html.js-enhanced .gate.is-gone {
   white-space: nowrap;
 }
 
+/* Bottom Quick-Action Dock */
 .quick-dock {
   position: fixed;
   bottom: max(12px, env(safe-area-inset-bottom));
@@ -1609,12 +1686,12 @@ html.js-enhanced .gate.is-gone {
 
 .quick-dock a:hover,
 .quick-dock button:hover {
-  background: var(--plum-soft);
+  background: var(--ocean-soft);
 }
 
 .quick-dock .dock-primary {
   background: var(--gold-gradient);
-  color: var(--plum-deep);
+  color: var(--ocean-deep);
 }
 
 .quick-dock .dock-primary:hover {
@@ -1622,7 +1699,7 @@ html.js-enhanced .gate.is-gone {
 }
 
 .quick-dock button[aria-pressed="true"] {
-  background: var(--plum-soft);
+  background: var(--ocean-soft);
   color: var(--gold-light);
 }
 
@@ -1667,7 +1744,7 @@ html.js-enhanced .gate.is-gone {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--rose-line);
+  border-bottom: 1px solid var(--gold-line);
 }
 
 .dialog-header h3 {
@@ -1678,8 +1755,8 @@ html.js-enhanced .gate.is-gone {
   min-height: 40px;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--plum);
-  color: var(--plum);
+  border: 1px solid var(--ocean-teal);
+  color: var(--ocean-teal);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -1690,7 +1767,7 @@ html.js-enhanced .gate.is-gone {
 
 .plate-preview {
   position: relative;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--gold-line);
@@ -1702,70 +1779,29 @@ html.js-enhanced .gate.is-gone {
   object-fit: cover;
 }
 
-.plate-medallion {
-  position: absolute;
-  top: 24%;
-  left: 10%;
-  right: 10%;
-  padding: 28px 20px;
-  border-radius: var(--radius-card);
-  border: 1.5px solid var(--gold);
-  background: var(--vellum-strong);
-  text-align: center;
-  box-shadow: var(--shadow-soft);
-}
-
-.plate-kicker {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  color: var(--gold-ink);
-  font-weight: 700;
-}
-
-.plate-names {
-  margin-top: 8px;
-  font-family: var(--font-script);
-  font-size: 2.6rem;
-  line-height: 1.05;
-  color: var(--berry-ink);
-}
-
-.plate-dates {
-  margin-top: 8px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--gold-ink);
-}
-
-.plate-venue {
-  margin-top: 4px;
-  font-size: 0.875rem;
-  color: var(--plum);
-}
-
 /* Toast Notification */
 .toast {
   position: fixed;
   top: 20px;
-  right: 20px;
+  left: 50%;
   z-index: 160;
   padding: 12px 16px;
   border-radius: var(--radius-pill);
-  background: var(--plum-deep);
+  background: var(--ocean-deep);
   color: var(--gold-light);
   border: 1px solid var(--gold-line);
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: var(--shadow-card);
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translate(-50%, -10px);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .toast.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 
 /* Scroll Reveals & CSS Scroll-Driven Parallax */

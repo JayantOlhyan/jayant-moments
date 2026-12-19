@@ -39,13 +39,24 @@ Most guests open invitations directly from WhatsApp or Instagram on phones (`375
 
 ---
 
-## 4. Clean Branding Discipline
+## 4. Clean Branding Discipline & Theme-Independence Rule
 - **No floating top-corner brand badge** (do not place `"Jayant Moments"` pills over the hero artwork or opening ritual).
 - **Official footer attribution only:** Display the official outlined `JM` monogram (`assets/brand/jm-monogram-white.svg`), `Jayant Moments` wordmark (`assets/brand/jm-wordmark-white.svg`), `"Crafted by Jayant Moments"`, and `"Powered by Jayant Systems"` cleanly in the closing footer.
+- **Event colours NEVER borrow Jayant Moments' brand plum/burgundy:** Our studio website palette (`#402333` plum, `#F7F1E8` paper) belongs strictly to the studio site and footer credit. Every event exemplar uses **100% theme-native colours, flora, fauna, and ornamentation** matched to its own setting (for example, coastal ocean-teal, bougainvillea rose, palm sage, and champagne gold for a Goa beach wedding — zero plum/burgundy spillover).
+- **Zero plain flat sections:** Never leave a major section (especially countdowns, invitations, or keepsake notes) on a bare flat solid colour. Dress every band with cohesive theme flora, fauna, watercolor washes, or delicate ornamental borders while keeping high AA+ contrast in the text area.
+- **Premium crests & double-ruled heritage buttons:** Never settle for minimal wireframe icons or generic SaaS pills on primary hero CTAs. Pair bespoke hand-painted antique-gold/theme emblems (e.g., ornate Ganesha crest blended seamlessly with `mix-blend-mode: multiply`) with refined double-hairline framed buttons.
 
 ---
 
-## 5. Upgraded Typography & Theme-Tinted Numerals
+## 5. Responsive Scrolling & Touch Hygiene
+- Never trap vertical scrolling with `touch-action: none` on wide inline sections (use `touch-action: pan-y` on scratch cards and carousels so mobile thumbs can scroll straight past them).
+- Use a floating-point `scrollY` accumulator with `window.scrollTo({ top, behavior: "instant" })` inside `requestAnimationFrame` for guided auto-scroll so CSS `scroll-behavior: smooth` and sub-pixel truncation never freeze auto-scroll.
+- Cancel auto-scroll instantaneously on any manual `wheel`, `touchstart`, scroll key, or form interaction with zero snap-back.
+- Always append cache-busting query strings (`?v=...`) when updating CSS or JS on standalone HTML exemplars so repeat reviewers always see the latest build.
+
+---
+
+## 6. Upgraded Typography & Theme-Tinted Numerals
 Never fall back to flat, generic system look or timid headings.
 
 - **Max 3 curated Google Font families per exemplar** matched to the event's soul:
@@ -80,7 +91,19 @@ Never leave guests guessing with text-only words like `"Pastel Ethnic"`.
 
 ---
 
-## 8. Zero-Nonsense Functional & Copy QA Gate
+## 8. Social Link Preview Card (`og:image` / Open Graph Preview Image)
+That preview photograph appearing above a link when sent on WhatsApp, Instagram DMs, or iMessage is technically called the **Open Graph Preview Image** (`og:image`, also known as a **Social Share Card** or **Link Preview Poster**).
+
+- **Never use a blank photo or empty background:** Every exemplar's `assets/whatsapp-preview.jpg` MUST display the **actual customized invitation card design** — couple/event names, ornate crest, exact date, and venue — so recipients recognize the invite instantly before tapping.
+- **Exact specs for WhatsApp & Instagram crawlers:**
+  - Dimensions: `768×1024` portrait JPG (`< 250 KB` file size so WhatsApp renders the full vertical card reliably without stripping or compressing heavily).
+  - Required meta tags in `<head>`: `og:type`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width="768"`, `og:image:height="1024"`, `og:image:alt`, `twitter:card="summary_large_image"`, `twitter:image`, and `itemprop="image"`.
+  - **Deployed URL rule:** Always switch `og:image` and `og:url` from relative `./assets/...` to full absolute **HTTPS** URLs (e.g., `https://<project>.netlify.app/assets/whatsapp-preview.jpg?v=1`) at deploy time, and bump `?v=` whenever the invitation card changes.
+  - Note: WhatsApp/Instagram crawlers do not execute client-side JavaScript, so the card image reflects the **event-wide invitation** (while `?to=Guest+Name` personalizes the live page greeting once opened).
+
+---
+
+## 9. Zero-Nonsense Functional & Copy QA Gate
 Before presenting any exemplar as complete, verify every single item below live:
 
 - **Proofread every single word** (zero typos, zero placeholder lorem ipsum, zero awkward dashes in titles/headings; sample numbers clearly tagged `(Sample)`).

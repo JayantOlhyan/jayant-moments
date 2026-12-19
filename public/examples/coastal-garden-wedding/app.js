@@ -5,7 +5,7 @@
 
   var D = window.INVITATION_DATA || {};
   var params = new URLSearchParams(window.location.search);
-  var skipGate = params.get("skip") === "1";
+  var skipGate = params.get("skip") === "1" || Boolean(location.hash);
   var rawGuest = (params.get("to") || params.get("guest") || "").trim();
   var guestName = rawGuest.replace(/\s+/g, " ").slice(0, 60);
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -306,6 +306,21 @@
     return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   }
 
+  function calendarText(value) {
+    return value.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+  }
+
+  function foldLine(line) {
+    var result = "", length = 0;
+    for (var char of line) {
+      var size = new TextEncoder().encode(char).length;
+      if (length + size > 75) { result += "\r\n "; length = 1; }
+      result += char;
+      length += size;
+    }
+    return result;
+  }
+
   function downloadIcs(events, filename) {
     var lines = [
       "BEGIN:VCALENDAR",
@@ -322,14 +337,14 @@
         "DTSTART:" + toIcsStamp(ev.startIso),
         "DTEND:" + toIcsStamp(ev.endIso),
         "SUMMARY:Ananya & Dev: " + ev.title,
-        "LOCATION:" + ev.venue + ", " + (ev.address || "North Goa"),
-        "DESCRIPTION:" + ev.description.replace(/\n/g, " "),
+        "LOCATION:" + calendarText(ev.venue + ", " + (ev.address || "North Goa")),
+        "DESCRIPTION:" + calendarText(ev.timeLabel + " IST. " + ev.description),
         "END:VEVENT"
       );
     });
 
     lines.push("END:VCALENDAR");
-    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var blob = new Blob([lines.map(foldLine).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var anchor = document.createElement("a");
     anchor.href = url;
@@ -483,6 +498,11 @@
         if (pill) pill.textContent = "Replay guided tour";
         return;
       }
+      /* Yield immediately if the user drags the scrollbar, trackpad, or touch-scrolls */
+      if (lastScrollStamp && Math.abs(window.scrollY - scrollYAcc) > 16) {
+        stopAutoScroll();
+        return;
+      }
       /* Float accumulator + instant behavior avoids sub-pixel truncation & smooth-scroll drag */
       scrollYAcc = Math.min(maxScroll, scrollYAcc + dt * 0.055);
       window.scrollTo({ top: scrollYAcc, behavior: "instant" });
@@ -510,6 +530,7 @@
     var gate = $("gate");
     if (!gate) return;
 
+    try { skipGate = skipGate || sessionStorage.getItem("jm-goa-open") === "1"; } catch {}
     if (skipGate || reduceMotion) {
       gate.remove();
       document.body.classList.remove("gate-locked");
@@ -565,9 +586,11 @@
     function partCurtains(withAudioAndAutoScroll) {
       if (parted) return;
       parted = true;
+      try { sessionStorage.setItem("jm-goa-open", "1"); } catch {}
       gate.classList.add("is-parting");
       document.body.classList.remove("gate-locked");
       if (withAudioAndAutoScroll) {
+        scheduleAutoScrollAfterGate();
         startMusic();
       }
       setTimeout(function () {
@@ -575,9 +598,7 @@
         revealAllVisible();
         setTimeout(function () {
           gate.remove();
-          if (withAudioAndAutoScroll) {
-            scheduleAutoScrollAfterGate();
-          } else if (!reduceMotion && $("autoScrollBtn")) {
+          if (!withAudioAndAutoScroll && !reduceMotion && $("autoScrollBtn")) {
             $("autoScrollBtn").hidden = false;
             $("autoScrollBtn").textContent = "Play guided tour";
           }
@@ -655,6 +676,11 @@
 
     function update() {
       var diff = Math.max(0, targetMs - Date.now());
+      if (!diff) {
+        $("keepsakeHeading").textContent = "A note from Ananya and Dev";
+        $("countdownRow").hidden = true;
+        return;
+      }
       if ($("cdDays")) $("cdDays").textContent = String(Math.floor(diff / 86400000));
       if ($("cdHours")) $("cdHours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
       if ($("cdMins")) $("cdMins").textContent = pad(Math.floor((diff % 3600000) / 60000));
@@ -724,15 +750,23 @@
       if (scratches > 24) finishReveal();
     }
 
+    var scratchPointerStart = null;
     canvas.addEventListener("pointerdown", function (e) {
+      scratchPointerStart = { x: e.clientX, y: e.clientY };
       drawing = true;
-      scratchAt(e.clientX, e.clientY);
     });
     window.addEventListener("pointermove", function (e) {
-      if (drawing) scratchAt(e.clientX, e.clientY);
+      if (!drawing || !scratchPointerStart) return;
+      var dx = Math.abs(e.clientX - scratchPointerStart.x);
+      var dy = Math.abs(e.clientY - scratchPointerStart.y);
+      /* Only scratch when horizontal intent or sustained press occurs so vertical page scroll stays effortless */
+      if (dx >= dy || dx > 10) {
+        scratchAt(e.clientX, e.clientY);
+      }
     });
     window.addEventListener("pointerup", function () {
       drawing = false;
+      scratchPointerStart = null;
     });
     card.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
@@ -759,7 +793,7 @@
         box.innerHTML =
           '<iframe title="Google Maps view of ' +
           escapeHtml(query) +
-          '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' +
+          '" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=' +
           encodeURIComponent(query) +
           '&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>';
       });
@@ -788,20 +822,20 @@
     var shareBtn = $("shareBtn");
     if (shareBtn) {
       shareBtn.addEventListener("click", function () {
-        var shareUrl = window.location.href.split("?")[0];
+        var shareUrl = location.origin + location.pathname;
         if (navigator.share) {
           navigator.share({
             title: "Ananya & Dev: Coastal Garden Wedding",
             text: "14 and 15 February 2027 in North Goa.",
             url: shareUrl
-          }).catch(function () {});
+          }).catch(function (error) { if (error.name !== "AbortError") window.prompt("Copy invitation link", shareUrl); });
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(function () {
             showToast("Invitation link copied");
           }).catch(function () {
-            showToast("Copy the URL from your address bar");
+            window.prompt("Copy this invitation link", shareUrl);
           });
-        }
+        } else { window.prompt("Copy this invitation link", shareUrl); }
       });
     }
 
@@ -813,7 +847,7 @@
         } else {
           if (window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 20) {
             window.scrollTo({ top: 0, behavior: "smooth" });
-            setTimeout(startAutoScroll, 600);
+            autoTimer = setTimeout(startAutoScroll, 600);
           } else {
             startAutoScroll();
           }
@@ -822,9 +856,14 @@
     }
 
     window.addEventListener("wheel", stopAutoScroll, { passive: true });
-    window.addEventListener("touchstart", stopAutoScroll, { passive: true });
+    window.addEventListener("touchstart", function (event) {
+      if (event.target !== autoBtn) stopAutoScroll();
+    }, { passive: true });
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("a")) stopAutoScroll();
+    });
     window.addEventListener("keydown", function (e) {
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].indexOf(e.key) >= 0) {
+      if (e.target !== autoBtn && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].indexOf(e.key) >= 0) {
         stopAutoScroll();
       }
     });
@@ -906,7 +945,8 @@
     if (genVipBtn && vipInput && vipUrl) {
       vipInput.addEventListener("focus", stopAutoScroll);
       genVipBtn.addEventListener("click", function () {
-        var clean = (vipInput.value || "").trim() || "Sharma Family";
+        var clean = vipInput.value.trim();
+        if (!clean) { vipInput.focus(); showToast("Enter a family name"); return; }
         var personalUrl = window.location.origin + window.location.pathname + "?to=" + encodeURIComponent(clean) + "&skip=1";
         vipUrl.innerHTML = 'Open personalized invite: <a href="' + escapeHtml(personalUrl) + '">' + escapeHtml(personalUrl) + "</a>";
         if (navigator.clipboard && navigator.clipboard.writeText) {
