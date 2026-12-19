@@ -1,4 +1,4 @@
-/* Coastal Garden Soiree — Ananya & Dev (Standalone Exemplar #01)
+/* Coastal Garden Soiree: Ananya & Dev (Standalone Exemplar #01 v2)
    Crafted by Jayant Moments (Powered by Jayant Systems) */
 (function () {
   "use strict";
@@ -46,7 +46,8 @@
     if ($("gateCoupleLine")) $("gateCoupleLine").textContent = (c.shortA || "Ananya") + " & " + (c.shortB || "Dev");
     if ($("heroNameA")) $("heroNameA").textContent = c.shortA || "Ananya";
     if ($("heroNameB")) $("heroNameB").textContent = c.shortB || "Dev";
-    if ($("heroDateVenue")) $("heroDateVenue").textContent = (w.dateHeadline || "") + ", " + (w.venueName || "") + ", Goa";
+    if ($("heroDateHeadline")) $("heroDateHeadline").textContent = w.dateHeadline || "";
+    if ($("heroVenueShort")) $("heroVenueShort").textContent = (w.venueName || "") + ", North Goa";
     if ($("familyPartnerA")) $("familyPartnerA").textContent = c.partnerA || "";
     if ($("familyParentsA")) $("familyParentsA").textContent = c.parentsA || "";
     if ($("familyPartnerB")) $("familyPartnerB").textContent = c.partnerB || "";
@@ -74,6 +75,7 @@
 
     renderStory();
     renderCeremonies();
+    renderVenueDirectory();
     renderHospitality();
     renderRsvpOptions();
     renderCompliments();
@@ -101,7 +103,7 @@
     var items = D.ceremonies || [];
     if (!tabs || !stack || !items.length) return;
 
-    var filterItems = [{ id: "all", label: "All ceremonies" }].concat(
+    var filterItems = [{ id: "all", label: "All four" }].concat(
       items.map(function (item) {
         return { id: item.id, label: item.filterLabel };
       })
@@ -124,7 +126,9 @@
     stack.innerHTML = items
       .map(function (ceremony, index) {
         var reversed = index % 2 === 1 ? " is-reversed" : "";
-        var swatchMarkup = (ceremony.swatches || [])
+        var attire = ceremony.attire || {};
+        var mapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ceremony.mapQuery || ceremony.venue);
+        var swatchMarkup = (attire.swatches || [])
           .map(function (sw, sIdx) {
             return (
               '<button type="button" class="swatch-btn" data-mood="' +
@@ -144,33 +148,46 @@
           })
           .join("");
 
-        var initialMood = ceremony.swatches && ceremony.swatches[0]
-          ? ceremony.swatches[0].name + ": " + ceremony.swatches[0].mood
-          : ceremony.attireNote;
+        var initialMood = attire.swatches && attire.swatches[0]
+          ? attire.swatches[0].name + ": " + attire.swatches[0].mood
+          : "";
 
         return (
-          '<article class="ceremony-spread' + reversed + ' reveal" data-ceremony="' + escapeHtml(ceremony.id) + '">' +
+          '<article class="ceremony-spread' + reversed + ' reveal" data-ceremony="' + escapeHtml(ceremony.id) + '" style="--ceremony-accent: var(' + escapeHtml(ceremony.accentVar || "--gold-ink") + ')">' +
           '<div class="ceremony-media">' +
           '<div class="arch-photo-frame">' +
           '<img src="' + escapeHtml(ceremony.image) + '" alt="' + escapeHtml(ceremony.imageAlt) + '" loading="lazy" width="864" height="1152">' +
           "</div></div>" +
           '<div class="ceremony-copy">' +
-          "<h3>" + escapeHtml(ceremony.title) + "</h3>" +
+          '<div class="ceremony-header-row">' +
+          '<span class="ceremony-num">' + escapeHtml(ceremony.number || ("0" + (index + 1))) + "</span>" +
+          '<h3 class="ceremony-title">' + escapeHtml(ceremony.title) + "</h3>" +
+          "</div>" +
           '<div class="ceremony-meta-grid">' +
           '<div><p class="meta-label">Date</p><p class="meta-value">' + escapeHtml(ceremony.dateLabel) + "</p></div>" +
           '<div><p class="meta-label">Time</p><p class="meta-value">' + escapeHtml(ceremony.timeLabel) + "</p></div>" +
-          '<div><p class="meta-label">Venue</p><p class="meta-value">' + escapeHtml(ceremony.venue) + "</p></div>" +
-          '<div><p class="meta-label">Dress note</p><p class="meta-value">' + escapeHtml(ceremony.attireNote) + "</p></div>" +
+          '<div><p class="meta-label">Venue location</p><p class="meta-value">' + escapeHtml(ceremony.venue) + '</p><p class="meta-address">' + escapeHtml(ceremony.address || "") + "</p></div>" +
+          '<div><p class="meta-label">Dress theme</p><p class="meta-value">' + escapeHtml(attire.title || "") + "</p></div>" +
           "</div>" +
           '<p class="ceremony-desc">' + escapeHtml(ceremony.description) + "</p>" +
-          '<div class="swatch-section">' +
-          '<p class="swatch-heading">Suggested colour palette</p>' +
+          '<div class="lookbook-box">' +
+          '<div class="lookbook-head">' +
+          '<p class="lookbook-heading">What to Wear: ' + escapeHtml(attire.title || "") + "</p>" +
+          '<p class="lookbook-subtitle">Women &amp; Men Visual Guide</p>' +
+          "</div>" +
+          '<div class="lookbook-plate">' +
+          '<img src="' + escapeHtml(attire.image) + '" alt="' + escapeHtml(attire.imageAlt) + '" loading="lazy" width="1152" height="864">' +
+          "</div>" +
+          '<div class="lookbook-guides">' +
+          '<div><p class="lookbook-guide-title">For Her</p><p class="lookbook-guide-copy">' + escapeHtml(attire.forHer || "") + "</p></div>" +
+          '<div><p class="lookbook-guide-title">For Him</p><p class="lookbook-guide-copy">' + escapeHtml(attire.forHim || "") + "</p></div>" +
+          "</div>" +
           '<div class="swatch-row">' + swatchMarkup + "</div>" +
           '<p class="swatch-mood" aria-live="polite">' + escapeHtml(initialMood) + "</p>" +
           "</div>" +
           '<div class="ceremony-actions">' +
-          '<button type="button" class="btn btn-plum" data-ics-id="' + escapeHtml(ceremony.id) + '">Add to calendar (.ics)</button>' +
-          '<a class="btn btn-outline" href="#rsvp">Confirm attendance</a>' +
+          '<a class="btn btn-plum" href="' + escapeHtml(mapHref) + '" target="_blank" rel="noopener noreferrer">Open venue map</a>' +
+          '<button type="button" class="btn btn-outline" data-ics-id="' + escapeHtml(ceremony.id) + '">Add to calendar (.ics)</button>' +
           "</div></div></article>"
         );
       })
@@ -179,6 +196,7 @@
     tabs.addEventListener("click", function (event) {
       var btn = event.target.closest("[data-filter]");
       if (!btn) return;
+      stopAutoScroll();
       var selected = btn.getAttribute("data-filter");
       Array.prototype.forEach.call(tabs.querySelectorAll("[data-filter]"), function (node) {
         node.setAttribute("aria-selected", node === btn ? "true" : "false");
@@ -193,11 +211,12 @@
     stack.addEventListener("click", function (event) {
       var swBtn = event.target.closest(".swatch-btn");
       if (swBtn) {
-        var section = swBtn.closest(".swatch-section");
-        Array.prototype.forEach.call(section.querySelectorAll(".swatch-btn"), function (node) {
+        stopAutoScroll();
+        var box = swBtn.closest(".lookbook-box");
+        Array.prototype.forEach.call(box.querySelectorAll(".swatch-btn"), function (node) {
           node.setAttribute("aria-pressed", node === swBtn ? "true" : "false");
         });
-        var moodEl = section.querySelector(".swatch-mood");
+        var moodEl = box.querySelector(".swatch-mood");
         if (moodEl) {
           moodEl.textContent = swBtn.getAttribute("data-name") + ": " + swBtn.getAttribute("data-mood");
         }
@@ -206,11 +225,31 @@
 
       var icsBtn = event.target.closest("[data-ics-id]");
       if (icsBtn) {
+        stopAutoScroll();
         var id = icsBtn.getAttribute("data-ics-id");
         var ceremony = items.find(function (c) { return c.id === id; });
         if (ceremony) downloadIcs([ceremony], "ananya-dev-" + ceremony.id + ".ics");
       }
     });
+  }
+
+  function renderVenueDirectory() {
+    var dir = $("venueDirectory");
+    if (!dir || !Array.isArray(D.ceremonies)) return;
+    dir.innerHTML = D.ceremonies
+      .map(function (ceremony) {
+        var href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ceremony.mapQuery || ceremony.venue);
+        return (
+          '<div class="venue-stop" style="--ceremony-accent: var(' + escapeHtml(ceremony.accentVar || "--plum") + ')">' +
+          '<div>' +
+          '<p class="venue-stop-title">' + escapeHtml(ceremony.number) + " " + escapeHtml(ceremony.filterLabel) + "</p>" +
+          '<p class="venue-stop-loc">' + escapeHtml(ceremony.venue) + ", " + escapeHtml(ceremony.address || "") + "</p>" +
+          "</div>" +
+          '<a class="venue-stop-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">Open map</a>' +
+          "</div>"
+        );
+      })
+      .join("");
   }
 
   function renderHospitality() {
@@ -253,7 +292,7 @@
       .map(function (contact) {
         return (
           "<li><strong>" + escapeHtml(contact.name) + "</strong>, " +
-          escapeHtml(contact.role) + " — " + escapeHtml(contact.phone) + "</li>"
+          escapeHtml(contact.role) + " (" + escapeHtml(contact.phone) + ")</li>"
         );
       })
       .join("");
@@ -268,7 +307,6 @@
   }
 
   function downloadIcs(events, filename) {
-    var venueLoc = (D.wedding && D.wedding.venueName ? D.wedding.venueName + ", " : "") + (D.wedding && D.wedding.venueLocation ? D.wedding.venueLocation : "");
     var lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -283,8 +321,8 @@
         "DTSTAMP:" + toIcsStamp(new Date().toISOString()),
         "DTSTART:" + toIcsStamp(ev.startIso),
         "DTEND:" + toIcsStamp(ev.endIso),
-        "SUMMARY:Ananya & Dev — " + ev.title,
-        "LOCATION:" + ev.venue + ", " + venueLoc,
+        "SUMMARY:Ananya & Dev: " + ev.title,
+        "LOCATION:" + ev.venue + ", " + (ev.address || "North Goa"),
         "DESCRIPTION:" + ev.description.replace(/\n/g, " "),
         "END:VEVENT"
       );
@@ -399,13 +437,24 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Guided Auto-Scroll (with WCAG 2.2.2 Pause mechanism)
+     5. Video-Like Guided Auto-Scroll (Default On After Opening Ritual)
      ------------------------------------------------------------------ */
   var autoScrolling = false;
+  var autoTimer = null;
   var autoFrame = null;
+  var lastScrollStamp = 0;
+  var scrollYAcc = 0;
 
   function stopAutoScroll() {
-    if (!autoScrolling) return;
+    clearTimeout(autoTimer);
+    autoTimer = null;
+    if (!autoScrolling) {
+      var idlePill = $("autoScrollBtn");
+      if (idlePill && !idlePill.hidden && idlePill.textContent === "Pause guided scroll") {
+        idlePill.textContent = "Resume guided scroll";
+      }
+      return;
+    }
     autoScrolling = false;
     cancelAnimationFrame(autoFrame);
     var pill = $("autoScrollBtn");
@@ -414,24 +463,44 @@
 
   function startAutoScroll() {
     if (reduceMotion) return;
+    clearTimeout(autoTimer);
     autoScrolling = true;
+    lastScrollStamp = 0;
+    scrollYAcc = window.scrollY;
     var pill = $("autoScrollBtn");
     if (pill) {
       pill.hidden = false;
       pill.textContent = "Pause guided scroll";
     }
-    function tick() {
+    function tick(now) {
       if (!autoScrolling) return;
+      if (!lastScrollStamp) lastScrollStamp = now;
+      var dt = Math.min(48, now - lastScrollStamp);
+      lastScrollStamp = now;
       var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY >= maxScroll - 4) {
+      if (scrollYAcc >= maxScroll - 2) {
         stopAutoScroll();
-        if (pill) pill.hidden = true;
+        if (pill) pill.textContent = "Replay guided tour";
         return;
       }
-      window.scrollBy(0, 0.55);
+      /* Float accumulator + instant behavior avoids sub-pixel truncation & smooth-scroll drag */
+      scrollYAcc = Math.min(maxScroll, scrollYAcc + dt * 0.055);
+      window.scrollTo({ top: scrollYAcc, behavior: "instant" });
       autoFrame = requestAnimationFrame(tick);
     }
     autoFrame = requestAnimationFrame(tick);
+  }
+
+  function scheduleAutoScrollAfterGate() {
+    if (reduceMotion) return;
+    var pill = $("autoScrollBtn");
+    if (pill) {
+      pill.hidden = false;
+      pill.textContent = "Pause guided scroll";
+    }
+    autoTimer = setTimeout(function () {
+      startAutoScroll();
+    }, 1800);
   }
 
   /* ------------------------------------------------------------------
@@ -445,13 +514,16 @@
       gate.remove();
       document.body.classList.remove("gate-locked");
       revealAllVisible();
+      if (!reduceMotion && $("autoScrollBtn")) {
+        $("autoScrollBtn").hidden = false;
+        $("autoScrollBtn").textContent = "Play guided tour";
+      }
       return;
     }
 
     document.body.classList.add("gate-locked");
     var parted = false;
 
-    // Gentle ambient golden dust on canvas
     var dust = $("gateDust");
     var dustCtx = dust && dust.getContext ? dust.getContext("2d") : null;
     var particles = [];
@@ -482,7 +554,7 @@
           }
           dustCtx.beginPath();
           dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          dustCtx.fillStyle = "rgba(244, 220, 160, " + p.alpha + ")";
+          dustCtx.fillStyle = "rgba(246, 223, 159, " + p.alpha + ")";
           dustCtx.fill();
         });
         requestAnimationFrame(animateDust);
@@ -490,12 +562,12 @@
       requestAnimationFrame(animateDust);
     }
 
-    function partCurtains(withAudioAndScroll) {
+    function partCurtains(withAudioAndAutoScroll) {
       if (parted) return;
       parted = true;
       gate.classList.add("is-parting");
       document.body.classList.remove("gate-locked");
-      if (withAudioAndScroll) {
+      if (withAudioAndAutoScroll) {
         startMusic();
       }
       setTimeout(function () {
@@ -503,12 +575,11 @@
         revealAllVisible();
         setTimeout(function () {
           gate.remove();
-          if (withAudioAndScroll) {
-            var pill = $("autoScrollBtn");
-            if (pill) {
-              pill.hidden = false;
-              pill.textContent = "Start guided scroll";
-            }
+          if (withAudioAndAutoScroll) {
+            scheduleAutoScrollAfterGate();
+          } else if (!reduceMotion && $("autoScrollBtn")) {
+            $("autoScrollBtn").hidden = false;
+            $("autoScrollBtn").textContent = "Play guided tour";
           }
         }, 550);
       }, 950);
@@ -528,8 +599,7 @@
       });
       clasp.addEventListener("pointermove", function (e) {
         if (dragStartX === null || parted) return;
-        var delta = Math.abs(e.clientX - dragStartX);
-        if (delta > 36) {
+        if (Math.abs(e.clientX - dragStartX) > 36) {
           dragStartX = null;
           partCurtains(true);
         }
@@ -567,7 +637,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
     );
     Array.prototype.forEach.call(nodes, function (el) { observer.observe(el); });
   }
@@ -585,14 +655,10 @@
 
     function update() {
       var diff = Math.max(0, targetMs - Date.now());
-      var days = Math.floor(diff / 86400000);
-      var hours = Math.floor((diff % 86400000) / 3600000);
-      var mins = Math.floor((diff % 3600000) / 60000);
-      var secs = Math.floor((diff % 60000) / 1000);
-      if ($("cdDays")) $("cdDays").textContent = String(days);
-      if ($("cdHours")) $("cdHours").textContent = pad(hours);
-      if ($("cdMins")) $("cdMins").textContent = pad(mins);
-      if ($("cdSecs")) $("cdSecs").textContent = pad(secs);
+      if ($("cdDays")) $("cdDays").textContent = String(Math.floor(diff / 86400000));
+      if ($("cdHours")) $("cdHours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      if ($("cdMins")) $("cdMins").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      if ($("cdSecs")) $("cdSecs").textContent = pad(Math.floor((diff % 60000) / 1000));
     }
 
     update();
@@ -623,8 +689,8 @@
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(63, 29, 43, 0.2)";
-      ctx.font = "600 18px Georgia, serif";
+      ctx.fillStyle = "rgba(63, 29, 43, 0.28)";
+      ctx.font = "700 18px Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText("Ananya & Dev", canvas.width / 2, canvas.height / 2 - 4);
     }
@@ -647,16 +713,15 @@
 
     function scratchAt(clientX, clientY) {
       if (revealed) return;
+      stopAutoScroll();
       var rect = canvas.getBoundingClientRect();
-      var x = clientX - rect.left;
-      var y = clientY - rect.top;
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
-      ctx.arc(x, y, 28, 0, Math.PI * 2);
+      ctx.arc(clientX - rect.left, clientY - rect.top, 28, 0, Math.PI * 2);
       ctx.fill();
       card.classList.add("is-scratching");
       scratches++;
-      if (scratches > 26) finishReveal();
+      if (scratches > 24) finishReveal();
     }
 
     canvas.addEventListener("pointerdown", function (e) {
@@ -682,12 +747,13 @@
   }
 
   /* ------------------------------------------------------------------
-     10. Interactive Map Loader, RSVP Composer, VIP Link Generator, Dialog
+     10. Interactive Controls (Map, Calendar, Music, Share, RSVP, VIP, Dialog)
      ------------------------------------------------------------------ */
   function initInteractions() {
     var loadMapBtn = $("loadMapBtn");
     if (loadMapBtn) {
       loadMapBtn.addEventListener("click", function () {
+        stopAutoScroll();
         var box = $("mapBox");
         var query = (D.wedding && D.wedding.mapQuery) || "Taj Fort Aguada Goa";
         box.innerHTML =
@@ -725,8 +791,8 @@
         var shareUrl = window.location.href.split("?")[0];
         if (navigator.share) {
           navigator.share({
-            title: "Ananya & Dev — Coastal Garden Wedding",
-            text: "14–15 February 2027 at Taj Fort Aguada Gardens, North Goa.",
+            title: "Ananya & Dev: Coastal Garden Wedding",
+            text: "14 and 15 February 2027 in North Goa.",
             url: shareUrl
           }).catch(function () {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -742,31 +808,47 @@
     var autoBtn = $("autoScrollBtn");
     if (autoBtn) {
       autoBtn.addEventListener("click", function () {
-        if (autoScrolling) {
+        if (autoScrolling || autoTimer) {
           stopAutoScroll();
         } else {
-          startAutoScroll();
+          if (window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 20) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(startAutoScroll, 600);
+          } else {
+            startAutoScroll();
+          }
         }
       });
     }
+
     window.addEventListener("wheel", stopAutoScroll, { passive: true });
     window.addEventListener("touchstart", stopAutoScroll, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].indexOf(e.key) >= 0) {
+        stopAutoScroll();
+      }
+    });
+
+    // Pause guided scroll if visitor focuses a form input
+    var formEl = $("rsvpForm");
+    if (formEl) {
+      formEl.addEventListener("focusin", stopAutoScroll);
+    }
 
     // Ceremony-wise RSVP WhatsApp Composer
-    var rsvpForm = $("rsvpForm");
     var rsvpOutput = $("rsvpOutput");
     var rsvpError = $("rsvpError");
     var rsvpPreview = $("rsvpMessagePreview");
 
-    if (rsvpForm) {
-      rsvpForm.addEventListener("submit", function (event) {
+    if (formEl) {
+      formEl.addEventListener("submit", function (event) {
         event.preventDefault();
         var name = ($("rsvpName").value || "").trim();
         var count = $("rsvpCount").value;
         var dietary = $("rsvpDietary").value;
         var note = ($("rsvpNote").value || "").trim();
         var selected = Array.prototype.slice
-          .call(rsvpForm.querySelectorAll('input[name="ceremony"]:checked'))
+          .call(formEl.querySelectorAll('input[name="ceremony"]:checked'))
           .map(function (input) { return input.value; });
 
         if (!name) {
@@ -783,7 +865,7 @@
 
         rsvpError.hidden = true;
         var message = [
-          "Namaste! Confirming RSVP for Ananya & Dev's Goa Wedding (14–15 Feb 2027).",
+          "Namaste! Confirming RSVP for Ananya & Dev's Goa Wedding (14 & 15 Feb 2027).",
           "Guest / Family: " + name,
           "Party size: " + count,
           "Meal preference: " + dietary,
@@ -792,7 +874,7 @@
         if (note) message.push("Note: " + note);
 
         rsvpPreview.textContent = message.join("\n");
-        rsvpForm.hidden = true;
+        formEl.hidden = true;
         rsvpOutput.hidden = false;
         showToast("RSVP message ready (local exemplar preview)");
       });
@@ -813,7 +895,7 @@
     if (editRsvpBtn) {
       editRsvpBtn.addEventListener("click", function () {
         rsvpOutput.hidden = true;
-        rsvpForm.hidden = false;
+        formEl.hidden = false;
       });
     }
 
@@ -822,10 +904,11 @@
     var vipInput = $("vipGuestInput");
     var vipUrl = $("vipPreviewUrl");
     if (genVipBtn && vipInput && vipUrl) {
+      vipInput.addEventListener("focus", stopAutoScroll);
       genVipBtn.addEventListener("click", function () {
         var clean = (vipInput.value || "").trim() || "Sharma Family";
         var personalUrl = window.location.origin + window.location.pathname + "?to=" + encodeURIComponent(clean) + "&skip=1";
-        vipUrl.innerHTML = 'Personalized link: <a href="' + escapeHtml(personalUrl) + '">' + escapeHtml(personalUrl) + "</a>";
+        vipUrl.innerHTML = 'Open personalized invite: <a href="' + escapeHtml(personalUrl) + '">' + escapeHtml(personalUrl) + "</a>";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(personalUrl).then(function () {
             showToast("Personal link copied for " + clean);
@@ -839,6 +922,7 @@
     var openModalBtn = $("openCardModalBtn");
     if (modal && openModalBtn) {
       openModalBtn.addEventListener("click", function () {
+        stopAutoScroll();
         modal.showModal();
       });
 
@@ -857,9 +941,6 @@
     }
   }
 
-  /* ------------------------------------------------------------------
-     Boot
-     ------------------------------------------------------------------ */
   hydrateFromConfig();
   initCountdown();
   initScratchCard();
