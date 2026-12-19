@@ -113,3 +113,15 @@ Before presenting any exemplar as complete, verify every single item below live:
   - Hallmark `sloplint` passes with **`0 FAIL`**.
   - Repo `npm run typecheck`, `npm run lint`, and `npm run build` pass cleanly.
   - Headless browser QA on both Desktop (`1440×900`) and Mobile (`390×844`): `0` console errors, `0` failed requests, `0px` horizontal overflow, all images loaded, and fresh screenshots visually inspected.
+
+---
+
+## 10. Netlify Standalone Deployment Hygiene
+Every client-facing or exemplar Netlify link must look 100% bespoke with zero third-party platform badges.
+
+- **Always disable the `"Powered by Netlify"` badge immediately:** Right after creating any Netlify site, turn off `built_with_badge_enabled` via the official Netlify API (never hide or override it with CSS/JS):
+  ```bash
+  netlify api updateSite --data '{"site_id":"<SITE_ID>","body":{"built_with_badge_enabled":false}}'
+  ```
+- **Deploy pure static from inside the exemplar folder:** Run `netlify deploy --prod --dir . --site "<SITE_ID>" --no-build` from inside `public/examples/<slug>/` so the parent Next.js build is never triggered.
+- **Verify zero Netlify badge before sharing:** Run `curl -s "https://<site>.netlify.app/" | grep -n "netlify/scripts/hud"` (must return nothing) and visually confirm in the live browser that no `"Powered by Netlify"` pill appears on screen.
