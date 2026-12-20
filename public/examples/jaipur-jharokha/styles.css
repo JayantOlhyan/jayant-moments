@@ -1,0 +1,1853 @@
+/* Hallmark v2.0.0 · genre: editorial · standalone-exemplar: 02 · theme: royal-jaipur-jharokha-v1 */
+/* Critique: 100% Jaipur-native sandstone cream, Rajput crimson, palace-night indigo, peacock emerald, terracotta-saffron, and antique Kundan gold palette (zero Jayant plum or Goa teal spillover). 3D carved sandstone jharokha doors, uncluttered hero medallion, ornate crest, layered flora backdrops, pan-y scroll hygiene, and cleared-audio-ready architecture. */
+
+:root {
+  /* Royal Jaipur Theme Palette (Strictly NO Jayant brand plum or Coastal Goa teal) */
+  --paper: #faf3e6;
+  --paper-raised: #fffbf2;
+  --paper-warm: #f1e3cc;
+  --terracotta-wash: #f5e6d8;
+  --peacock-wash: #e6efea;
+
+  --crimson: #6e1f25;
+  --crimson-deep: #481217;
+  --crimson-soft: #8d3138;
+  --palace-indigo: #1d223a;
+  --palace-indigo-deep: #121629;
+  --peacock-emerald: #15544b;
+  --terracotta: #b85d2b;
+  --ink: #2a1f1b;
+  --ink-muted: #5a4942;
+
+  --gold: #c59438;
+  --gold-light: #f3d998;
+  --gold-mid: #a47622;
+  --gold-ink: #7c5714;
+  --sand-line: #d6c3ab;
+  --rose-line: #dcc0b8;
+  --gold-line: #d9be82;
+  --ivory-surface: #fdf9f0;
+  --error: #94202f;
+  --error-bg: #faeeef;
+  --success: #165947;
+
+  /* Ceremony Accent Tokens (themed numerals & visual markers) */
+  --accent-mehendi: #15544b;
+  --accent-sangeet: #243263;
+  --accent-phere: #6e1f25;
+  --accent-reception: #8c5c19;
+
+  /* Translucent & Shadow Tokens */
+  --vellum-strong: rgba(255, 251, 242, 0.96);
+  --scrim-soft: rgba(250, 243, 230, 0.14);
+  --gate-dark: rgba(18, 22, 41, 0.88);
+  --paper-veil: linear-gradient(180deg, rgba(250, 243, 230, 0.92), rgba(250, 243, 230, 0.84) 50%, rgba(250, 243, 230, 0.94));
+  --twilight-veil: linear-gradient(180deg, rgba(18, 22, 41, 0.84), rgba(29, 34, 58, 0.74) 50%, rgba(18, 22, 41, 0.88));
+  --dock-bg: rgba(18, 22, 41, 0.95);
+  --dock-fg: #faf3e6;
+  --dialog-backdrop: rgba(18, 22, 41, 0.8);
+  --shadow-soft: 0 18px 42px -22px rgba(42, 31, 27, 0.22), 0 2px 10px -4px rgba(42, 31, 27, 0.08);
+  --shadow-card: 0 28px 64px -24px rgba(18, 22, 41, 0.36);
+  --shadow-medallion: drop-shadow(0 22px 44px rgba(42, 31, 27, 0.22));
+  --crest-mask: radial-gradient(circle, #000 58%, transparent 74%);
+  --gold-gradient: linear-gradient(135deg, #f7e3ad, #c59438 38%, #fff1c9 56%, #956718 86%, #e7c36b);
+  --royal-gradient: linear-gradient(135deg, #7c242b, #56161b 55%, #8a2c33);
+  --door-edge-shadow: linear-gradient(90deg, rgba(18, 22, 41, 0.45), transparent);
+  --door-edge-shadow-right: linear-gradient(270deg, rgba(18, 22, 41, 0.45), transparent);
+  --scratch-ink: rgba(72, 18, 23, 0.34);
+
+  /* Dress-Code Swatch Tokens */
+  --swatch-emerald: #18604f;
+  --swatch-rani: #b8326a;
+  --swatch-saffron: #d9891e;
+  --swatch-ivory: #f5ede0;
+  --swatch-indigo: #1f2850;
+  --swatch-peacock: #175c68;
+  --swatch-gold: #c19236;
+  --swatch-terracotta: #b85d2b;
+  --swatch-crimson: #731d25;
+  --swatch-blush: #e5c3ba;
+  --swatch-champagne: #decba2;
+  --swatch-sapphire: #1d3560;
+
+  /* Strictly 3 Curated Font Families */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout Tokens */
+  --container: 1180px;
+  --measure: 780px;
+  --gutter: clamp(16px, 4.5vw, 44px);
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.gate-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+::selection {
+  background: var(--crimson);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+}
+
+.section-twilight :focus-visible,
+.site-footer :focus-visible,
+.quick-dock :focus-visible,
+.gate :focus-visible {
+  outline-color: var(--gold-light);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img, svg, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--crimson);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--palace-indigo-deep);
+  color: var(--gold-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+/* Shared Containers & Sections */
+.container {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.center {
+  text-align: center;
+}
+
+.section {
+  position: relative;
+  padding: clamp(64px, 9vw, 108px) var(--gutter);
+  overflow: clip;
+}
+
+.section-sandstone {
+  background: var(--paper);
+}
+
+.section-terracotta {
+  background: var(--terracotta-wash);
+}
+
+.section-peacock {
+  background: var(--peacock-wash);
+}
+
+.section-twilight {
+  background: var(--palace-indigo-deep);
+  color: var(--paper);
+}
+
+.section-flora-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.section-flora-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+
+.section-twilight .section-flora-bg img {
+  opacity: 0.56;
+}
+
+.section-paper-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-veil);
+}
+
+.section-twilight-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--twilight-veil);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 36px;
+}
+
+.section-head.align-left {
+  text-align: left;
+  margin: 0;
+}
+
+.section-head h2,
+.venue-info h2,
+.rsvp-form-panel h2,
+#keepsakeHeading,
+#cardHeading {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  color: var(--crimson);
+}
+
+.section-head h2.on-dark,
+#keepsakeHeading.on-dark {
+  color: var(--gold-light);
+}
+
+.section-lead {
+  margin-top: 12px;
+  font-size: clamp(0.98rem, 1.8vw, 1.08rem);
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.on-dark-muted {
+  color: var(--paper-warm);
+}
+
+/* Heritage Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-royal {
+  background: var(--royal-gradient);
+  color: var(--paper-raised);
+  border: 1.5px solid var(--crimson-deep);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-royal:hover {
+  background: var(--crimson-deep);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--crimson);
+  background: var(--paper-raised);
+  color: var(--crimson);
+}
+
+.btn-outline:hover {
+  background: var(--crimson);
+  color: var(--paper-raised);
+}
+
+.btn-outline-light {
+  border: 1.5px solid var(--gold-light);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.btn-outline-light:hover {
+  background: var(--gold-light);
+  color: var(--palace-indigo-deep);
+}
+
+.btn-heritage-gold {
+  position: relative;
+  background: var(--gold-gradient);
+  color: var(--crimson-deep);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: var(--shadow-card);
+  padding: 16px 32px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btn-heritage-gold::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--crimson-deep);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.btn-heritage-gold:hover {
+  filter: brightness(1.04);
+}
+
+/* Opening Ritual: 3D Swinging Sandstone Palace Jharokha Doors */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: var(--palace-indigo-deep);
+  overflow: hidden;
+  transition: opacity 0.65s ease;
+}
+
+.gate-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.gate-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  perspective: 1400px;
+}
+
+.door {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background: var(--crimson-deep);
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.15s cubic-bezier(0.22, 0.85, 0.32, 1);
+}
+
+.door img {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door-left {
+  transform-origin: left center;
+  border-right: 1px solid var(--gold);
+}
+
+.door-left img {
+  left: 0;
+}
+
+.door-right {
+  transform-origin: right center;
+  border-left: 1px solid var(--gold);
+}
+
+.door-right img {
+  right: 0;
+}
+
+.door-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.door-left .door-edge {
+  background: var(--door-edge-shadow-right);
+}
+
+.door-right .door-edge {
+  background: var(--door-edge-shadow);
+}
+
+.gate.is-parting .door-left {
+  transform: rotateY(-102deg);
+}
+
+.gate.is-parting .door-right {
+  transform: rotateY(102deg);
+}
+
+.gate.is-parting .gate-center {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.gate.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gate-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px 32px;
+  width: min(92vw, 392px);
+  border-radius: var(--radius-panel);
+  background: var(--gate-dark);
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gate-center::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--gold-line);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gate-kicker {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.gate-clasp {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  margin-block: 16px 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.2s ease;
+}
+
+.gate-clasp:hover {
+  transform: scale(1.04);
+}
+
+.gate-clasp:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.clasp-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.clasp-monogram {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.gate-names {
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 8vw, 3.4rem);
+  line-height: 1;
+  color: var(--paper-raised);
+}
+
+.gate-date {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-open-btn {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.gate-skip-btn {
+  margin-top: 12px;
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--paper-warm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 1. Hero: Sunlit Courtyard + Uncluttered Jharokha Medallion */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px var(--gutter) 112px;
+  overflow: clip;
+  background: var(--paper-warm);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-soft);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 420px);
+  display: flex;
+  justify-content: center;
+}
+
+.jharokha-medallion {
+  position: relative;
+  width: 100%;
+  padding: 60px 36px 72px;
+  text-align: center;
+}
+
+.medallion-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--vellum-strong);
+  stroke: var(--gold);
+  stroke-width: 2.2;
+  filter: var(--shadow-medallion);
+}
+
+.medallion-inner-rule {
+  fill: none;
+  stroke: var(--gold-line);
+  stroke-width: 1;
+}
+
+.medallion-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guest-ribbon {
+  display: inline-block;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  max-width: 78%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--gold-line);
+  background: var(--paper);
+  color: var(--crimson);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.crest-palace-art {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: var(--crest-mask);
+  mask-image: var(--crest-mask);
+  margin-bottom: 8px;
+}
+
+.couple-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--crimson);
+}
+
+.couple-script {
+  font-family: var(--font-script);
+  font-size: clamp(3.3rem, 11vw, 4.9rem);
+  font-weight: 400;
+  line-height: 0.94;
+  color: var(--crimson);
+}
+
+.couple-join {
+  margin-block: 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+
+.hero-date {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  font-weight: 700;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-venue {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--peacock-emerald);
+  max-width: 24ch;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    padding: 48px clamp(40px, 6vw, 96px) 84px;
+  }
+
+  .hero-backdrop {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 428px);
+    aspect-ratio: 9 / 16;
+    max-height: min(82svh, 730px);
+    border-radius: 220px 220px var(--radius-panel) var(--radius-panel);
+    overflow: hidden;
+    border: 2px solid var(--gold-line);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero-scrim {
+    display: none;
+  }
+
+  .hero-content {
+    justify-self: start;
+    width: min(100%, 470px);
+  }
+
+  .jharokha-medallion {
+    padding: 68px 48px 84px;
+  }
+
+  .crest-palace-art {
+    width: 112px;
+    height: 112px;
+  }
+
+  .couple-script {
+    font-size: clamp(4rem, 5.6vw, 5.2rem);
+  }
+}
+
+/* 2. Family Invitation & Our Story */
+.family-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 24px;
+  border-radius: var(--radius-panel);
+  border: 1.5px solid var(--gold-line);
+  background: var(--vellum-strong);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.family-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.family-line {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.family-divider {
+  height: 1px;
+  background: var(--gold-line);
+  width: 60%;
+  margin-inline: auto;
+}
+
+@media (min-width: 720px) {
+  .family-pair {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: center;
+    padding: 36px 32px;
+  }
+
+  .family-divider {
+    width: 1px;
+    height: 76px;
+  }
+}
+
+.story-strip {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--gold-line);
+  padding-top: 32px;
+}
+
+@media (min-width: 720px) {
+  .story-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-year {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.story-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.story-detail {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* 3. Four Royal Celebrations & Dress-Code Lookbooks */
+.ceremonies-top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+@media (min-width: 960px) {
+  .ceremonies-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rose-line);
+  background: var(--paper-raised);
+  color: var(--crimson);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--crimson);
+}
+
+.filter-tab[aria-selected="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--gold-light);
+}
+
+.ceremony-stack {
+  display: grid;
+  gap: clamp(44px, 7vw, 76px);
+}
+
+.ceremony-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .ceremony-spread {
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+    gap: clamp(32px, 5vw, 60px);
+    align-items: center;
+  }
+
+  .ceremony-spread.is-reversed .ceremony-media {
+    order: 2;
+  }
+}
+
+.jharokha-photo-frame {
+  position: relative;
+  border-radius: 200px 200px var(--radius-card) var(--radius-card);
+  overflow: hidden;
+  border: 2px solid var(--gold-line);
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 3 / 4;
+}
+
+.jharokha-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ceremony-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ceremony-header-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.ceremony-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.3rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--ceremony-accent, var(--gold-ink));
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ceremony-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  color: var(--crimson);
+}
+
+.ceremony-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--sand-line);
+  border-bottom: 1px solid var(--sand-line);
+}
+
+@media (max-width: 480px) {
+  .ceremony-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.meta-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.meta-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.meta-address {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.ceremony-desc {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+/* Faceless Lookbook Plate */
+.lookbook-box {
+  background: var(--paper-raised);
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.lookbook-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.lookbook-heading {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.lookbook-subtitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--peacock-emerald);
+}
+
+.lookbook-plate {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sand-line);
+  background: var(--paper-raised);
+}
+
+.lookbook-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lookbook-guides {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .lookbook-guides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lookbook-guide-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ceremony-accent, var(--crimson));
+}
+
+.lookbook-guide-copy {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.swatch-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sand-line);
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.swatch-btn[aria-pressed="true"] {
+  border-color: var(--crimson);
+  background: var(--terracotta-wash);
+  color: var(--crimson);
+}
+
+.swatch-chip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.swatch-mood {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.ceremony-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 4. Live Countdown & Touch-Safe Gold-Leaf Scratch Card */
+.countdown-row {
+  margin: 36px auto 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+  max-width: 580px;
+}
+
+.countdown-cell {
+  padding: 20px 8px;
+  border-radius: var(--radius-control);
+  background: var(--gate-dark);
+  border: 1px solid var(--gold-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-lbl {
+  font-size: 0.8rem;
+  color: var(--paper-warm);
+}
+
+.scratch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.scratch-card {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: 196px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 2px solid var(--gold-light);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
+  touch-action: pan-y;
+}
+
+.scratch-under {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  min-height: 196px;
+}
+
+.scratch-kicker {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+
+.scratch-message {
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+.scratch-sign {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: var(--crimson);
+}
+
+.scratch-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  transition: opacity 0.55s ease;
+}
+
+.scratch-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--gate-dark);
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.35s ease;
+}
+
+.scratch-card.is-scratching .scratch-hint,
+.scratch-card.is-revealed .scratch-hint,
+.scratch-card.is-revealed .scratch-foil {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 5. Venue Directory & Map */
+.venue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .venue-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 52px;
+  }
+}
+
+.venue-directory {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.venue-stop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background: var(--paper-raised);
+  border: 1px solid var(--sand-line);
+  border-left: 4px solid var(--ceremony-accent, var(--crimson));
+}
+
+.venue-stop-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.venue-stop-loc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.venue-stop-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+  color: var(--peacock-emerald);
+}
+
+.hospitality-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.hospitality-list li {
+  padding-top: 16px;
+  border-top: 1px solid var(--sand-line);
+}
+
+.hosp-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.hosp-detail {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.venue-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.map-frame {
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  border: 1.5px solid var(--gold-line);
+  background: var(--paper-raised);
+  min-height: 360px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+.map-placeholder {
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.map-pin-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--crimson);
+}
+
+.map-placeholder-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.map-placeholder-copy {
+  max-width: 30ch;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* 6. RSVP & Family Compliments */
+.rsvp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .rsvp-layout {
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+    gap: 56px;
+  }
+}
+
+.compliments-block {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.compliments-heading {
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  color: var(--crimson);
+}
+
+.compliments-family {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--palace-indigo);
+}
+
+.contacts-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.contacts-list li {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.contacts-list strong {
+  color: var(--crimson);
+}
+
+.rsvp-form-panel {
+  background: var(--paper-raised);
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-panel);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--shadow-soft);
+}
+
+.exemplar-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--peacock-wash);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.rsvp-form {
+  margin-top: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label,
+.field-set legend,
+.vip-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.field input,
+.field select,
+.field textarea,
+.vip-row input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--crimson);
+  background: var(--ivory-surface);
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field-set {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--sand-line);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.check-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.form-error {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-submit {
+  width: 100%;
+}
+
+.rsvp-output {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1.5px solid var(--success);
+  background: var(--paper);
+}
+
+.rsvp-output-title {
+  font-weight: 700;
+  color: var(--success);
+}
+
+.rsvp-output-preview {
+  margin: 12px 0 16px;
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background: var(--ivory-surface);
+  border: 1px solid var(--sand-line);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.rsvp-output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 7. Keepsake Card & VIP Personalizer */
+.keepsake-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.vip-personalizer {
+  margin: 40px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--gold-line);
+  max-width: 560px;
+  text-align: left;
+  background: var(--vellum-strong);
+  padding: 24px;
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--gold-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.vip-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .vip-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.vip-preview-url {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Footer (Official Jayant Moments Branding Strictly Here) */
+.site-footer {
+  background: var(--palace-indigo-deep);
+  color: var(--paper);
+  padding: 52px var(--gutter) 120px;
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.footer-meta {
+  font-size: 0.9rem;
+  color: var(--paper-warm);
+}
+
+.footer-meta a {
+  color: var(--gold-light);
+  text-underline-offset: 4px;
+}
+
+.footer-endorsement {
+  font-size: 0.8125rem;
+  color: var(--sand-line);
+}
+
+/* Top-Right Compact Guided Auto-Scroll Pill */
+.autoscroll-pill {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 50;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--dock-bg);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+/* Bottom Quick-Action Dock */
+.quick-dock {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--dock-bg);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow-card);
+  max-width: calc(100% - 16px);
+}
+
+.quick-dock a,
+.quick-dock button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--dock-fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.quick-dock a:hover,
+.quick-dock button:hover {
+  background: var(--palace-indigo);
+}
+
+.quick-dock .dock-primary {
+  background: var(--gold-gradient);
+  color: var(--crimson-deep);
+}
+
+.quick-dock .dock-primary:hover {
+  filter: brightness(1.04);
+}
+
+.quick-dock button[aria-pressed="true"] {
+  background: var(--palace-indigo);
+  color: var(--gold-light);
+}
+
+.dock-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 440px) {
+  .quick-dock a,
+  .quick-dock button {
+    padding-inline: 8px;
+    font-size: 0.78rem;
+  }
+}
+
+/* Native Modal Dialog */
+.card-dialog {
+  width: min(92vw, 460px);
+  max-height: 90svh;
+  padding: 0;
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-panel);
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  overflow: auto;
+}
+
+.card-dialog::backdrop {
+  background: var(--dialog-backdrop);
+}
+
+.dialog-sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.dialog-header h3 {
+  font-size: 1.35rem;
+  color: var(--crimson);
+}
+
+.dialog-close {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dialog-body {
+  padding: 16px;
+}
+
+.plate-preview {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+}
+
+.plate-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 160;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--palace-indigo-deep);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Scroll Reveals */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-enhanced .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-enhanced .reveal.is-inview {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .door {
+    transition-duration: 0.15s;
+  }
+}
